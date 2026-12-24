@@ -207,7 +207,9 @@ def _value(field: str, person: Person | None, payment: Payment | None):
 
 def _ok_fault(cell: TruthCell, person: Person | None, payment: Payment | None) -> bool:
     if cell.field == "enrolment.team":
-        return cell.ok and person is not None and not person.teams
+        if person is None:
+            return False
+        return not person.teams if cell.ok else fold(cell.raw) in {fold(team) for team in person.teams}
     value = _value(cell.field, person, payment)
     if value is None:
         return False
@@ -282,6 +284,22 @@ def _member_row(texts: list[str], people: list[Person], form: bool) -> bool:
     return False
 
 
+def _left_out(row: dict[str, str], cells: list[TruthCell], person: Person) -> list[str]:
+    """Addresses of a member's row that hold, as nothing else, a value of theirs the row has no cell for."""
+    held = {cell.field.partition(".")[2] for cell in cells}
+    if any(short.startswith("full_name") for short in held):
+        held |= {"first_name", "last_name"}
+    values = [(f"member.{short}", person.fields.get(short)) for short in
+              ("first_name", "last_name", "guardian_name", "birth_date", "email", "phone", "guardian_phone")
+              if short not in held]
+    if not held & {"first_name", "last_name"}:
+        values.append(("member.full_name", _value("member.full_name", person, None)))
+    teams = set() if "team" in held else {fold(team) for team in person.teams}
+    keyed = {cell.at for cell in cells}
+    return [at for at, text in row.items() if at not in keyed and (
+        fold(text) in teams or any(value and _writes(field, text, value, clean=True) for field, value in values))]
+
+
 def _unseen(path: Path) -> set[tuple[str, str]]:
     """(sheet, row) of the hidden sheets and rows of a workbook."""
     if path.suffix.lower() != ".xlsx":
@@ -324,6 +342,17 @@ def check_pack(folder) -> list[str]:
     people = {person.id: person for person in truth.people}
     payments = {payment.id: payment for payment in truth.payments}
     in_payment_row: dict[tuple, set[str]] = {}
+    problems += [f"{name}: an id used twice" for name, items in
+                 (("people", truth.people), ("payments", truth.payments), ("cases", truth.cases))
+                 if len({item.id for item in items}) < len(items)]
+    # a sheet's name that is the team of somebody on that sheet is the team of everybody on it
+    named: dict[tuple, set[str]] = {}
+    sheet_cells = set()
+    for cell in truth.cells:
+        if cell.at == "sheet name":
+            sheet_cells.add((cell.file, cell.table, cell.person))
+            if cell.person in people:
+                named.setdefault((cell.file, cell.table), set()).update(map(fold, people[cell.person].teams))
     for cell in truth.cells:
         found = tables(cell.file)
         where = f"{cell.file}|{cell.table}|{cell.at}"
@@ -339,7 +368,9 @@ def check_pack(folder) -> list[str]:
                 _on_line(cell.raw, text, cell.label) if form else cell.raw == text)
         if not right:
             problems.append(where)
-        elif _ok_fault(cell, people.get(cell.person), payments.get(cell.payment)):
+        elif _ok_fault(cell, people.get(cell.person), payments.get(cell.payment)) or (
+                cell.at == "sheet name" and cell.ok and cell.person in people
+                and fold(cell.raw) in named[cell.file, cell.table] - set(map(fold, people[cell.person].teams))):
             problems.append(f"{where}: ok does not match the key's value")
         if cell.payment in payments and payments[cell.payment].person != cell.person:
             problems.append(f"{where}: payment of another person")
@@ -389,10 +420,26 @@ def check_pack(folder) -> list[str]:
             key = f"{path.name}|{table}"
             headers = header_texts(key)
             first = min((int(n) for n in truth.headers.get(key, []) if n.isdigit()), default=0)
-            rows: dict[str, list[str]] = {}
+            rows: dict[str, dict[str, str]] = {}
             for at, text in found.items():
-                rows.setdefault(row_of(at), []).append(text)
-            for row, held in rows.items():
+                rows.setdefault(row_of(at), {})[at] = text
+            for row, by_address in rows.items():
+                held = list(by_address.values())
+                cells = keyed_cells.get(f"{key}|{row}", [])
+                if (cells and not form and (table, row) not in unseen and row not in truth.headers.get(key, [])
+                        and all(c.payment is None for c in cells)):
+                    persons = {c.person for c in cells}
+                    person = people.get(cells[0].person)
+                    if len(persons) == 1 and person:
+                        problems += [f"{key}|{at}: a value not in the key"
+                                     for at in _left_out(by_address, cells, person)]
+                        if (fold(table) in map(fold, person.teams) and (path.name, table, person.id) not in sheet_cells
+                                and all(c.field != "enrolment.team" for c in cells)):
+                            problems.append(f"{key}|{row}: no sheet name cell")
+                    problems += [f"{key}|{c.at}: a damaged value of a person not in the row" for c in cells
+                                 if not c.ok and c.field.endswith(("birth_date", "email", "phone"))
+                                 and [o.person for o in cells].count(c.person) == 1 and any(o.ok for o in cells)
+                                 and len(persons) > 1]
                 if (f"{key}|{row}" in keyed_cells or (table, row) in unseen or row in truth.headers.get(key, [])
                         or (not form and int(row) < first) or [fold(t) for t in held] in headers):
                     continue

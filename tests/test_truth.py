@@ -39,7 +39,8 @@ def test_check_pack(tmp_path):
     assert check_pack(tmp_path) == []
     truth["cells"][0]["at"] = "L3:1"
     write(tmp_path, truth)
-    assert check_pack(tmp_path) == ["clenove.csv|csv|L3:1"]
+    # the wrong address, and the name it left behind: both lines name an address only
+    assert check_pack(tmp_path) == ["clenove.csv|csv|L3:1", "clenove.csv|csv|L2:1: a value not in the key"]
 
 
 def test_true_plan(tmp_path):
@@ -316,6 +317,56 @@ def header_value(truth):
     truth["cells"].append({**cell_at(truth, OFFICE, "A3"), "at": "A5", "raw": "Jméno", "ok": False})
 
 
+def twice(key):
+    def spoil(truth):
+        truth[key].append(dict(truth[key][0]))
+    return spoil
+
+
+def moved_damaged(truth):
+    cell_at(truth, SECTION, "L3:3")["person"] = 2
+
+
+def team_sheets(folder):
+    """A coach's workbook: one sheet per team, the sheet's name is the only place that says it."""
+    truth = club(folder)
+    book = openpyxl.Workbook()
+    book.active.title = "Žáci"
+    book.active.append(["Jan Novák"])
+    book.active.append(["Ema Malá"])
+    book.save(folder / "treneri.xlsx")
+    for person, name in ((1, "Jan Novák"), (2, "Ema Malá")):
+        truth["people"][person - 1]["teams"] = ["Žáci"]
+        base = {"file": "treneri.xlsx", "table": "Žáci", "person": person, "payment": None, "ok": True, "label": None}
+        truth["cells"] += [{**base, "at": f"A{person}", "raw": name, "field": "member.full_name"},
+                           {**base, "at": "sheet name", "raw": "Žáci", "field": "enrolment.team"}]
+    write(folder, truth)
+    return truth
+
+
+def sheet_cell(truth, person):
+    return next(c for c in truth["cells"] if c["at"] == "sheet name" and c["person"] == person)
+
+
+TEAM = {
+    "other team than the sheet": (lambda t: t["people"][0].update(teams=["Dorost"]),
+                                  ["treneri.xlsx|Žáci|sheet name" + NOT_OK]),
+    "sheet team not ok": (lambda t: sheet_cell(t, 1).update(ok=False), ["treneri.xlsx|Žáci|sheet name" + NOT_OK]),
+    "no sheet name cell": (lambda t: t["cells"].remove(sheet_cell(t, 2)),
+                           ["treneri.xlsx|Žáci|2: no sheet name cell"]),
+}
+
+
+@pytest.mark.parametrize("name", TEAM)
+def test_check_pack_wrong_team(tmp_path, name):
+    truth = team_sheets(tmp_path)
+    assert check_pack(tmp_path) == []
+    spoil, expected = TEAM[name]
+    spoil(truth)
+    write(tmp_path, truth)
+    assert check_pack(tmp_path) == expected
+
+
 BAD = {
     "payment owner": (owner, ["payment 1: unknown person"] + [f"{PAID}{c}2: payment of another person" for c in "ABCD"]),
     "damaged phone ok": (lambda t: cell_at(t, SECTION, "L3:3").update(ok=True), [SECTION + "L3:3" + NOT_OK]),
@@ -337,6 +388,13 @@ BAD = {
     "value in a header": (header_value, [OFFICE + "A5: a value in a header row"]),
     "repeated header": (lambda t: t["headers"]["office.xlsx|Členové"].append("5"),
                         ["header " + OFFICE + "5: a repeated header row"]),
+    "person twice": (twice("people"), ["people: an id used twice"]),
+    "payment twice": (twice("payments"), ["payments: an id used twice"]),
+    "case twice": (twice("cases"), ["cases: an id used twice"]),
+    "removed e-mail": (lambda t: drop(t, OFFICE, "D3"), [OFFICE + "D3: a value not in the key"]),
+    "removed birth date": (lambda t: drop(t, OFFICE, "C3"), [OFFICE + "C3: a value not in the key"]),
+    "removed first name": (lambda t: drop(t, OFFICE, "A3"), [OFFICE + "A3: a value not in the key"]),
+    "damaged value of another person": (moved_damaged, [SECTION + "L3:3: a damaged value of a person not in the row"]),
 }
 
 
