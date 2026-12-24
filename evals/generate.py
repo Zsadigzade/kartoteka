@@ -732,6 +732,10 @@ def reachable(truth: Truth) -> int:
         return not member_row(cells) and words(names) in held
 
     free = [cells for key, cells in rows.items() if key not in asked and not waits(cells)]
+    # a team from the sheet's name comes with that person's row on the sheet: no such row free, no team
+    with_row = {(c.file, c.table, c.person) for cells in free for c in cells if c.at != "sheet name"}
+    free = [cells for cells in free
+            if cells[0].at != "sheet name" or (cells[0].file, cells[0].table, cells[0].person) in with_row]
     counted = set()
     for cells in filter(member_row, free):
         right = {(c.person, name) for c in cells if c.ok for name in shorts(c)}

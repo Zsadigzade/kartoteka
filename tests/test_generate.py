@@ -262,3 +262,14 @@ def test_reachable_row_waits_for_a_held_name():
              + row_cells(7, 2, first="Petr", last="Novák", team="B"))             # coach: Jan's guardian
     assert reachable(hand_made(people, cells, held=[3])) == 6  # the two office rows
     assert reachable(hand_made(people, cells)) == 10
+
+
+def test_reachable_sheet_name_waits_with_its_row():
+    """A team from the sheet's name comes with the person's row on that sheet; a waiting row brings none."""
+    cells = (row_cells(2, 1, first="Jan", last="Novák", born="3. 4. 2014")        # office
+             + row_cells(3, 1, first="Jan", last="Novák", born="03/04/2014")      # section, held
+             + [{**cell, "file": "b.xlsx", "table": "A"} for cell in row_cells(4, 1, first="Jan", last="Novák")]
+             + [{"file": "b.xlsx", "table": "A", "at": "sheet name", "raw": "A", "field": "enrolment.team",
+                 "person": 1, "payment": None, "ok": True, "label": None}])
+    assert reachable(hand_made({1: JAN}, cells, held=[3])) == 3
+    assert reachable(hand_made({1: JAN}, cells)) == 4
