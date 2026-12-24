@@ -121,8 +121,17 @@ def _holds(file: LayoutFile) -> set[str]:
     return held
 
 
+def _texts(value, path=()):
+    if isinstance(value, str):
+        yield ".".join(path), value
+    elif isinstance(value, (dict, list)):
+        for key, part in value.items() if isinstance(value, dict) else enumerate(value):
+            yield from _texts(part, (*path, str(key)))
+
+
 def layout_problems(layout: Layout) -> list[str]:
-    problems = []
+    problems = [f"{path}: a line break in a text" for path, text in _texts(layout.model_dump())
+                if "".join(text.splitlines()) != text]
     files = {file.role: file for file in layout.files}
     for role in ROLES:
         found = sum(file.role == role for file in layout.files)

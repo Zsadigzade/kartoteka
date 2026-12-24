@@ -156,3 +156,12 @@ def test_layout_problems():
 def test_layout_schema_for_codex():
     schema = json.dumps(Layout.model_json_schema())
     assert '"default"' not in schema and '"additionalProperties": false' in schema
+
+
+def test_no_line_breaks():
+    """A CSV address counts records and a PDF address counts lines: a break inside a text shifts both."""
+    data = layout().model_dump()
+    data["files"][0]["title_rows"][0] = "Team\n2026"
+    data["form"]["labels"][0]["label"] = "Jméno\u2028dítěte"
+    assert layout_problems(Layout.model_validate(data)) == ["files.0.title_rows.0: a line break in a text",
+                                                            "form.labels.0.label: a line break in a text"]
