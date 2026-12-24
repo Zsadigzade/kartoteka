@@ -247,23 +247,32 @@ def _answers(case: Case, cells: list[TruthCell], people: dict, payments: dict) -
 
 
 def _member_row(texts: list[str], people: list[Person], form: bool) -> bool:
-    """A row (on a form: a page) with a member's whole name and, elsewhere in it, something with a digit.
-    A guardian's name counts too where a date and an amount stand beside it: a payment by a parent."""
+    """A row (on a form: a page) with a member's whole name and member data elsewhere in it: an e-mail, a phone,
+    a birth year, or a date beside another number. A note about a member ("12 gólů", a signed date) is none.
+    A guardian's name counts too where a date stands beside another number: a payment by a parent."""
     folded = [fold(t) for t in texts]
-    digits = {i for i, t in enumerate(texts) if re.search(r"\d", t)}
-    paid = any(read_date(t, "payment.paid_on") for t in texts) and any(_hellers(t) is not None for t in texts)
+    numbers = {i for i, t in enumerate(texts) if re.search(r"\d", t)}
+    data = {i for i, t in enumerate(texts)
+            if "@" in t or re.search(r"\b(19[3-9]\d|20[01]\d|202[0-2])\b", t) or len(re.sub(r"\D", "", t)) >= 9}
+    dates = {i for i, t in enumerate(texts) if read_date(t, "payment.paid_on")}
+    paid = any(numbers - {i} for i in dates)
     for person in people:
         first, last, guardian = (fold(person.fields.get(k, "")) for k in ("first_name", "last_name", "guardian_name"))
         names = [f"{first} {last}", f"{last} {first}"] if first and last else []
         if paid and guardian:
             names += [guardian, " ".join(guardian.split()[::-1])]
         if form:
-            held = {i for i, text in enumerate(folded) if any(f" {name} " in f" {text} " for name in names)}
+            def lines(words):
+                return {i for i, text in enumerate(folded) if f" {words} " in f" {text} "}
+
+            held = {i for name in names for i in lines(name)}
+            if first and last and lines(first) and lines(last):
+                held |= lines(first) | lines(last)
         else:
             held = {i for i, text in enumerate(folded) if text in names}
             if first and last and first in folded and last in folded:
                 held |= {folded.index(first), folded.index(last)}
-        if held and digits - held:
+        if held and (data - held or paid):
             return True
     return False
 

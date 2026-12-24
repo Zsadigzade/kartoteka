@@ -186,7 +186,9 @@ def club(folder):
                 ["Ota", "Dvořák", "3/4/2014", None, "608 111 222"],
                 ["Celkem", "3 členové"],
                 ["Pozn.: Jan Novák zaplatí do 5. 5."],
-                ["Poznámka", "Jan Novák", "zaplatí příště"]]:
+                ["Poznámka", "Jan Novák", "zaplatí příště"],
+                ["Nejlepší střelec", "Jan Novák", "12 gólů"],
+                ["Zapsal", "Jan Novák", "1. 2. 2026"]]:
         sheet.append(row)
     old = book.create_sheet("staré")
     old.append(["Ema", "Malá", "1. 1. 2000"])
@@ -215,6 +217,9 @@ def club(folder):
     pdf.add_page()
     pdf.set_font("dejavu", size=11)
     for line in ["Jméno: Ema Malá", "Datum narození: 3. 4. 2014", "Telefon: +420 603 000 111"]:
+        pdf.cell(text=line, new_x="LMARGIN", new_y="NEXT", h=8)
+    pdf.add_page()  # first name and surname on two lines
+    for line in ["Jméno: Ota", "Příjmení: Dvořák", "Datum narození: 4. 3. 2014"]:
         pdf.cell(text=line, new_x="LMARGIN", new_y="NEXT", h=8)
     pdf.output(str(folder / "form.pdf"))
 
@@ -249,7 +254,10 @@ def club(folder):
         cell(SECTION, "L3:3", "608 111 223", phone, 3, False),
         cell(form, "p1:L1", "Ema Malá", "member.full_name", 2, label="Jméno"),
         cell(form, "p1:L2", "3. 4. 2014", born, 2, label="Datum narození"),
-        cell(form, "p1:L3", "+420 603 000 111", phone, 2, label="Telefon")]
+        cell(form, "p1:L3", "+420 603 000 111", phone, 2, label="Telefon"),
+        cell("form.pdf|page 2|", "p2:L1", "Ota", first, 3, label="Jméno"),
+        cell("form.pdf|page 2|", "p2:L2", "Dvořák", last, 3, label="Příjmení"),
+        cell("form.pdf|page 2|", "p2:L3", "4. 3. 2014", born, 3, label="Datum narození")]
 
     def person(number, first, last, born, **more):
         return {"id": number, "teams": [], "fields": {"first_name": first, "last_name": last, "birth_date": born, **more}}
@@ -324,6 +332,8 @@ BAD = {
     "removed payment": (removed_payment, [PAID + "3: row not in the key"]),
     "removed row": (lambda t: drop(t, SECTION, "L2:"), [SECTION + "2: row not in the key"]),
     "removed form": (lambda t: drop(t, "form.pdf|page 1|", "p1:"), ["form.pdf|page 1|p1: row not in the key"]),
+    "removed form, name on two lines": (lambda t: drop(t, "form.pdf|page 2|", "p2:"),
+                                        ["form.pdf|page 2|p2: row not in the key"]),
     "value in a header": (header_value, [OFFICE + "A5: a value in a header row"]),
     "repeated header": (lambda t: t["headers"]["office.xlsx|Členové"].append("5"),
                         ["header " + OFFICE + "5: a repeated header row"]),
