@@ -2,6 +2,7 @@ import json
 from datetime import date
 
 import openpyxl
+import pytest
 from fpdf import FPDF
 
 from evals.truth import check_pack, load_truth, main, true_plan
@@ -78,3 +79,19 @@ def test_check_pack_workbook_and_pdf(tmp_path):
     write(tmp_path, truth)
     assert check_pack(tmp_path) == ["payment 1: no row with name, date and amount"]
     assert main([str(tmp_path)]) == 1
+
+
+@pytest.mark.parametrize("end", [b"\n", b"\r\n"], ids=["lf", "crlf"])
+def test_check_pack_line_ends(tmp_path, end):
+    """A Windows checkout gives CRLF, also inside a quoted cell."""
+    truth = pack(tmp_path)
+    path = tmp_path / "clenove.csv"
+    # the first name gets a line break, so it now takes lines 2 and 3 and Ema moves to line 4
+    data = path.read_bytes().replace(b"Jan;", b'"Jan\nPetr";', 1)
+    path.write_bytes(data.replace(b"\n", end))
+    for cell in truth["cells"]:
+        if cell["raw"] == "Jan":
+            cell["raw"] = "Jan\nPetr"
+        cell["at"] = cell["at"].replace("L3:", "L4:")
+    write(tmp_path, truth)
+    assert check_pack(tmp_path) == []

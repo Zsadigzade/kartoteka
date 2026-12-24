@@ -90,6 +90,8 @@ def _open(path: Path) -> dict[str, dict[str, str]]:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         text = data.decode("cp1250")
+    # A Windows checkout gives CRLF: the cells and line numbers must not depend on it.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
 
     def records(delimiter):
         reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
