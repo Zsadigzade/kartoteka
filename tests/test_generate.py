@@ -8,7 +8,7 @@ import openpyxl
 import pdfplumber
 import pytest
 
-from evals.generate import Layout, generate, layout_problems, main, reachable
+from evals.generate import Layout, _Club, generate, layout_problems, main, reachable
 from evals.truth import Truth, _open, check_pack, load_truth
 from kartoteka.fields import fold, known_field, name_score, parse, proves
 
@@ -214,3 +214,10 @@ def test_form_lines_fit_the_page():
     data["form"]["title"] = "Přihláška " * 12
     data["form"]["labels"][0]["label"] = "Jméno"
     assert layout_problems(Layout.model_validate(data)) == ["form: the title line is wider than the page"]
+
+
+def test_section_birthdays_show_the_order():
+    """A shared birthday such as 4 April reads the same both ways and proves no order."""
+    club = _Club(layout())
+    days = [club.birth(2000, 2000, short_day=True) for _ in range(132)]  # every day that shows the order
+    assert all(day[5:7] != day[8:] for day in days)

@@ -260,7 +260,8 @@ class _Club:
         while True:
             day = date(self.rng.randint(low, high), self.rng.randint(1, 12),
                        self.rng.randint(1, 12 if short_day else 28)).isoformat()
-            if day not in self.births:
+            # short days serve the slash dates: 4 April reads the same both ways and proves no order
+            if day not in self.births and not (short_day and day[5:7] == day[8:]):
                 self.births.add(day)
                 return day
 
