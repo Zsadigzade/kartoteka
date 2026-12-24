@@ -6,7 +6,7 @@ import openpyxl
 import pytest
 from fpdf import FPDF
 
-from evals.truth import check_pack, load_truth, main, true_plan
+from evals.truth import _open, check_pack, load_truth, main, true_plan
 from kartoteka.models import Cell, ColumnPlan, Table, TablePlan
 from kartoteka.read import read
 
@@ -110,3 +110,13 @@ def test_true_plan_form_lines_count_from_0():
         assert items
         for item in items:
             assert item.value in table.rows[item.line][0].text, (table.name, item.line)
+
+
+def test_delimiter_tie(tmp_path):
+    header = "Jmeno, cele\tDatum\tTelefon\n"
+    data = header + "Novakova, Jana\t3. 4. 2014\t777\nMaly, Jan\t5. 6. 2012\t778\n"
+    (tmp_path / "a.csv").write_text(data, encoding="utf-8", newline="\n")
+    assert _open(tmp_path / "a.csv")["csv"]["L2:2"] == "3. 4. 2014"
+    (tmp_path / "a.csv").write_text("a;b,c\nd;e,f\n", encoding="utf-8", newline="\n")
+    with pytest.raises(ValueError, match="cannot tell which sign separates the columns"):
+        _open(tmp_path / "a.csv")

@@ -115,11 +115,14 @@ def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
             yield start, row
             start = reader.line_num + 1
 
-    def evenness(delimiter):  # most rows of one equal width above 1
+    def evenness(delimiter):  # (most rows of one equal width above 1, that width): on a tie the wider wins
         widths = Counter(len(row) for _, row in records(delimiter) if len(row) > 1)
-        return max(widths.values(), default=0)
+        return max(((rows, width) for width, rows in widths.items()), default=(0, 0))
 
-    delimiter = max(";,\t", key=evenness)
+    layouts = {delimiter: evenness(delimiter) for delimiter in ";,\t"}
+    delimiter = max(layouts, key=layouts.get)
+    if layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
+        raise Refused("cannot tell which sign separates the columns")
     found = {(line, column): value for line, row in records(delimiter, strict=True)  # strict: a broken quote refuses
              for column, value in enumerate(row, start=1) if value.strip()}
     if not found:

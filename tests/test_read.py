@@ -120,3 +120,14 @@ def test_limits():
                        ("a.csv", b'a;"open\n'), ("a.xlsx", xlsx(S={"A1": "x", "XFD5000": "y"} | {f"A{i}": "x" for i in range(2, 100)}))]:
         with pytest.raises(Refused):
             read(name, data)
+
+
+def test_delimiter_tie():
+    """"Novakova, Jana" gives the comma as many rows of one width as the tab: the wider layout wins."""
+    header = "Jmeno, cele\tDatum\tTelefon\n"
+    data = header + "Novakova, Jana\t3. 4. 2014\t777\nMaly, Jan\t5. 6. 2012\t778\n"
+    tables, _ = read("a.csv", data.encode())
+    assert [c.text for c in tables[0].rows[1]] == ["Novakova, Jana", "3. 4. 2014", "777"]
+    with pytest.raises(Refused, match="a.csv: cannot tell which sign separates the columns"):
+        read("a.csv", b"a;b,c\nd;e,f\n")
+    assert [c.text for c in read("a.csv", b"name\nJan\n")[0][0].rows[1]] == ["Jan"]
