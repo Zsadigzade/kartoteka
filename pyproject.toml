@@ -1,0 +1,29 @@
+[project]
+name = "kartoteka"
+version = "0.1.0"
+description = "Club files to three clean tables, with the source of every value"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl==3.1.5",
+    "defusedxml==0.7.1",
+    "pdfplumber==0.11.11",
+    "rapidfuzz==4.0.1",
+    "pydantic==2.14.4",
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "python-multipart==0.0.37",
+]
+
+[project.scripts]
+kartoteka = "kartoteka.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "fpdf2==2.9.0"]
+
+[build-system]
+requires = ["uv_build>=0.10.11,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
