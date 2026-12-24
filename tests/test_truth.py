@@ -1,0 +1,80 @@
+import json
+from datetime import date
+
+import openpyxl
+from fpdf import FPDF
+
+from evals.truth import check_pack, load_truth, main, true_plan
+from kartoteka.models import Cell, ColumnPlan, Table, TablePlan
+
+HEADER = ["Jméno", "Příjmení", "Datum narození"]
+ROWS = [["Jan", "Novák", "25. 6. 2012"], ["Ema", "Dvořáková", "3. 4. 2014"]]
+FIELDS = ["member.first_name", "member.last_name", "member.birth_date"]
+
+
+def pack(folder):
+    text = "".join(";".join(row) + "\n" for row in [HEADER, *ROWS])
+    (folder / "clenove.csv").write_text(text, encoding="cp1250", newline="\n")
+    cells = [{"file": "clenove.csv", "table": "csv", "at": f"L{line}:{column}", "raw": raw, "field": FIELDS[column - 1],
+              "person": line - 1, "payment": None, "ok": True, "label": None}
+             for line, row in enumerate(ROWS, start=2) for column, raw in enumerate(row, start=1)]
+    truth = {"people": [{"id": i, "fields": {}, "teams": []} for i in (1, 2)], "payments": [], "cells": cells,
+             "headers": {"clenove.csv|csv": ["1"]}, "cases": []}
+    write(folder, truth)
+    return truth
+
+
+def write(folder, truth):
+    (folder / "truth.json").write_text(json.dumps(truth, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+
+def test_check_pack(tmp_path):
+    truth = pack(tmp_path)
+    assert check_pack(tmp_path) == []
+    truth["cells"][0]["at"] = "L3:1"
+    write(tmp_path, truth)
+    assert check_pack(tmp_path) == ["clenove.csv|csv|L3:1"]
+
+
+def test_true_plan(tmp_path):
+    pack(tmp_path)
+    rows = [[Cell(at=f"L{line}:{column}", text=text) for column, text in enumerate(row, start=1)]
+            for line, row in enumerate([HEADER, *ROWS], start=1)]
+    plan = true_plan(load_truth(tmp_path), "clenove.csv", Table(name="csv", kind="grid", rows=rows))
+    assert plan == TablePlan(header_rows=[0], columns=[ColumnPlan(column=i, field=f) for i, f in enumerate(FIELDS)],
+                             team_from_name=False)
+
+
+def test_check_pack_workbook_and_pdf(tmp_path):
+    """The other two file kinds, a sheet-name team, and the command's exit code."""
+    book = openpyxl.Workbook()
+    book.active.title = "Žáci"
+    book.active.append(["Jan Novák", date(2012, 6, 25), 1200.0])
+    book.save(tmp_path / "platby.xlsx")
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("helvetica", size=12)
+    pdf.cell(text="Phone: 777 123 456")
+    pdf.output(str(tmp_path / "form.pdf"))
+
+    def cell(file, table, at, raw, field, payment=None):
+        return {"file": file, "table": table, "at": at, "raw": raw, "field": field, "person": 1,
+                "payment": payment, "ok": True, "label": None}
+
+    truth = {"people": [{"id": 1, "fields": {}, "teams": ["Žáci"]}],
+             "payments": [{"id": 1, "person": 1, "paid_on": "2012-06-25", "amount": 120000}],
+             "cells": [cell("platby.xlsx", "Žáci", "A1", "Jan Novák", "member.full_name", 1),
+                       cell("platby.xlsx", "Žáci", "B1", "2012-06-25", "payment.paid_on", 1),
+                       cell("platby.xlsx", "Žáci", "C1", "1200", "payment.amount", 1),
+                       cell("platby.xlsx", "Žáci", "sheet name", "Žáci", "enrolment.team"),
+                       cell("form.pdf", "page 1", "p1:L1", "777 123 456", "member.phone")],
+             "headers": {}, "cases": [{"id": "c", "kind": "person", "rows": ["form.pdf|page 1|p1"],
+                                       "field": None, "right": "1"}]}
+    write(tmp_path, truth)
+    assert check_pack(tmp_path) == []
+    assert main([str(tmp_path)]) == 0
+
+    truth["cells"][2]["payment"] = None
+    write(tmp_path, truth)
+    assert check_pack(tmp_path) == ["payment 1: no row with name, date and amount"]
+    assert main([str(tmp_path)]) == 1
