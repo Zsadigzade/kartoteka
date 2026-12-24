@@ -116,7 +116,17 @@ def _open(path: Path) -> dict[str, dict[str, str]]:
         rows, width = layouts[","]
         delimiter = max((d for d in ";\t" if layouts[d][1] > width and prod(layouts[d]) > rows * width),
                         key=layouts.get, default=",")
-    if layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
+
+    def heads(d):  # d splits at least half of the lines alike, and the comma breaks the first of them, the header
+        lines = [(line, len(row)) for line, row in records(d) if any(map(str.strip, row))]
+        head = next((line for line, width in lines if width == layouts[d][1]), None)
+        return (layouts[d][1] > 2 and layouts[d][0] * 2 >= len(lines)
+                and dict((line, len(row)) for line, row in records(",")).get(head) != layouts[","][1])
+
+    # an address or a decimal comma in every row makes the comma as even as the real sign
+    if layouts[","][0] and (real := [d for d in ";\t" if heads(d)]):
+        delimiter = max(real, key=layouts.get)
+    elif layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
         raise ValueError("cannot tell which sign separates the columns")
     return {"csv": {f"L{line}:{column}": value for line, row in records(delimiter)
                     for column, value in enumerate(row, start=1) if value.strip()}}

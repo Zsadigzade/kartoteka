@@ -6,6 +6,7 @@ import openpyxl
 import pytest
 from fpdf import FPDF
 
+from evals.truth import _open
 from kartoteka.read import Refused, page_png, read
 
 
@@ -141,3 +142,24 @@ def test_commas_in_title_rows(sign):
     data = "\n".join(["SK Vrba, z. s.", "Oddíl, sezona 2026", header, *rows]) + "\n"
     tables, _ = read("a.csv", data.encode())
     assert [c.text for c in tables[0].rows[-1]] == ["Nováková, Ola", "3. 4. 2014", "777", "Žáci"]
+
+
+OWN_COMMAS = [["Jméno", "Adresa", "Poplatek"], ["Jan Novák", "Dlouhá 5, Praha", "500,00"],
+              ["Eva Malá", "Krátká 1, Brno", "500,00"], ["Ota Kos", "Nová 2, Praha", "600,00"]]
+
+
+@pytest.mark.parametrize("sign", ["\t", ";"])
+@pytest.mark.parametrize("titles", [["Oddíl A, sezona 2026, stav k 1. 9."],
+                                    ["SK Vrba, z. s., Praha", "Oddíl A, sezona 2026, stav k 1. 9."]], ids=["one", "two"])
+def test_commas_in_titles_and_every_row(tmp_path, sign, titles):
+    """An address and a decimal comma: the comma splits every data row evenly, but not the header."""
+    text = "\n".join([*titles, *map(sign.join, OWN_COMMAS)]) + "\n"
+    tables, _ = read("a.csv", text.encode())
+    assert [c.text for c in tables[0].rows[-1]] == OWN_COMMAS[-1]
+    (tmp_path / "a.csv").write_text(text, encoding="utf-8", newline="\n")
+    assert list(_open(tmp_path / "a.csv")["csv"].values()) == [*titles, *sum(OWN_COMMAS, [])]
+
+
+def test_comma_file_with_semicolons_in_cells():
+    data = "SK Vrba\nJméno,Tým,Pozn.\nJan,A;B;C,x\nEva,A;B;C,y\nOta,A;B;C,z\n".encode()
+    assert [c.text for c in read("a.csv", data)[0][0].rows[-1]] == ["Ota", "A;B;C", "z"]
