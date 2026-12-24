@@ -1,0 +1,668 @@
+{
+ "files": [
+  {
+   "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "name": "platby.xlsx",
+   "active": true,
+   "replayed": false,
+   "rows_read": 6,
+   "not_read": []
+  },
+  {
+   "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "name": "prihlasky.pdf",
+   "active": true,
+   "replayed": true,
+   "rows_read": 16,
+   "not_read": [
+    {
+     "table": "page 4",
+     "at": "p4",
+     "reason": "page without text"
+    }
+   ]
+  },
+  {
+   "sha": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "name": "clenove.xlsx",
+   "active": false,
+   "replayed": false,
+   "rows_read": 30,
+   "not_read": [
+    {
+     "table": "2019",
+     "at": "",
+     "reason": "hidden sheet"
+    }
+   ]
+  }
+ ],
+ "clean": {
+  "members": [
+   {
+    "id": "0a1b2c3d4e5f",
+    "rows": [
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|page 1|p1"
+    ],
+    "fields": {
+     "first_name": {
+      "value": "Jan",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 1",
+        "at": "p1:L2",
+        "raw": "Jan Novák",
+        "page": 1,
+        "box": [
+         0.1,
+         0.1,
+         0.6,
+         0.13
+        ]
+       }
+      ],
+      "answers": []
+     },
+     "last_name": {
+      "value": "Novák",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 1",
+        "at": "p1:L2",
+        "raw": "Jan Novák",
+        "page": 1,
+        "box": [
+         0.1,
+         0.1,
+         0.6,
+         0.13
+        ]
+       }
+      ],
+      "answers": []
+     },
+     "birth_date": {
+      "value": "2012-06-25",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 1",
+        "at": "p1:L3",
+        "raw": "25. 6. 2012",
+        "page": 1,
+        "box": [
+         0.1,
+         0.15,
+         0.6,
+         0.18
+        ]
+       }
+      ],
+      "answers": []
+     }
+    }
+   },
+   {
+    "id": "1f2e3d4c5b6a",
+    "rows": [
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|page 2|p2",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|page 3|p3"
+    ],
+    "fields": {
+     "first_name": {
+      "value": "Ema",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 2",
+        "at": "p2:L2",
+        "raw": "Ema Dvořáková",
+        "page": 2,
+        "box": [
+         0.1,
+         0.1,
+         0.6,
+         0.13
+        ]
+       }
+      ],
+      "answers": []
+     },
+     "last_name": {
+      "value": "Dvořáková",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 2",
+        "at": "p2:L2",
+        "raw": "Ema Dvořáková",
+        "page": 2,
+        "box": [
+         0.1,
+         0.1,
+         0.6,
+         0.13
+        ]
+       }
+      ],
+      "answers": []
+     },
+     "birth_date": {
+      "value": "2014-04-03",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 2",
+        "at": "p2:L3",
+        "raw": "3. 4. 2014",
+        "page": 2,
+        "box": [
+         0.1,
+         0.15,
+         0.6,
+         0.18
+        ]
+       },
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 3",
+        "at": "p3:L3",
+        "raw": "3. 4. 2014",
+        "page": 3,
+        "box": [
+         0.1,
+         0.15,
+         0.6,
+         0.18
+        ]
+       }
+      ],
+      "answers": []
+     }
+    }
+   }
+  ],
+  "enrolments": [
+   {
+    "id": "e1",
+    "rows": [
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb|page 1|p1"
+    ],
+    "fields": {
+     "member": {
+      "value": "0a1b2c3d4e5f",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 1",
+        "at": "p1:L2",
+        "raw": "Jan Novák",
+        "page": 1,
+        "box": [
+         0.1,
+         0.1,
+         0.6,
+         0.13
+        ]
+       }
+      ],
+      "answers": []
+     },
+     "team": {
+      "value": "Žáci",
+      "proofs": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 1",
+        "at": "p1:L4",
+        "raw": "Žáci",
+        "page": 1,
+        "box": [
+         0.1,
+         0.2,
+         0.6,
+         0.23
+        ]
+       }
+      ],
+      "answers": []
+     }
+    }
+   }
+  ],
+  "payments": [
+   {
+    "id": "p1",
+    "rows": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|Platby|5"
+    ],
+    "fields": {
+     "member": {
+      "value": "0a1b2c3d4e5f",
+      "proofs": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "A5",
+        "raw": "Novak Jan",
+        "page": null,
+        "box": null
+       }
+      ],
+      "answers": [
+       "048e1ccdd14c"
+      ]
+     },
+     "paid_on": {
+      "value": "2026-09-15",
+      "proofs": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "B5",
+        "raw": "2026-09-15",
+        "page": null,
+        "box": null
+       }
+      ],
+      "answers": []
+     },
+     "amount": {
+      "value": 120000,
+      "proofs": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "C5",
+        "raw": "1 200,00",
+        "page": null,
+        "box": null
+       }
+      ],
+      "answers": []
+     }
+    }
+   }
+  ],
+  "questions": [
+   {
+    "key": "e99c7195172f",
+    "kind": "date_order",
+    "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|Platby|payment.paid_on",
+    "text": "Day first or month first?",
+    "choices": [
+     {
+      "id": "order",
+      "label": "paid_on",
+      "options": [
+       {
+        "id": "DMY",
+        "label": "Day first",
+        "cells": []
+       },
+       {
+        "id": "MDY",
+        "label": "Month first",
+        "cells": []
+       }
+      ],
+      "cells": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "B7",
+        "raw": "03/04/2026",
+        "page": null,
+        "box": null
+       }
+      ]
+     }
+    ],
+    "rows": 2,
+    "answer": null
+   },
+   {
+    "key": "b50cc6347403",
+    "kind": "rows",
+    "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|Platby",
+    "text": "Is this row data?",
+    "choices": [
+     {
+      "id": "9",
+      "label": "Row 9",
+      "options": [
+       {
+        "id": "not_data",
+        "label": "Not data",
+        "cells": []
+       },
+       {
+        "id": "data",
+        "label": "Data",
+        "cells": []
+       }
+      ],
+      "cells": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "A9",
+        "raw": "Platby 1.1.2026",
+        "page": null,
+        "box": null
+       }
+      ]
+     }
+    ],
+    "rows": 1,
+    "answer": null
+   },
+   {
+    "key": "80a659cbb565",
+    "kind": "columns",
+    "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|Platby",
+    "text": "What is in this column?",
+    "choices": [
+     {
+      "id": "3",
+      "label": "Kontakt",
+      "options": [
+       {
+        "id": "nothing",
+        "label": "Nothing",
+        "cells": []
+       },
+       {
+        "id": "member.phone",
+        "label": "Phone",
+        "cells": []
+       }
+      ],
+      "cells": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "D5",
+        "raw": "777 123 456",
+        "page": null,
+        "box": null
+       }
+      ]
+     }
+    ],
+    "rows": 1,
+    "answer": null
+   },
+   {
+    "key": "036bcd71123b",
+    "kind": "conflict",
+    "subject": "1f2e3d4c5b6a|phone",
+    "text": "Which phone is right?",
+    "choices": [
+     {
+      "id": "value",
+      "label": "Phone of Ema Dvořáková",
+      "options": [
+       {
+        "id": "+420777123456",
+        "label": "+420777123456",
+        "cells": [
+         {
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "file_name": "prihlasky.pdf",
+          "table": "page 2",
+          "at": "p2:L5",
+          "raw": "777 123 456",
+          "page": 2,
+          "box": [
+           0.1,
+           0.25,
+           0.6,
+           0.28
+          ]
+         }
+        ]
+       },
+       {
+        "id": "+420608111222",
+        "label": "+420608111222",
+        "cells": [
+         {
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "file_name": "prihlasky.pdf",
+          "table": "page 3",
+          "at": "p3:L5",
+          "raw": "608 111 222",
+          "page": 3,
+          "box": [
+           0.1,
+           0.25,
+           0.6,
+           0.28
+          ]
+         }
+        ]
+       }
+      ],
+      "cells": [
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 2",
+        "at": "p2:L5",
+        "raw": "777 123 456",
+        "page": 2,
+        "box": [
+         0.1,
+         0.25,
+         0.6,
+         0.28
+        ]
+       },
+       {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "prihlasky.pdf",
+        "table": "page 3",
+        "at": "p3:L5",
+        "raw": "608 111 222",
+        "page": 3,
+        "box": [
+         0.1,
+         0.25,
+         0.6,
+         0.28
+        ]
+       }
+      ]
+     }
+    ],
+    "rows": 1,
+    "answer": null
+   },
+   {
+    "key": "048e1ccdd14c",
+    "kind": "person",
+    "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|Platby|5",
+    "text": "Whose payment is this?",
+    "choices": [
+     {
+      "id": "person",
+      "label": "Jan Novak",
+      "options": [
+       {
+        "id": "0a1b2c3d4e5f",
+        "label": "Jan Novák, 2012-06-25",
+        "cells": [
+         {
+          "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "file_name": "prihlasky.pdf",
+          "table": "page 1",
+          "at": "p1:L2",
+          "raw": "Jan Novák",
+          "page": 1,
+          "box": [
+           0.1,
+           0.1,
+           0.6,
+           0.13
+          ]
+         }
+        ]
+       },
+       {
+        "id": "nobody",
+        "label": "Nobody",
+        "cells": []
+       }
+      ],
+      "cells": [
+       {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "file_name": "platby.xlsx",
+        "table": "Platby",
+        "at": "A5",
+        "raw": "Novak Jan",
+        "page": null,
+        "box": null
+       }
+      ]
+     }
+    ],
+    "rows": 1,
+    "answer": {
+     "person": "0a1b2c3d4e5f"
+    }
+   }
+  ],
+  "problems": [
+   {
+    "reason": "column without a field: 2 rows",
+    "cells": [
+     {
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "file_name": "platby.xlsx",
+      "table": "Platby",
+      "at": "E5",
+      "raw": "hotově",
+      "page": null,
+      "box": null
+     }
+    ]
+   }
+  ],
+  "rows": {
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+    {
+     "table": "Platby",
+     "row": "4",
+     "kind": "header",
+     "reason": ""
+    },
+    {
+     "table": "Platby",
+     "row": "5",
+     "kind": "used",
+     "reason": ""
+    },
+    {
+     "table": "Platby",
+     "row": "7",
+     "kind": "waiting",
+     "reason": "question open"
+    },
+    {
+     "table": "Platby",
+     "row": "9",
+     "kind": "waiting",
+     "reason": "question open"
+    },
+    {
+     "table": "Platby",
+     "row": "10",
+     "kind": "total",
+     "reason": ""
+    },
+    {
+     "table": "Platby",
+     "row": "1",
+     "kind": "title",
+     "reason": ""
+    }
+   ],
+   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+    {
+     "table": "page 1",
+     "row": "p1:L1",
+     "kind": "note",
+     "reason": ""
+    },
+    {
+     "table": "page 1",
+     "row": "p1:L2",
+     "kind": "used",
+     "reason": ""
+    },
+    {
+     "table": "page 2",
+     "row": "p2:L2",
+     "kind": "used",
+     "reason": ""
+    }
+   ]
+  }
+ },
+ "history": [
+  {
+   "id": 1,
+   "at": "2026-12-24T10:01:00+00:00",
+   "actor": "operator",
+   "kind": "import",
+   "text": "clenove.xlsx"
+  },
+  {
+   "id": 2,
+   "at": "2026-12-24T10:02:00+00:00",
+   "actor": "operator",
+   "kind": "import",
+   "text": "platby.xlsx"
+  },
+  {
+   "id": 3,
+   "at": "2026-12-24T10:03:00+00:00",
+   "actor": "operator",
+   "kind": "import",
+   "text": "prihlasky.pdf"
+  },
+  {
+   "id": 4,
+   "at": "2026-12-24T10:04:00+00:00",
+   "actor": "operator",
+   "kind": "undo",
+   "text": "clenove.xlsx"
+  },
+  {
+   "id": 5,
+   "at": "2026-12-24T10:05:00+00:00",
+   "actor": "operator",
+   "kind": "answer",
+   "text": "Whose payment is this? Jan Novák"
+  }
+ ]
+}
