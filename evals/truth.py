@@ -7,15 +7,18 @@ import csv
 import io
 import re
 import sys
+import unicodedata
 from collections import Counter
-from datetime import datetime, time
+from datetime import date, datetime, time, timedelta
 from functools import cache
 from pathlib import Path
+from typing import get_args
 
 import openpyxl
 import pdfplumber
 from pydantic import ValidationError
 
+from kartoteka.fields import fold, read_date
 from kartoteka.models import (ColumnPlan, Field, FormAnswer, FormItem, Kind, Strict, Table, TablePlan, row_of)
 
 
@@ -128,6 +131,152 @@ def _on_line(raw: str, line: str, label: str | None) -> bool:
     return False
 
 
+def _words(text: str) -> Counter:
+    return Counter(re.findall(r"\w+", unicodedata.normalize("NFC", text).casefold()))
+
+
+def _national(phone: str) -> str:
+    digits = re.sub(r"\D", "", phone)
+    digits = digits[2:] if digits.startswith("00") else digits
+    return digits[3:] if len(digits) == 12 and digits.startswith("420") else digits
+
+
+def _hellers(text: str) -> int | None:
+    text = re.sub(r"kč|czk|,-|\.-|\s|'", "", text.casefold())
+    found = re.fullmatch(r"(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,](\d{1,2}))?", text)
+    return int(re.sub(r"\D", "", found[1])) * 100 + int((found[2] or "0").ljust(2, "0")) if found else None
+
+
+def _writes(field: str, raw: str, value, clean: bool) -> bool:
+    """Does `raw` write `value` (hellers for an amount)? clean=False: in any usual way, what ok=true needs.
+    clean=True: as nothing but that value, what ok=false must not be."""
+    short = field.partition(".")[2]
+    if short.endswith(("first_name", "last_name", "guardian_name")) or short.startswith("full_name"):
+        if clean:
+            return _words(raw) == _words(value)
+        return Counter(fold(value).split()) <= Counter(fold(raw).split())
+    if short.endswith("phone"):
+        number = _national(value)
+        if clean:
+            return bool(re.fullmatch(r"[+\d\s\-./()]+", raw)) and _national(raw) == number
+        gap = r"[\s\-./()]*"
+        return bool(number and re.search(rf"(?<!\d)(?:(?:\+|00)?{gap}420{gap})?{gap.join(number)}(?!\d)", raw))
+    if short == "email":
+        if clean:
+            return raw.casefold() == value.casefold()
+        return bool(re.search(rf"(?<![\w.+-]){re.escape(value.casefold())}(?![\w-]|\.\w)", raw.casefold()))
+    if short in ("birth_date", "paid_on"):
+        readings = set(read_date(raw, field).values())
+        if clean:
+            return readings == {value}
+        if readings:
+            return value in readings
+        # a writing read_date does not know: "3. dubna 2014", "3.4.14", a date stored as an Excel number
+        try:
+            day = date.fromisoformat(value)
+        except ValueError:
+            return False
+        if re.fullmatch(r"\d{5}", raw) and date(1899, 12, 30) + timedelta(int(raw)) == day:
+            return True
+        parts = re.findall(r"\d+", raw)
+        parts += [p[a:b] for p in parts if len(p) == 8 for a, b in ((0, 4), (4, 6), (6, 8), (0, 2), (2, 4), (4, 8))]
+        years = (str(day.year), f"{day.year % 100:02}")
+        return any(int(p) == day.day for p in parts) and any(p in years for p in parts)
+    hellers = _hellers(raw)
+    if clean or hellers is not None:
+        return hellers == value
+    return str(value // 100) in re.sub(r"[\s.,']", "", raw)
+
+
+def _value(field: str, person: Person | None, payment: Payment | None):
+    """The key's right value for a cell of this field; "" or None if it names none. Teams are not values."""
+    table, _, short = field.partition(".")
+    if table == "payment":
+        return getattr(payment, short) if payment else None
+    if person is None:
+        return None
+    if short.startswith("full_name"):
+        return " ".join(filter(None, [person.fields.get("first_name"), person.fields.get("last_name")]))
+    return person.fields.get(short, "")
+
+
+def _ok_fault(cell: TruthCell, person: Person | None, payment: Payment | None) -> bool:
+    if cell.field == "enrolment.team":
+        return cell.ok and person is not None and not person.teams
+    value = _value(cell.field, person, payment)
+    if value is None:
+        return False
+    if cell.ok:
+        return value == "" or not _writes(cell.field, cell.raw, value, clean=False)
+    # a payer's own data in a payment row may well equal the member's (a father and son of one name)
+    if cell.payment is not None and cell.field.startswith("member."):
+        return False
+    return value != "" and _writes(cell.field, cell.raw, value, clean=True)
+
+
+def _answers(case: Case, cells: list[TruthCell], people: dict, payments: dict) -> bool:
+    """Is the case's right answer one of the answers its own rows allow?"""
+    right = case.right
+
+    def value(c, field):
+        return _value(field, people.get(c.person), payments.get(c.payment))
+
+    if case.kind == "person":
+        ids = {c.person for c in cells}
+        return len(ids) > 1 if right == "two" else right in {str(i) for i in ids & people.keys()}
+    if case.kind == "date_order":
+        if right not in ("DMY", "MDY"):
+            return False
+        unclear = []  # per ok slash date that both orders read differently: does `right` give the key's date?
+        for c in cells:
+            readings = read_date(c.raw, c.field) if c.ok and c.field.endswith(("birth_date", "paid_on")) else {}
+            if len(set(readings.values())) == 2:
+                unclear.append(readings[right] == value(c, c.field))
+        return not unclear or any(unclear)
+    if case.kind == "rows":
+        return right in ("data", "not_data") and bool(cells) == (right == "data")
+    if case.kind == "columns":
+        fields = [f for f in get_args(Field) if right in (f, f.partition(".")[2])]
+        return right == "nothing" or bool(fields) and (not cells or any(c.field in fields for c in cells))
+    held = [c for c in cells if c.field.partition(".")[2] == case.field]
+    if case.field == "team":
+        return any(fold(right) == fold(team) for c in held if c.person in people for team in people[c.person].teams)
+    stored = [(c, value(c, c.field)) for c in held]
+    return (any(v not in (None, "") and (right == str(v) or _writes(c.field, right, v, clean=False)) for c, v in stored)
+            and any(v not in (None, "") and _writes(c.field, c.raw, v, clean=False) for c, v in stored))
+
+
+def _member_row(texts: list[str], people: list[Person], form: bool) -> bool:
+    """A row (on a form: a page) with a member's whole name and, elsewhere in it, something with a digit.
+    A guardian's name counts too where a date and an amount stand beside it: a payment by a parent."""
+    folded = [fold(t) for t in texts]
+    digits = {i for i, t in enumerate(texts) if re.search(r"\d", t)}
+    paid = any(read_date(t, "payment.paid_on") for t in texts) and any(_hellers(t) is not None for t in texts)
+    for person in people:
+        first, last, guardian = (fold(person.fields.get(k, "")) for k in ("first_name", "last_name", "guardian_name"))
+        names = [f"{first} {last}", f"{last} {first}"] if first and last else []
+        if paid and guardian:
+            names += [guardian, " ".join(guardian.split()[::-1])]
+        if form:
+            held = {i for i, text in enumerate(folded) if any(f" {name} " in f" {text} " for name in names)}
+        else:
+            held = {i for i, text in enumerate(folded) if text in names}
+            if first and last and first in folded and last in folded:
+                held |= {folded.index(first), folded.index(last)}
+        if held and digits - held:
+            return True
+    return False
+
+
+def _unseen(path: Path) -> set[tuple[str, str]]:
+    """(sheet, row) of the hidden sheets and rows of a workbook."""
+    if path.suffix.lower() != ".xlsx":
+        return set()
+    book = openpyxl.load_workbook(path, data_only=True)
+    return {(sheet.title, str(n)) for sheet in book.worksheets for n in range(1, sheet.max_row + 1)
+            if sheet.sheet_state != "visible" or sheet.row_dimensions[n].hidden}
+
+
 def check_pack(folder) -> list[str]:
     folder = Path(folder)
     try:
@@ -146,13 +295,20 @@ def check_pack(folder) -> list[str]:
     def rows(file, table):
         return {row_of(at) for at in (tables(file) or {}).get(table, {})}
 
+    def texts(file, table, row):
+        return [t for at, t in (tables(file) or {}).get(table, {}).items() if row_of(at) == row]
+
+    def header_texts(key):
+        file, _, table = key.partition("|")
+        return [[fold(t) for t in texts(file, table, row)] for row in truth.headers.get(key, [])]
+
     def has_row(key):
         file, table, row = key.split("|") if key.count("|") == 2 else ("", "", "")
         return bool(file) and row in rows(file, table)
 
     problems = []
-    people = {person.id for person in truth.people}
-    payments = {payment.id for payment in truth.payments}
+    people = {person.id: person for person in truth.people}
+    payments = {payment.id: payment for payment in truth.payments}
     in_payment_row: dict[tuple, set[str]] = {}
     for cell in truth.cells:
         found = tables(cell.file)
@@ -169,6 +325,14 @@ def check_pack(folder) -> list[str]:
                 _on_line(cell.raw, text, cell.label) if form else cell.raw == text)
         if not right:
             problems.append(where)
+        elif _ok_fault(cell, people.get(cell.person), payments.get(cell.payment)):
+            problems.append(f"{where}: ok does not match the key's value")
+        if cell.payment in payments and payments[cell.payment].person != cell.person:
+            problems.append(f"{where}: payment of another person")
+        if cell.at != "sheet name" and cell.field != "enrolment.team":
+            key, row = f"{cell.file}|{cell.table}", row_of(cell.at)
+            if row in truth.headers.get(key, []) or [fold(t) for t in texts(cell.file, cell.table, row)] in header_texts(key):
+                problems.append(f"{where}: a value in a header row")
         if cell.person not in people or (cell.payment is not None and cell.payment not in payments):
             problems.append(f"{where}: unknown person or payment")
         if cell.payment is not None:
@@ -176,15 +340,50 @@ def check_pack(folder) -> list[str]:
             in_payment_row.setdefault(row, set()).add(cell.field)
 
     seen = {cell.person for cell in truth.cells}
-    problems += [f"person {i}: no cell" for i in sorted(people - seen)]
+    problems += [f"person {i}: no cell" for i in sorted(people.keys() - seen)]
     whole = [{"member.full_name"}, {"member.full_name_reversed"}, {"member.first_name", "member.last_name"}]
     complete = {key[0] for key, fields in in_payment_row.items()
                 if {"payment.paid_on", "payment.amount"} <= fields and any(name <= fields for name in whole)}
-    problems += [f"payment {i}: no row with name, date and amount" for i in sorted(payments - complete)]
+    problems += [f"payment {i}: no row with name, date and amount" for i in sorted(payments.keys() - complete)]
+    problems += [f"payment {p.id}: unknown person" for p in truth.payments if p.person not in people]
     problems += [f"header {key}|{row}: no such row" for key, numbers in truth.headers.items()
                  for row in numbers if not has_row(f"{key}|{row}")]
-    problems += [f"case {case.id}: no row {key}" for case in truth.cases for key in case.rows if not has_row(key)]
-    problems += [f"case {case.id}: no rows" for case in truth.cases if not case.rows]
+    for key in truth.headers:
+        found = header_texts(key)
+        problems += [f"header {key}|{row}: a repeated header row"
+                     for i, row in enumerate(truth.headers[key]) if found[i] and found[i] in found[:i]]
+    # cases are named by their place in the list: an id is the author's text
+    keyed_cells: dict[str, list[TruthCell]] = {}
+    for cell in truth.cells:
+        keyed_cells.setdefault(f"{cell.file}|{cell.table}|{row_of(cell.at)}", []).append(cell)
+    for number, case in enumerate(truth.cases, start=1):
+        problems += [f"case {number}: no row {key}" for key in case.rows if not has_row(key)]
+        if not case.rows:
+            problems.append(f"case {number}: no rows")
+        elif not _answers(case, [c for key in case.rows for c in keyed_cells.get(key, [])], people, payments):
+            problems.append(f"case {number}: right is not one of the case's answers")
+
+    # and the other way round: a row with a member's data is in the key
+    for path in sorted(folder.iterdir()):
+        if path.suffix.lower() not in (".xlsx", ".csv", ".pdf"):
+            continue
+        if tables(path.name) is None:
+            problems.append(f"{path.name}: cannot open")
+            continue
+        unseen, form = _unseen(path), path.suffix.lower() == ".pdf"
+        for table, found in tables(path.name).items():
+            key = f"{path.name}|{table}"
+            headers = header_texts(key)
+            first = min((int(n) for n in truth.headers.get(key, []) if n.isdigit()), default=0)
+            rows: dict[str, list[str]] = {}
+            for at, text in found.items():
+                rows.setdefault(row_of(at), []).append(text)
+            for row, held in rows.items():
+                if (f"{key}|{row}" in keyed_cells or (table, row) in unseen or row in truth.headers.get(key, [])
+                        or (not form and int(row) < first) or [fold(t) for t in held] in headers):
+                    continue
+                if _member_row(held, truth.people, form):
+                    problems.append(f"{key}|{row}: row not in the key")
     return list(dict.fromkeys(problems))
 
 

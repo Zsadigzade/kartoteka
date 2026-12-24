@@ -22,7 +22,9 @@ def pack(folder):
     cells = [{"file": "clenove.csv", "table": "csv", "at": f"L{line}:{column}", "raw": raw, "field": FIELDS[column - 1],
               "person": line - 1, "payment": None, "ok": True, "label": None}
              for line, row in enumerate(ROWS, start=2) for column, raw in enumerate(row, start=1)]
-    truth = {"people": [{"id": i, "fields": {}, "teams": []} for i in (1, 2)], "payments": [], "cells": cells,
+    people = [{"id": i, "teams": [], "fields": {"first_name": first, "last_name": last, "birth_date": born}}
+              for i, (first, last, born) in enumerate([("Jan", "Novák", "2012-06-25"), ("Ema", "Dvořáková", "2014-04-03")], 1)]
+    truth = {"people": people, "payments": [], "cells": cells,
              "headers": {"clenove.csv|csv": ["1"]}, "cases": []}
     write(folder, truth)
     return truth
@@ -65,7 +67,8 @@ def test_check_pack_workbook_and_pdf(tmp_path):
         return {"file": file, "table": table, "at": at, "raw": raw, "field": field, "person": 1,
                 "payment": payment, "ok": True, "label": None}
 
-    truth = {"people": [{"id": 1, "fields": {}, "teams": ["Žáci"]}],
+    truth = {"people": [{"id": 1, "teams": ["Žáci"], "fields": {"first_name": "Jan", "last_name": "Novák",
+                                                               "phone": "+420777123456"}}],
              "payments": [{"id": 1, "person": 1, "paid_on": "2012-06-25", "amount": 120000}],
              "cells": [cell("platby.xlsx", "Žáci", "A1", "Jan Novák", "member.full_name", 1),
                        cell("platby.xlsx", "Žáci", "B1", "2012-06-25", "payment.paid_on", 1),
@@ -92,6 +95,7 @@ def test_check_pack_line_ends(tmp_path, end):
     # the first name gets a line break, so it now takes lines 2 and 3 and Ema moves to line 4
     data = path.read_bytes().replace(b"Jan;", b'"Jan\nPetr";', 1)
     path.write_bytes(data.replace(b"\n", end))
+    truth["people"][0]["fields"]["first_name"] = "Jan Petr"
     for cell in truth["cells"]:
         if cell["raw"] == "Jan":
             cell["raw"] = "Jan\nPetr"
@@ -164,3 +168,175 @@ def test_form_value_cut(tmp_path, raw, line):
 
 def test_form_line_off_the_page(tmp_path):
     assert form_pack(tmp_path, "777 123 456", "Telefon: 777 123 456", right=True) == ["form.pdf|page 1|p1:L1"]
+
+
+OFFICE, PAID, SECTION = "office.xlsx|Členové|", "platby.xlsx|Platby|", "oddil.csv|csv|"
+
+
+def club(folder):
+    """An honest club that follows the brief in unusual but allowed ways."""
+    book = openpyxl.Workbook()
+    sheet = book.active
+    sheet.title = "Členové"
+    header = ["Jméno", "Příjmení", "Datum narození", "E-mail", "Telefon", "Zákonný zástupce"]
+    for row in [["Členská evidence 2026"], header,
+                ["JAN", "NOVÁK", date(2012, 6, 25), "Jan.Novak@Klub.example", "777-123-456", "Petr Novák"],
+                ["Ema", "Malá", "3. dubna 2014"],  # half filled, a date nobody's reader knows
+                header,
+                ["Ota", "Dvořák", "3/4/2014", None, "608 111 222"],
+                ["Celkem", "3 členové"],
+                ["Pozn.: Jan Novák zaplatí do 5. 5."],
+                ["Poznámka", "Jan Novák", "zaplatí příště"]]:
+        sheet.append(row)
+    old = book.create_sheet("staré")
+    old.append(["Ema", "Malá", "1. 1. 2000"])
+    old.sheet_state = "hidden"
+    book.save(folder / "office.xlsx")
+
+    book = openpyxl.Workbook()
+    sheet = book.active
+    sheet.title = "Platby"
+    for row in [["Plátce", "Za koho", "Datum", "Částka"],
+                ["Petr Novák", "Jan Novák", date(2026, 2, 1), "1.200,- Kč"],  # a parent pays
+                ["Ota Dvořák", "Ota Dvořák", "15.3.2026", "500 Kč hotově"],  # a father named like the son
+                ["Sponzor s.r.o.", None, "2.2.2026", 10000],
+                ["Celkem", None, None, 11700]]:
+        sheet.append(row)
+    book.save(folder / "platby.xlsx")
+
+    (folder / "oddil.csv").write_text(
+        "Příjmení a jméno;Nar.;Kontakt\n"
+        "NOVÁK Jan;25.6.2012;00420 777 123 456 (matka)\n"
+        "Dvorak Ota;4. 3. 2014;608 111 223\n"
+        "Zapsala: Jana Malá, 1. 2. 2026\n", encoding="utf-8", newline="\n")
+
+    pdf = FPDF()
+    pdf.add_font("dejavu", "", str(FONT))
+    pdf.add_page()
+    pdf.set_font("dejavu", size=11)
+    for line in ["Jméno: Ema Malá", "Datum narození: 3. 4. 2014", "Telefon: +420 603 000 111"]:
+        pdf.cell(text=line, new_x="LMARGIN", new_y="NEXT", h=8)
+    pdf.output(str(folder / "form.pdf"))
+
+    def cell(where, at, raw, field, person, ok=True, payment=None, label=None):
+        file, table, _ = where.split("|")
+        return {"file": file, "table": table, "at": at, "raw": raw, "field": field, "person": person,
+                "payment": payment, "ok": ok, "label": label}
+
+    first, last, born, mail, phone = (f"member.{f}" for f in ("first_name", "last_name", "birth_date", "email", "phone"))
+    form = "form.pdf|page 1|"
+    cells = [
+        cell(OFFICE, "A3", "JAN", first, 1), cell(OFFICE, "B3", "NOVÁK", last, 1),
+        cell(OFFICE, "C3", "2012-06-25", born, 1), cell(OFFICE, "D3", "Jan.Novak@Klub.example", mail, 1),
+        cell(OFFICE, "E3", "777-123-456", phone, 1), cell(OFFICE, "F3", "Petr Novák", "member.guardian_name", 1),
+        cell(OFFICE, "A4", "Ema", first, 2), cell(OFFICE, "B4", "Malá", last, 2),
+        cell(OFFICE, "C4", "3. dubna 2014", born, 2),
+        cell(OFFICE, "A6", "Ota", first, 3), cell(OFFICE, "B6", "Dvořák", last, 3),
+        cell(OFFICE, "C6", "3/4/2014", born, 3), cell(OFFICE, "E6", "608 111 222", phone, 3),
+        cell(PAID, "A2", "Petr Novák", "member.full_name", 1, False, 1),
+        cell(PAID, "B2", "Jan Novák", "member.full_name", 1, True, 1),
+        cell(PAID, "C2", "2026-02-01", "payment.paid_on", 1, True, 1),
+        cell(PAID, "D2", "1.200,- Kč", "payment.amount", 1, True, 1),
+        cell(PAID, "A3", "Ota Dvořák", "member.full_name", 3, False, 2),
+        cell(PAID, "B3", "Ota Dvořák", "member.full_name", 3, True, 2),
+        cell(PAID, "C3", "15.3.2026", "payment.paid_on", 3, True, 2),
+        cell(PAID, "D3", "500 Kč hotově", "payment.amount", 3, True, 2),
+        cell(SECTION, "L2:1", "NOVÁK Jan", "member.full_name_reversed", 1),
+        cell(SECTION, "L2:2", "25.6.2012", born, 1),
+        cell(SECTION, "L2:3", "00420 777 123 456 (matka)", phone, 1),
+        cell(SECTION, "L3:1", "Dvorak Ota", "member.full_name_reversed", 3, False),
+        cell(SECTION, "L3:2", "4. 3. 2014", born, 3),
+        cell(SECTION, "L3:3", "608 111 223", phone, 3, False),
+        cell(form, "p1:L1", "Ema Malá", "member.full_name", 2, label="Jméno"),
+        cell(form, "p1:L2", "3. 4. 2014", born, 2, label="Datum narození"),
+        cell(form, "p1:L3", "+420 603 000 111", phone, 2, label="Telefon")]
+
+    def person(number, first, last, born, **more):
+        return {"id": number, "teams": [], "fields": {"first_name": first, "last_name": last, "birth_date": born, **more}}
+
+    def case(kind, rows, right, field=None):
+        return {"id": f"{kind} {right}", "kind": kind, "rows": rows, "field": field, "right": right}
+
+    truth = {
+        "people": [person(1, "Jan", "Novák", "2012-06-25", email="jan.novak@klub.example", phone="+420777123456",
+                          guardian_name="Petr Novák"),
+                   person(2, "Ema", "Malá", "2014-04-03", phone="+420603000111"),
+                   person(3, "Ota", "Dvořák", "2014-03-04", phone="+420608111222")],
+        "payments": [{"id": 1, "person": 1, "paid_on": "2026-02-01", "amount": 120000},
+                     {"id": 2, "person": 3, "paid_on": "2026-03-15", "amount": 50000}],
+        "cells": cells,
+        "headers": {"office.xlsx|Členové": ["2"], "platby.xlsx|Platby": ["1"], "oddil.csv|csv": ["1"]},
+        "cases": [case("person", [PAID + "2"], "1"),
+                  case("date_order", [OFFICE + "6"], "MDY"),
+                  case("rows", [OFFICE + "7"], "not_data"),
+                  case("rows", [OFFICE + "4"], "data"),
+                  case("columns", [SECTION + "1"], "member.phone"),
+                  case("conflict", [OFFICE + "6", SECTION + "3"], "608 111 222", "phone"),
+                  case("person", [OFFICE + "3", OFFICE + "4"], "two")]}
+    write(folder, truth)
+    return truth
+
+
+def test_check_pack_honest_club(tmp_path):
+    club(tmp_path)
+    assert check_pack(tmp_path) == []
+
+
+def cell_at(truth, where, at):
+    file = where.split("|")[0]
+    return next(c for c in truth["cells"] if c["file"] == file and c["at"] == at)
+
+
+def drop(truth, where, start):
+    file = where.split("|")[0]
+    truth["cells"] = [c for c in truth["cells"] if not (c["file"] == file and c["at"].startswith(start))]
+
+
+NOT_OK, NOT_CANDIDATE = ": ok does not match the key's value", ": right is not one of the case's answers"
+
+
+def owner(truth):
+    truth["payments"][0]["person"] = 999
+
+
+def removed_payment(truth):
+    truth["payments"].pop()
+    truth["cells"] = [c for c in truth["cells"] if c["payment"] != 2]
+
+
+def header_value(truth):
+    truth["cells"].append({**cell_at(truth, OFFICE, "A3"), "at": "A5", "raw": "Jméno", "ok": False})
+
+
+BAD = {
+    "payment owner": (owner, ["payment 1: unknown person"] + [f"{PAID}{c}2: payment of another person" for c in "ABCD"]),
+    "damaged phone ok": (lambda t: cell_at(t, SECTION, "L3:3").update(ok=True), [SECTION + "L3:3" + NOT_OK]),
+    "right value not ok": (lambda t: cell_at(t, OFFICE, "B3").update(ok=False), [OFFICE + "B3" + NOT_OK]),
+    "wrong birth date ok": (lambda t: t["people"][1]["fields"].update(birth_date="2014-04-13"),
+                            [OFFICE + "C4" + NOT_OK, "form.pdf|page 1|p1:L2" + NOT_OK]),
+    "wrong amount ok": (lambda t: t["payments"][0].update(amount=12000), [PAID + "D2" + NOT_OK]),
+    "person case": (lambda t: t["cases"][0].update(right="3"), ["case 1" + NOT_CANDIDATE]),
+    "two people": (lambda t: t["cases"][0].update(right="two"), ["case 1" + NOT_CANDIDATE]),
+    "date order": (lambda t: t["cases"][1].update(right="DMY"), ["case 2" + NOT_CANDIDATE]),
+    "rows": (lambda t: t["cases"][2].update(right="data"), ["case 3" + NOT_CANDIDATE]),
+    "columns": (lambda t: t["cases"][4].update(right="telefon"), ["case 5" + NOT_CANDIDATE]),
+    "conflict": (lambda t: t["cases"][5].update(right="608 111 223"), ["case 6" + NOT_CANDIDATE]),
+    "removed payment": (removed_payment, [PAID + "3: row not in the key"]),
+    "removed row": (lambda t: drop(t, SECTION, "L2:"), [SECTION + "2: row not in the key"]),
+    "removed form": (lambda t: drop(t, "form.pdf|page 1|", "p1:"), ["form.pdf|page 1|p1: row not in the key"]),
+    "value in a header": (header_value, [OFFICE + "A5: a value in a header row"]),
+    "repeated header": (lambda t: t["headers"]["office.xlsx|Členové"].append("5"),
+                        ["header " + OFFICE + "5: a repeated header row"]),
+}
+
+
+@pytest.mark.parametrize("name", BAD)
+def test_check_pack_wrong_key(tmp_path, name):
+    truth = club(tmp_path)
+    spoil, expected = BAD[name]
+    spoil(truth)
+    write(tmp_path, truth)
+    problems = check_pack(tmp_path)
+    assert sorted(problems) == sorted(expected)
+    for cell in truth["cells"]:  # addresses and rule names only, never what a cell holds
+        assert not any(cell["raw"] in line for line in problems if len(cell["raw"]) > 3)
