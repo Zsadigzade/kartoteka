@@ -5,6 +5,7 @@ check_pack prints addresses and ids only: nobody may see the values of a held-ou
 
 import csv
 import io
+import re
 import sys
 from collections import Counter
 from datetime import datetime, time
@@ -82,7 +83,8 @@ def _open(path: Path) -> dict[str, dict[str, str]]:
                               if _stored(cell.value).strip()} for sheet in book.worksheets}
     if suffix == ".pdf":
         with pdfplumber.open(path) as pdf:
-            return {f"page {n}": {f"p{n}:L{i}": line["text"]
+            # a line that leaves the page keeps its address but holds nothing anyone can read
+            return {f"page {n}": {f"p{n}:L{i}": line["text"] if -1 <= line["x0"] and line["x1"] <= page.width + 1 else ""
                                   for i, line in enumerate(page.extract_text_lines(), start=1)}
                     for n, page in enumerate(pdf.pages, start=1)}
     data = path.read_bytes()
@@ -110,6 +112,20 @@ def _open(path: Path) -> dict[str, dict[str, str]]:
         raise ValueError("cannot tell which sign separates the columns")
     return {"csv": {f"L{line}:{column}": value for line, row in records(delimiter)
                     for column, value in enumerate(row, start=1) if value.strip()}}
+
+
+def _on_line(raw: str, line: str, label: str | None) -> bool:
+    """The whole value stands on the form line, not a piece of a longer word or number."""
+    if label and line.casefold().startswith(label.casefold()):
+        line = line[len(label):]
+    for found in re.finditer(f"(?={re.escape(raw)})", line):
+        before, after = line[:found.start()], line[found.start() + len(raw):]
+        word = (before[-1:].isalnum() and raw[:1].isalnum()) or (after[:1].isalnum() and raw[-1:].isalnum())
+        number = (raw[:1].isdigit() and before.rstrip(" .")[-1:].isdigit()
+                  or raw.rstrip(" .")[-1:].isdigit() and after.lstrip(" .")[:1].isdigit())
+        if not word and not number:
+            return True
+    return False
 
 
 def check_pack(folder) -> list[str]:
@@ -149,7 +165,8 @@ def check_pack(folder) -> list[str]:
         else:
             text = found.get(cell.table, {}).get(cell.at)
             form = cell.file.lower().endswith(".pdf")
-            right = text is not None and bool(cell.raw) and (cell.raw in text if form else cell.raw == text)
+            right = text is not None and bool(cell.raw) and (
+                _on_line(cell.raw, text, cell.label) if form else cell.raw == text)
         if not right:
             problems.append(where)
         if cell.person not in people or (cell.payment is not None and cell.payment not in payments):

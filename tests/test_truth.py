@@ -6,6 +6,7 @@ import openpyxl
 import pytest
 from fpdf import FPDF
 
+from evals.generate import FONT
 from evals.truth import _open, check_pack, load_truth, main, true_plan
 from kartoteka.models import Cell, ColumnPlan, Table, TablePlan
 from kartoteka.read import read
@@ -120,3 +121,46 @@ def test_delimiter_tie(tmp_path):
     (tmp_path / "a.csv").write_text("a;b,c\nd;e,f\n", encoding="utf-8", newline="\n")
     with pytest.raises(ValueError, match="cannot tell which sign separates the columns"):
         _open(tmp_path / "a.csv")
+
+
+def form_pack(folder, raw, line, label="Telefon", field="member.phone", right=False):
+    """A one-line form; the key says `raw` stands on it."""
+    pdf = FPDF()
+    pdf.add_font("dejavu", "", str(FONT))
+    pdf.add_page()
+    pdf.set_font("dejavu", size=11)
+    if right:  # starts near the right edge: the end of the line is not on the page
+        pdf.set_x(180)
+    pdf.cell(text=line)
+    pdf.output(str(folder / "form.pdf"))
+    write(folder, {"people": [{"id": 1, "teams": [], "fields": {
+        "first_name": "Jan", "last_name": "Novák", "birth_date": "2014-04-03", "phone": "+420777123456"}}],
+        "payments": [], "headers": {}, "cases": [], "cells": [{
+            "file": "form.pdf", "table": "page 1", "at": "p1:L1", "raw": raw, "field": field, "person": 1,
+            "payment": None, "ok": True, "label": label}]})
+    return check_pack(folder)
+
+
+@pytest.mark.parametrize("raw, line, label", [
+    ("777 123 456", "Telefon: 777 123 456", "Telefon"),
+    ("777 123 456", "Telefon: 777 123 456 (matka)", "Telefon"),
+    ("777 123 456", "Jméno: Jan Novák  Telefon: 777 123 456", "Telefon"),
+    ("777 123 456", "Telefon 2 ...... 777 123 456", "Telefon 2"),
+    ("+420 777 123 456", "+420 777 123 456", "Telefon"),  # the label stands above
+])
+def test_form_value_whole(tmp_path, raw, line, label):
+    assert form_pack(tmp_path, raw, line, label) == []
+
+
+@pytest.mark.parametrize("raw, line", [
+    ("777 123 45", "Telefon: 777 123 456"),
+    ("777 123", "Telefon: 777 123 456"),
+    ("123 456", "Telefon: 777 123 456"),
+    ("777 123 456", "Telefon: +420 777 123 456"),
+])
+def test_form_value_cut(tmp_path, raw, line):
+    assert form_pack(tmp_path, raw, line) == ["form.pdf|page 1|p1:L1"]
+
+
+def test_form_line_off_the_page(tmp_path):
+    assert form_pack(tmp_path, "777 123 456", "Telefon: 777 123 456", right=True) == ["form.pdf|page 1|p1:L1"]

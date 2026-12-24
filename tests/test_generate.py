@@ -201,3 +201,16 @@ def test_only_payments_is_a_payment_table():
     assert layout_problems(Layout.model_validate(data)) == []  # a fee in a list with contacts
     add("office", "paid_on")
     assert layout_problems(Layout.model_validate(data)) == ["office: the amount column makes it a payment table"]
+
+
+def test_form_lines_fit_the_page():
+    """A blank line is not in the extracted text and a line wider than the page is cut off."""
+    data = layout().model_dump()
+    data["form"]["title"] = " "
+    data["form"]["labels"][0]["label"] = "W" * 100
+    holds = data["form"]["labels"][0]["holds"]
+    assert layout_problems(Layout.model_validate(data)) == [
+        "form: a blank title or label", f"form: the {holds} line is wider than the page"]
+    data["form"]["title"] = "Přihláška " * 12
+    data["form"]["labels"][0]["label"] = "Jméno"
+    assert layout_problems(Layout.model_validate(data)) == ["form: the title line is wider than the page"]

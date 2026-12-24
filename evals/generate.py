@@ -136,6 +136,39 @@ def _payment_table(holds: set[str]) -> bool:
     return "amount" in holds and ("paid_on" in holds or not holds & contacts)
 
 
+def _form_problems(layout: Layout) -> list[str]:
+    """A blank line is not in the extracted text, and a line wider than the page is cut off."""
+    form = layout.form
+    texts = [form.title, *(label.label for label in form.labels)]
+    problems = [] if all(text.strip() for text in texts) else ["form: a blank title or label"]
+    pdf = FPDF()
+    pdf.add_font("dejavu", "", str(FONT))
+    pdf.add_page()
+    pdf.set_font("dejavu", size=11)
+
+    def wide(text, size):
+        pdf.set_font("dejavu", size=size)
+        return pdf.get_string_width(text) > pdf.epw - 2 * pdf.c_margin
+
+    first = max(MALE + FEMALE, key=pdf.get_string_width)
+    last = max((name for pair in SURNAMES for name in pair), key=pdf.get_string_width)
+    longest = {"first_name": first, "last_name": last, "full_name": f"{first} {last}",
+               "guardian_name": f"{first} {last}", "birth_date": "00. 00. 0000", "phone": "000 000 000",
+               "guardian_phone": "000 000 000", "email": f"{fold(first)}.{fold(last)}999@posta.example",
+               "team": max(layout.teams, key=pdf.get_string_width, default="")}
+    if wide(form.title, 15):
+        problems.append("form: the title line is wider than the page")
+    for label in form.labels:
+        if label.holds not in longest:  # nothing is printed for it
+            continue
+        value = longest[label.holds]
+        lines = [(label.label, 9), (value, 11)] if form.label_position == "line above" else [
+            (f"{label.label}: {value}", 11)]
+        if any(wide(*line) for line in lines):
+            problems.append(f"form: the {label.holds} line is wider than the page")
+    return problems
+
+
 def layout_problems(layout: Layout) -> list[str]:
     problems = [f"{path}: a line break in a text" for path, text in _texts(layout.model_dump())
                 if "".join(text.splitlines()) != text]
@@ -173,6 +206,7 @@ def layout_problems(layout: Layout) -> list[str]:
     if not ("full_name" in form or {"first_name", "last_name"} <= form):
         problems.append("form: no name label")
     problems += [f"form: no {need} label" for need in ("birth_date", "phone") if need not in form]
+    problems += _form_problems(layout)
     if not layout.form.name.endswith(".pdf") or Path(layout.form.name).name != layout.form.name:
         problems.append("form: the file name must be a plain name that ends with .pdf")
     names = [file.name for file in layout.files] + [layout.form.name]
