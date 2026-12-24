@@ -273,3 +273,37 @@ def test_reachable_sheet_name_waits_with_its_row():
                  "person": 1, "payment": None, "ok": True, "label": None}])
     assert reachable(hand_made({1: JAN}, cells, held=[3])) == 3
     assert reachable(hand_made({1: JAN}, cells)) == 4
+
+
+def _file(data, role):
+    return next(f for f in data["files"] if f["role"] == role)
+
+
+def _level(data, level, text):
+    for column in _file(data, "office")["columns"]:
+        column["header"][level] = text or column["header"][1]
+
+
+ODD = {
+    "hidden sheet": (lambda d: _file(d, "office").update(hidden_sheet="2024/2025"),
+                     "office: the hidden sheet's name cannot name a sheet"),
+    "file name": (lambda d: _file(d, "coach").update(name="kdo?.xlsx"),
+                  "coach: the file name must be a plain name that ends with .xlsx"),
+    "names by case": (lambda d: _file(d, "coach").update(name=_file(d, "office")["name"].upper()[:-5] + ".xlsx"),
+                      "two files with one name"),
+    "cp1250": (lambda d: _file(d, "section").update(encoding="cp1250", title_rows=["Teléfono ñ"]),
+               "section: a text that Windows-1250 cannot write"),
+    "control sign": (lambda d: _file(d, "office").update(title_rows=["a\x01b"]),
+                     "files.0.title_rows.0: a control sign in a text"),
+    "blank header row": (lambda d: [c["header"].__setitem__(0, "") for c in _file(d, "office")["columns"]],
+                         "office: a header row with no text"),
+    "equal header rows": (lambda d: _level(d, 0, None), "office: two header rows with the same texts"),
+}
+
+
+@pytest.mark.parametrize("name", ODD)
+def test_odd_layout_is_refused(name):
+    data = layout().model_dump()
+    spoil, expected = ODD[name]
+    spoil(data)
+    assert layout_problems(Layout.model_validate(data)) == [expected]

@@ -18,6 +18,7 @@ from typing import Literal
 
 import openpyxl
 from fpdf import FPDF
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font
 from PIL import Image, ImageDraw, ImageFont
 
@@ -169,9 +170,22 @@ def _form_problems(layout: Layout) -> list[str]:
     return problems
 
 
+def _header_rows(file: LayoutFile) -> list[tuple]:
+    """Each header row's texts as check_pack reads them: a workbook merges equal neighbours in the upper rows."""
+    rows = []
+    for level in range(len(file.columns[0].header)):
+        texts = [column.header[level] for column in file.columns]
+        if file.role != "section" and level < len(file.columns[0].header) - 1:
+            texts = [text for i, text in enumerate(texts) if not i or text != texts[i - 1]]
+        rows.append(tuple(fold(text) for text in texts if text.strip()))
+    return rows
+
+
 def layout_problems(layout: Layout) -> list[str]:
     problems = [f"{path}: a line break in a text" for path, text in _texts(layout.model_dump())
                 if "".join(text.splitlines()) != text]
+    problems += [f"{path}: a control sign in a text" for path, text in _texts(layout.model_dump())
+                 if ILLEGAL_CHARACTERS_RE.search(text)]
     files = {file.role: file for file in layout.files}
     for role in ROLES:
         found = sum(file.role == role for file in layout.files)
@@ -181,11 +195,24 @@ def layout_problems(layout: Layout) -> list[str]:
         held = _holds(file)
         problems += [f"{role}: no {need} column" for need in NEEDED[role] if need not in held]
         suffix = ".csv" if role == "section" else ".xlsx"
-        if not file.name.endswith(suffix) or Path(file.name).name != file.name:
+        if not file.name.endswith(suffix) or Path(file.name).name != file.name or re.search(r'[<>:"|?*]', file.name):
             problems.append(f"{role}: the file name must be a plain name that ends with {suffix}")
         heights = {len(column.header) for column in file.columns}
         if len(heights) != 1 or 0 in heights:
             problems.append(f"{role}: every column needs the same number of header rows, at least one")
+        else:
+            rows = _header_rows(file)
+            if not all(rows):
+                problems.append(f"{role}: a header row with no text")
+            elif len(set(rows)) < len(rows):
+                problems.append(f"{role}: two header rows with the same texts")
+        if role != "section" and file.hidden_sheet and re.search(r"[\[\]:*?/\\]", file.hidden_sheet):
+            problems.append(f"{role}: the hidden sheet's name cannot name a sheet")
+        if role == "section" and file.encoding == "cp1250":
+            texts = [*layout.teams, *file.title_rows, file.total_label or "",
+                     *(text for column in file.columns for text in column.header)]
+            if "".join(texts).encode("cp1250", "ignore").decode("cp1250") != "".join(texts):
+                problems.append("section: a text that Windows-1250 cannot write")
         if role != "section" and "/" in file.date_style:
             problems.append(f"{role}: slash dates belong to the section file only")
         if role == "section" and file.date_style.startswith("excel"):
@@ -210,7 +237,7 @@ def layout_problems(layout: Layout) -> list[str]:
     if not layout.form.name.endswith(".pdf") or Path(layout.form.name).name != layout.form.name:
         problems.append("form: the file name must be a plain name that ends with .pdf")
     names = [file.name for file in layout.files] + [layout.form.name]
-    if len(set(names)) != len(names):
+    if len({name.casefold() for name in names}) != len(names):
         problems.append("two files with one name")
     teams = layout.teams
     if not teams or len({t.lower() for t in teams}) != len(teams) or any(
