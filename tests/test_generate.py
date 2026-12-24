@@ -182,3 +182,22 @@ def test_no_field_twice():
     office["columns"][-2:] = [{**phone, "holds": "note"}, {**phone, "holds": "note"}]
     data["form"]["labels"].pop()
     assert layout_problems(Layout.model_validate(data)) == []
+
+
+def test_only_payments_is_a_payment_table():
+    """SPEC "Payment tables": an amount column beside a payment date, or with no contact column, makes one."""
+    data = layout("dev-2").model_dump()
+    files = {f["role"]: f for f in data["files"]}
+
+    def add(role, holds):
+        header = [holds] * len(files[role]["columns"][0]["header"])
+        files[role]["columns"].append({"header": header, "holds": holds})
+
+    add("coach", "amount")
+    assert layout_problems(Layout.model_validate(data)) == ["coach: the amount column makes it a payment table"]
+    files["coach"]["columns"].pop()
+    if not any(c["holds"] == "amount" for c in files["office"]["columns"]):
+        add("office", "amount")
+    assert layout_problems(Layout.model_validate(data)) == []  # a fee in a list with contacts
+    add("office", "paid_on")
+    assert layout_problems(Layout.model_validate(data)) == ["office: the amount column makes it a payment table"]

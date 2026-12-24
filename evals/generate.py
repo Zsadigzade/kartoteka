@@ -130,6 +130,12 @@ def _texts(value, path=()):
             yield from _texts(part, (*path, str(key)))
 
 
+def _payment_table(holds: set[str]) -> bool:
+    """SPEC "Payment tables"."""
+    contacts = {"email", "phone", "guardian_name", "guardian_phone"}
+    return "amount" in holds and ("paid_on" in holds or not holds & contacts)
+
+
 def layout_problems(layout: Layout) -> list[str]:
     problems = [f"{path}: a line break in a text" for path, text in _texts(layout.model_dump())
                 if "".join(text.splitlines()) != text]
@@ -162,6 +168,8 @@ def layout_problems(layout: Layout) -> list[str]:
         problems += [f"{where}: {held} held twice" for held in sorted(count)
                      if count[held] > 1 and held not in ("note", "row_number")]
     form = {label.holds for label in layout.form.labels}
+    problems += [f"{where}: the amount column makes it a payment table" for where, holds in
+                 [*tables, ("form", form)] if where != "payments" and _payment_table(set(holds))]
     if not ("full_name" in form or {"first_name", "last_name"} <= form):
         problems.append("form: no name label")
     problems += [f"form: no {need} label" for need in ("birth_date", "phone") if need not in form]
