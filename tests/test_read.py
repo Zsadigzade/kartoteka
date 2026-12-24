@@ -1,0 +1,122 @@
+import io
+import zipfile
+from datetime import date, datetime
+
+import openpyxl
+import pytest
+from fpdf import FPDF
+
+from kartoteka.read import Refused, page_png, read
+
+
+def xlsx(**sheets) -> bytes:
+    """sheet name -> {address: value}"""
+    book = openpyxl.Workbook()
+    book.remove(book.active)
+    for name, cells in sheets.items():
+        sheet = book.create_sheet(name)
+        for at, value in cells.items():
+            sheet[at] = value
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+def texts(table):
+    return {cell.at: cell.text for row in table.rows for cell in row if cell.text}
+
+
+def test_addresses():
+    tables, not_read = read("a.xlsx", xlsx(S={"C7": date(2014, 4, 3), "D7": 1250.0, "B7": datetime(2020, 1, 2, 9, 30)}))
+    assert [(t.name, t.kind) for t in tables] == [("S", "grid")]
+    assert [c.at for c in tables[0].rows[0]] == ["A7", "B7", "C7", "D7"]
+    assert texts(tables[0]) == {"B7": "2020-01-02 09:30:00", "C7": "2014-04-03", "D7": "1250"}
+    assert not_read == []
+
+
+def test_blank_rows_not_counted():
+    tables, _ = read("a.xlsx", xlsx(S={"A1": "a", "B2": "b", "A3": "  ", "A5": "c"}))
+    assert [row[0].at for row in tables[0].rows] == ["A1", "A2", "A5"]
+    assert all(len(row) == 2 for row in tables[0].rows)
+    assert tables[0].rows[1][0].text == ""
+
+
+def test_formula_without_value():
+    tables, not_read = read("a.xlsx", xlsx(S={"A1": 1, "A2": "=SUM(A1:A1)"}))
+    assert texts(tables[0]) == {"A1": "1", "A2": "=SUM(A1:A1)"}
+    assert [(n.table, n.at, n.reason) for n in not_read] == [("S", "A2", "formula without a stored value")]
+
+
+def test_hidden_and_empty_sheets_listed():
+    book = openpyxl.load_workbook(io.BytesIO(xlsx(Seen={"A1": "a"}, Old={"A1": "b"}, Blank={})))
+    book["Old"].sheet_state = "hidden"
+    out = io.BytesIO()
+    book.save(out)
+    tables, not_read = read("a.XLSX", out.getvalue())
+    assert [t.name for t in tables] == ["Seen"]
+    assert [(n.table, n.reason) for n in not_read] == [("Old", "hidden sheet"), ("Blank", "empty sheet")]
+
+
+def test_cp1250():
+    tables, _ = read("a.csv", "Jméno;Částka\nNováková;1 250,00\n".encode("cp1250"))
+    assert tables[0].name == "csv"
+    assert texts(tables[0]) == {"L1:1": "Jméno", "L1:2": "Částka", "L2:1": "Nováková", "L2:2": "1 250,00"}
+    bom, _ = read("a.csv", "Jméno,Tým\nJan,A\n".encode("utf-8-sig"))
+    assert texts(bom[0])["L1:1"] == "Jméno"
+
+
+def test_quoted_cell():
+    tables, _ = read("a.csv", b'a;b;c\n"x;y\nz";2;3\n\n4;5\n')
+    assert [[c.at for c in row] for row in tables[0].rows] == [
+        ["L1:1", "L1:2", "L1:3"], ["L2:1", "L2:2", "L2:3"], ["L5:1", "L5:2", "L5:3"]]
+    assert tables[0].rows[1][0].text == "x;y\nz"
+    assert tables[0].rows[2][2].text == ""
+
+
+def test_crlf_reads_like_lf():
+    lf = b'a;b\n"x\ny";2\n3;4\n'
+    expected = read("a.csv", lf)
+    assert expected[0][0].rows[1][0].text == "x\ny"
+    assert read("a.csv", lf.replace(b"\n", b"\r\n")) == expected
+    assert read("a.csv", lf.replace(b"\n", b"\r")) == expected
+
+
+def pdf() -> bytes:
+    doc = FPDF()
+    doc.set_font("helvetica", size=12)
+    doc.add_page()
+    doc.text(20, 20, "Name: Jan Novak")
+    doc.text(20, 40, "Phone: 777 123 456")
+    doc.add_page()
+    doc.rect(10, 10, 50, 50)
+    return bytes(doc.output())
+
+
+def test_pdf_lines():
+    tables, not_read = read("a.pdf", pdf())
+    assert [(t.name, t.kind) for t in tables] == [("page 1", "form")]
+    cell = tables[0].rows[1][0]
+    assert (cell.at, cell.text, cell.page) == ("p1:L2", "Phone: 777 123 456", 1)
+    left, top, right, bottom = cell.box
+    assert 0 < left < right < 1 and 0 < top < bottom < 1
+    assert [(n.table, n.at, n.reason) for n in not_read] == [("page 2", "p2", "no text")]
+    assert page_png(pdf(), 1).startswith(b"\x89PNG")
+    for page in (0, 3):
+        with pytest.raises(Refused):
+            page_png(pdf(), page)
+
+
+def test_limits():
+    def sheets(second: int) -> bytes:
+        return xlsx(A={f"A{i}": "x" for i in range(1, 2501)}, B={f"A{i}": "x" for i in range(1, second + 1)})
+
+    tables, _ = read("a.xlsx", sheets(2500))
+    assert sum(len(t.rows) for t in tables) == 5000
+    broken_zip = io.BytesIO()
+    with zipfile.ZipFile(broken_zip, "w") as z:
+        z.writestr("x.txt", "x")
+    for name, data in [("a.xlsx", sheets(2501)), ("a.csv", (b"y" * 99_999 + b"\n") * 105), ("a.txt", b"a"),
+                       ("a.xlsx", b"not a zip"), ("a.xlsx", broken_zip.getvalue()), ("a.pdf", b"not a pdf"),
+                       ("a.csv", b'a;"open\n'), ("a.xlsx", xlsx(S={"A1": "x", "XFD5000": "y"} | {f"A{i}": "x" for i in range(2, 100)}))]:
+        with pytest.raises(Refused):
+            read(name, data)

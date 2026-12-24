@@ -1,0 +1,145 @@
+"""A file to tables of cells with addresses. No model: what stands in the file, as text."""
+
+import csv
+import io
+from collections import Counter
+from datetime import date, datetime, time
+from pathlib import Path
+
+import openpyxl
+import pdfplumber
+from openpyxl.utils import get_column_letter
+
+from kartoteka.models import Cell, NotRead, Table
+
+MAX_BYTES = 10 * 1024 * 1024
+MAX_ROWS = 5000
+MAX_CELLS = 1_000_000  # rows x width of a sheet: one value far to the right must not fill the memory
+
+
+class Refused(Exception):
+    pass
+
+
+def read(file_name: str, data: bytes) -> tuple[list[Table], list[NotRead]]:
+    reader = {".xlsx": _xlsx, ".csv": _csv, ".pdf": _pdf}.get(Path(file_name).suffix.lower())
+    if reader is None:
+        raise Refused(f"{file_name}: only .xlsx, .csv and .pdf files can be read")
+    if len(data) > MAX_BYTES:
+        raise Refused(f"{file_name}: over 10 MB")
+    try:
+        tables, not_read = reader(data)
+    except Refused as error:
+        raise Refused(f"{file_name}: {error}") from None
+    except Exception as error:  # any library error: the file is the problem
+        raise Refused(f"{file_name}: cannot be opened, the file may be broken") from error
+    if sum(len(table.rows) for table in tables) > MAX_ROWS:
+        raise Refused(f"{file_name}: over 5,000 rows")
+    return tables, not_read
+
+
+def page_png(data: bytes, page: int) -> bytes:
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        if not 1 <= page <= len(pdf.pages):
+            raise Refused(f"no page {page}")
+        out = io.BytesIO()
+        pdf.pages[page - 1].to_image(resolution=150).save(out)
+        return out.getvalue()
+
+
+def _grid(name: str, found: dict[tuple[int, int], str], address) -> Table:
+    """found: (row, column) -> non-blank text. Keeps the filled rows and pads them to one width."""
+    rows = sorted({row for row, _ in found})
+    width = max(column for _, column in found)
+    if len(rows) > MAX_ROWS:
+        raise Refused("over 5,000 rows")
+    if len(rows) * width > MAX_CELLS:
+        raise Refused("too many columns")
+    return Table(name=name, kind="grid", rows=[
+        [Cell(at=address(row, column), text=found.get((row, column), "")) for column in range(1, width + 1)]
+        for row in rows])
+
+
+def _stored(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, datetime) and value.time() == time():
+        value = value.date()
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return value.isoformat() if type(value) is date else str(value)
+
+
+def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
+    values = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+    formulas = openpyxl.load_workbook(io.BytesIO(data))
+    tables, not_read = [], []
+    for sheet in formulas.worksheets:
+        name = sheet.title
+        if sheet.sheet_state != "visible":
+            not_read.append(NotRead(table=name, at="", reason="hidden sheet"))
+            continue
+        stored = values[name]
+        found, unstored = {}, []
+        # _cells: only the cells the file holds; iter_rows would create every cell up to the far corner
+        for (row, column), cell in sorted(sheet._cells.items()):
+            value = cell.value
+            if cell.data_type == "f":
+                value = stored.cell(row, column).value
+                if value is None:
+                    value = getattr(cell.value, "text", cell.value)  # an array formula is an object
+                    unstored.append(NotRead(table=name, at=cell.coordinate, reason="formula without a stored value"))
+            if (text := _stored(value)).strip():
+                found[row, column] = text
+        if found:
+            tables.append(_grid(name, found, lambda row, column: f"{get_column_letter(column)}{row}"))
+            not_read += unstored
+        else:
+            not_read.append(NotRead(table=name, at="", reason="empty sheet"))
+    return tables, not_read
+
+
+def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1250")
+    # A Windows checkout gives CRLF: the cells and line numbers must not depend on it.
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+
+    def records(delimiter, strict=False):
+        """(first line, cells) of each record."""
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=strict)
+        start = 1
+        for row in reader:
+            yield start, row
+            start = reader.line_num + 1
+
+    def evenness(delimiter):  # most rows of one equal width above 1
+        widths = Counter(len(row) for _, row in records(delimiter) if len(row) > 1)
+        return max(widths.values(), default=0)
+
+    delimiter = max(";,\t", key=evenness)
+    found = {(line, column): value for line, row in records(delimiter, strict=True)  # strict: a broken quote refuses
+             for column, value in enumerate(row, start=1) if value.strip()}
+    if not found:
+        return [], [NotRead(table="csv", at="", reason="empty file")]
+    return [_grid("csv", found, lambda line, column: f"L{line}:{column}")], []
+
+
+def _pdf(data: bytes) -> tuple[list[Table], list[NotRead]]:
+    tables, not_read = [], []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for number, page in enumerate(pdf.pages, start=1):
+            left, top = page.bbox[0], page.bbox[1]
+            rows = []
+            for i, line in enumerate(page.extract_text_lines(return_chars=False), start=1):
+                box = tuple(min(max(part, 0.0), 1.0) for part in (
+                    (line["x0"] - left) / page.width, (line["top"] - top) / page.height,
+                    (line["x1"] - left) / page.width, (line["bottom"] - top) / page.height))
+                rows.append([Cell(at=f"p{number}:L{i}", text=line["text"], page=number, box=box)])
+            if rows:
+                tables.append(Table(name=f"page {number}", kind="form", rows=rows))
+            else:
+                not_read.append(NotRead(table=f"page {number}", at=f"p{number}", reason="no text"))
+    return tables, not_read
