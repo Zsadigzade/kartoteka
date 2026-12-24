@@ -1,0 +1,3414 @@
+{
+ "people": [
+  {
+   "id": 1,
+   "fields": {
+    "first_name": "Bohumil",
+    "last_name": "Pokorný",
+    "birth_date": "1971-06-27",
+    "email": "bohumil.pokorny1@posta.example",
+    "phone": "+420698780219"
+   },
+   "teams": []
+  },
+  {
+   "id": 2,
+   "fields": {
+    "first_name": "Bohumil",
+    "last_name": "Pokorný",
+    "birth_date": "2006-11-28",
+    "email": "bohumil.pokorny2@posta.example",
+    "phone": "+420733766938"
+   },
+   "teams": []
+  },
+  {
+   "id": 3,
+   "fields": {
+    "first_name": "Petr",
+    "last_name": "Dvořák",
+    "birth_date": "1984-04-20",
+    "email": "petr.dvorak3@posta.example",
+    "phone": "+420678007882"
+   },
+   "teams": []
+  },
+  {
+   "id": 4,
+   "fields": {
+    "first_name": "Ema",
+    "last_name": "Dvořáková",
+    "birth_date": "2012-07-21",
+    "email": "ema.dvorakova4@posta.example",
+    "phone": "+420797041038",
+    "guardian_name": "Petr Dvořák",
+    "guardian_phone": "+420678007882"
+   },
+   "teams": []
+  },
+  {
+   "id": 5,
+   "fields": {
+    "first_name": "Jiří",
+    "last_name": "Janda",
+    "birth_date": "1978-01-19",
+    "email": "jiri.janda17@posta.example",
+    "phone": "+420636654825"
+   },
+   "teams": []
+  },
+  {
+   "id": 6,
+   "fields": {
+    "first_name": "Filip",
+    "last_name": "Hrubý",
+    "birth_date": "1991-03-28",
+    "email": "filip.hruby18@posta.example",
+    "phone": "+420732860791"
+   },
+   "teams": []
+  },
+  {
+   "id": 7,
+   "fields": {
+    "first_name": "Bohumil",
+    "last_name": "Štěpánek",
+    "birth_date": "2003-12-25",
+    "email": "bohumil.stepanek19@posta.example",
+    "phone": "+420607623085"
+   },
+   "teams": []
+  },
+  {
+   "id": 8,
+   "fields": {
+    "first_name": "Vojtěch",
+    "last_name": "Kopecký",
+    "birth_date": "1994-08-09",
+    "email": "vojtech.kopecky5@posta.example",
+    "phone": "+420704821681"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 9,
+   "fields": {
+    "first_name": "Alena",
+    "last_name": "Kopecká",
+    "birth_date": "1989-06-07",
+    "email": "alena.kopecka6@posta.example",
+    "phone": "+420770565342"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 10,
+   "fields": {
+    "first_name": "Jakub",
+    "last_name": "Tichý",
+    "birth_date": "1971-04-04",
+    "email": "jakub.tichy7@posta.example",
+    "phone": "+420623718954"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 11,
+   "fields": {
+    "first_name": "Libuše",
+    "last_name": "Benešová",
+    "birth_date": "1968-09-09",
+    "email": "libuse.benesova8@posta.example",
+    "phone": "+420768952666"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 12,
+   "fields": {
+    "first_name": "Irena",
+    "last_name": "Kadlecová",
+    "birth_date": "2010-07-12",
+    "phone": "+420779656283"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 13,
+   "fields": {
+    "first_name": "Pavel",
+    "last_name": "Kopecký",
+    "birth_date": "2014-08-03",
+    "phone": "+420795985928"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 14,
+   "fields": {
+    "first_name": "Simona",
+    "last_name": "Ševčíková",
+    "birth_date": "1993-04-08",
+    "phone": "+420766849210"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 15,
+   "fields": {
+    "first_name": "Vojtěch",
+    "last_name": "Mareš",
+    "birth_date": "2013-06-11",
+    "phone": "+420761876005"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 16,
+   "fields": {
+    "first_name": "Magdaléna",
+    "last_name": "Valentová",
+    "birth_date": "2006-09-12",
+    "phone": "+420765311494"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 17,
+   "fields": {
+    "first_name": "Karel",
+    "last_name": "Vaněk",
+    "birth_date": "2012-12-03",
+    "phone": "+420764393122"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 18,
+   "fields": {
+    "first_name": "Lenka",
+    "last_name": "Urbanová",
+    "birth_date": "2011-12-09",
+    "phone": "+420741855036"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 19,
+   "fields": {
+    "first_name": "Kamil",
+    "last_name": "Šimek",
+    "birth_date": "1992-06-11",
+    "phone": "+420645829840"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 20,
+   "fields": {
+    "first_name": "Radek",
+    "last_name": "Kopecký",
+    "birth_date": "2010-04-22",
+    "email": "radek.kopecky20@posta.example",
+    "phone": "+420611127076",
+    "guardian_name": "Daniela Kopecká",
+    "guardian_phone": "+420602657751"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 21,
+   "fields": {
+    "first_name": "Eliška",
+    "last_name": "Kopecká",
+    "birth_date": "2013-01-02",
+    "email": "radek.kopecky20@posta.example",
+    "phone": "+420650076269",
+    "guardian_name": "Irena Kopecká",
+    "guardian_phone": "+420614122967"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 22,
+   "fields": {
+    "first_name": "Karolína",
+    "last_name": "Hájková",
+    "birth_date": "2012-03-24",
+    "email": "karolina.hajkova22@posta.example",
+    "phone": "+420670208140",
+    "guardian_name": "Jitka Hájková",
+    "guardian_phone": "+420669892051"
+   },
+   "teams": []
+  },
+  {
+   "id": 23,
+   "fields": {
+    "first_name": "Adam",
+    "last_name": "Konečný",
+    "birth_date": "1997-01-26",
+    "email": "adam.konecny23@posta.example",
+    "phone": "+420620323262"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 24,
+   "fields": {
+    "first_name": "Anežka",
+    "last_name": "Kučerová",
+    "birth_date": "1982-10-21",
+    "email": "anezka.kucerova24@posta.example",
+    "phone": "+420638389845"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 25,
+   "fields": {
+    "first_name": "Ondřej",
+    "last_name": "Šimek",
+    "birth_date": "1961-05-15",
+    "email": "ondrej.simek25@posta.example",
+    "phone": "+420635425719"
+   },
+   "teams": []
+  },
+  {
+   "id": 26,
+   "fields": {
+    "first_name": "Monika",
+    "last_name": "Bláhová",
+    "birth_date": "2005-03-16",
+    "email": "monika.blahova26@posta.example",
+    "phone": "+420612543136"
+   },
+   "teams": [
+    "Seniors"
+   ]
+  },
+  {
+   "id": 27,
+   "fields": {
+    "first_name": "Milan",
+    "last_name": "Zíka",
+    "birth_date": "1966-01-15",
+    "email": "milan.zika27@posta.example",
+    "phone": "+420669563183"
+   },
+   "teams": []
+  },
+  {
+   "id": 28,
+   "fields": {
+    "first_name": "Monika",
+    "last_name": "Šimková",
+    "birth_date": "1992-06-05",
+    "email": "monika.simkova28@posta.example",
+    "phone": "+420734775333"
+   },
+   "teams": []
+  },
+  {
+   "id": 29,
+   "fields": {
+    "first_name": "Marek",
+    "last_name": "Matoušek",
+    "birth_date": "1986-11-01",
+    "email": "marek.matousek29@posta.example",
+    "phone": "+420690001213"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 30,
+   "fields": {
+    "first_name": "Barbora",
+    "last_name": "Krejčová",
+    "birth_date": "1962-03-06",
+    "email": "barbora.krejcova30@posta.example",
+    "phone": "+420612867714"
+   },
+   "teams": []
+  },
+  {
+   "id": 31,
+   "fields": {
+    "first_name": "Tomáš",
+    "last_name": "Říha",
+    "birth_date": "1974-09-23",
+    "email": "tomas.riha31@posta.example",
+    "phone": "+420633119640"
+   },
+   "teams": [
+    "Juniors"
+   ]
+  },
+  {
+   "id": 32,
+   "fields": {
+    "first_name": "Julie",
+    "last_name": "Dušková",
+    "birth_date": "1988-02-09",
+    "email": "julie.duskova32@posta.example",
+    "phone": "+420679354533"
+   },
+   "teams": []
+  }
+ ],
+ "payments": [
+  {
+   "id": 1,
+   "person": 8,
+   "paid_on": "2026-07-04",
+   "amount": 80000
+  },
+  {
+   "id": 2,
+   "person": 27,
+   "paid_on": "2026-06-13",
+   "amount": 240000
+  },
+  {
+   "id": 3,
+   "person": 28,
+   "paid_on": "2026-10-28",
+   "amount": 80000
+  },
+  {
+   "id": 4,
+   "person": 10,
+   "paid_on": "2026-08-05",
+   "amount": 80000
+  },
+  {
+   "id": 5,
+   "person": 17,
+   "paid_on": "2026-02-04",
+   "amount": 35000
+  },
+  {
+   "id": 6,
+   "person": 30,
+   "paid_on": "2026-02-01",
+   "amount": 150000
+  },
+  {
+   "id": 7,
+   "person": 14,
+   "paid_on": "2026-02-08",
+   "amount": 120000
+  },
+  {
+   "id": 8,
+   "person": 26,
+   "paid_on": "2026-04-04",
+   "amount": 150000
+  },
+  {
+   "id": 9,
+   "person": 4,
+   "paid_on": "2026-01-26",
+   "amount": 120000
+  },
+  {
+   "id": 10,
+   "person": 2,
+   "paid_on": "2026-05-01",
+   "amount": 240000
+  },
+  {
+   "id": 11,
+   "person": 19,
+   "paid_on": "2026-11-13",
+   "amount": 50000
+  },
+  {
+   "id": 12,
+   "person": 5,
+   "paid_on": "2026-04-27",
+   "amount": 240000
+  }
+ ],
+ "cells": [
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A3",
+   "raw": "Bohumil",
+   "field": "member.first_name",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B3",
+   "raw": "Pokorný",
+   "field": "member.last_name",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C3",
+   "raw": "1971-06-27",
+   "field": "member.birth_date",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D3",
+   "raw": "bohumil.pokorny1@posta.example",
+   "field": "member.email",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E3",
+   "raw": "698 780 219",
+   "field": "member.phone",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A4",
+   "raw": "Filip",
+   "field": "member.first_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B4",
+   "raw": "Hrubý",
+   "field": "member.last_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C4",
+   "raw": "1991-03-28",
+   "field": "member.birth_date",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D4",
+   "raw": "filip.hruby18@posta.example",
+   "field": "member.email",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E4",
+   "raw": "732 860 791",
+   "field": "member.phone",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A5",
+   "raw": "Karolína",
+   "field": "member.first_name",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B5",
+   "raw": "Hájková",
+   "field": "member.last_name",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C5",
+   "raw": "2012-03-24",
+   "field": "member.birth_date",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D5",
+   "raw": "karolina.hajkova22@posta.example",
+   "field": "member.email",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E5",
+   "raw": "670 208 140",
+   "field": "member.phone",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "F5",
+   "raw": "Jitka Hájková",
+   "field": "member.guardian_name",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "G5",
+   "raw": "669 892 051",
+   "field": "member.guardian_phone",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A6",
+   "raw": "Petr",
+   "field": "member.first_name",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B6",
+   "raw": "Dvořák",
+   "field": "member.last_name",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C6",
+   "raw": "1984-04-20",
+   "field": "member.birth_date",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D6",
+   "raw": "petr.dvorak3@posta.example",
+   "field": "member.email",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E6",
+   "raw": "678 007 882",
+   "field": "member.phone",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A7",
+   "raw": "Ema",
+   "field": "member.first_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B7",
+   "raw": "Dvořáková",
+   "field": "member.last_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C7",
+   "raw": "2012-07-21",
+   "field": "member.birth_date",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D7",
+   "raw": "ema.dvorakova4@posta.example",
+   "field": "member.email",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E7",
+   "raw": "797 041 038",
+   "field": "member.phone",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "F7",
+   "raw": "Petr Dvořák",
+   "field": "member.guardian_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "G7",
+   "raw": "678 007 882",
+   "field": "member.guardian_phone",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A8",
+   "raw": "Marek",
+   "field": "member.first_name",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B8",
+   "raw": "Matoušek",
+   "field": "member.last_name",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C8",
+   "raw": "1986-11-01",
+   "field": "member.birth_date",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D8",
+   "raw": "marek.matousek29@posta.example",
+   "field": "member.email",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E8",
+   "raw": "690 001 213",
+   "field": "member.phone",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A9",
+   "raw": "Bohumil",
+   "field": "member.first_name",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B9",
+   "raw": "Pokorný",
+   "field": "member.last_name",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C9",
+   "raw": "2006-11-28",
+   "field": "member.birth_date",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D9",
+   "raw": "bohumil.pokorny2@posta.example",
+   "field": "member.email",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E9",
+   "raw": "733 766 938",
+   "field": "member.phone",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A10",
+   "raw": "Libuše",
+   "field": "member.first_name",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B10",
+   "raw": "Benešová",
+   "field": "member.last_name",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C10",
+   "raw": "1968-09-09",
+   "field": "member.birth_date",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D10",
+   "raw": "libuse.benesova8@posta.example",
+   "field": "member.email",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E10",
+   "raw": "768 952 666",
+   "field": "member.phone",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A11",
+   "raw": "Monika",
+   "field": "member.first_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B11",
+   "raw": "Bláhová",
+   "field": "member.last_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C11",
+   "raw": "2005-03-16",
+   "field": "member.birth_date",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D11",
+   "raw": "monika.blahova26@posta.example",
+   "field": "member.email",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E11",
+   "raw": "612 543 136",
+   "field": "member.phone",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A12",
+   "raw": "Eliška",
+   "field": "member.first_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B12",
+   "raw": "Kopecká",
+   "field": "member.last_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C12",
+   "raw": "2013-01-02",
+   "field": "member.birth_date",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D12",
+   "raw": "radek.kopecky20@posta.example",
+   "field": "member.email",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E12",
+   "raw": "650 076 269",
+   "field": "member.phone",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "F12",
+   "raw": "Irena Kopecká",
+   "field": "member.guardian_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "G12",
+   "raw": "614 122 967",
+   "field": "member.guardian_phone",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A13",
+   "raw": "Bohumil",
+   "field": "member.first_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B13",
+   "raw": "Štěpánek",
+   "field": "member.last_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C13",
+   "raw": "2003-12-25",
+   "field": "member.birth_date",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D13",
+   "raw": "bohumil.stepanek19@posta.example",
+   "field": "member.email",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E13",
+   "raw": "607 623 085",
+   "field": "member.phone",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A14",
+   "raw": "Ondřej",
+   "field": "member.first_name",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B14",
+   "raw": "Šimek",
+   "field": "member.last_name",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C14",
+   "raw": "1961-05-15",
+   "field": "member.birth_date",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D14",
+   "raw": "ondrej.simek25@posta.example",
+   "field": "member.email",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E14",
+   "raw": "635 425 719",
+   "field": "member.phone",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A15",
+   "raw": "Milan",
+   "field": "member.first_name",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B15",
+   "raw": "Zíka",
+   "field": "member.last_name",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C15",
+   "raw": "1966-01-15",
+   "field": "member.birth_date",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D15",
+   "raw": "milan.zika27@posta.example",
+   "field": "member.email",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E15",
+   "raw": "669 563 183",
+   "field": "member.phone",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A16",
+   "raw": "Barbora",
+   "field": "member.first_name",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B16",
+   "raw": "Krejčová",
+   "field": "member.last_name",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C16",
+   "raw": "1962-03-06",
+   "field": "member.birth_date",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D16",
+   "raw": "barbora.krejcova30@posta.example",
+   "field": "member.email",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E16",
+   "raw": "612 867 714",
+   "field": "member.phone",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A17",
+   "raw": "Vojtěch",
+   "field": "member.first_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B17",
+   "raw": "Kopecký",
+   "field": "member.last_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C17",
+   "raw": "1994-08-09",
+   "field": "member.birth_date",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D17",
+   "raw": "vojtech.kopecky5@posta.example",
+   "field": "member.email",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E17",
+   "raw": "704 821 681",
+   "field": "member.phone",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A18",
+   "raw": "Alena",
+   "field": "member.first_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B18",
+   "raw": "Kopecká",
+   "field": "member.last_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C18",
+   "raw": "1989-06-07",
+   "field": "member.birth_date",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D18",
+   "raw": "alena.kopecka6@posta.example",
+   "field": "member.email",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E18",
+   "raw": "770 565 342",
+   "field": "member.phone",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A19",
+   "raw": "Monika",
+   "field": "member.first_name",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B19",
+   "raw": "Šimková",
+   "field": "member.last_name",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C19",
+   "raw": "1992-06-05",
+   "field": "member.birth_date",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D19",
+   "raw": "monika.simkova28@posta.example",
+   "field": "member.email",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E19",
+   "raw": "734 775 333",
+   "field": "member.phone",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A20",
+   "raw": "Jiří",
+   "field": "member.first_name",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B20",
+   "raw": "Janda",
+   "field": "member.last_name",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C20",
+   "raw": "1978-01-19",
+   "field": "member.birth_date",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D20",
+   "raw": "jiri.janda17@posta.example",
+   "field": "member.email",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E20",
+   "raw": "636 654 825",
+   "field": "member.phone",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A21",
+   "raw": "Adam",
+   "field": "member.first_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B21",
+   "raw": "Konečný",
+   "field": "member.last_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C21",
+   "raw": "1997-01-26",
+   "field": "member.birth_date",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D21",
+   "raw": "adam.konecny23@posta.example",
+   "field": "member.email",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E21",
+   "raw": "620 323 262",
+   "field": "member.phone",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A22",
+   "raw": "Radek",
+   "field": "member.first_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B22",
+   "raw": "Kopecký",
+   "field": "member.last_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C22",
+   "raw": "2010-04-22",
+   "field": "member.birth_date",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D22",
+   "raw": "radek.kopecky20@posta.example",
+   "field": "member.email",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E22",
+   "raw": "611 127 076",
+   "field": "member.phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "F22",
+   "raw": "Daniela Kopecká",
+   "field": "member.guardian_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "G22",
+   "raw": "602 657 751",
+   "field": "member.guardian_phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A23",
+   "raw": "Jakub",
+   "field": "member.first_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B23",
+   "raw": "Tichý",
+   "field": "member.last_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C23",
+   "raw": "1971-04-04",
+   "field": "member.birth_date",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D23",
+   "raw": "jakub.tichy7@posta.example",
+   "field": "member.email",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E23",
+   "raw": "623 718 954",
+   "field": "member.phone",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A24",
+   "raw": "Anežka",
+   "field": "member.first_name",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B24",
+   "raw": "Kučerová",
+   "field": "member.last_name",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C24",
+   "raw": "1982-10-21",
+   "field": "member.birth_date",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D24",
+   "raw": "anezka.kucerova24@posta.example",
+   "field": "member.email",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E24",
+   "raw": "638 389 845",
+   "field": "member.phone",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A25",
+   "raw": "Tomáš",
+   "field": "member.first_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B25",
+   "raw": "Říha",
+   "field": "member.last_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C25",
+   "raw": "1974-09-23",
+   "field": "member.birth_date",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D25",
+   "raw": "tomas.riha31@posta.example",
+   "field": "member.email",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E25",
+   "raw": "633 119 640",
+   "field": "member.phone",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "A26",
+   "raw": "Julie",
+   "field": "member.first_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "B26",
+   "raw": "Dušková",
+   "field": "member.last_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "C26",
+   "raw": "1988-02-09",
+   "field": "member.birth_date",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "D26",
+   "raw": "julie.duskova32@posta.example",
+   "field": "member.email",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "members.xlsx",
+   "table": "List1",
+   "at": "E26",
+   "raw": "679 354 533",
+   "field": "member.phone",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L2:1",
+   "raw": "Ševčíková",
+   "field": "member.last_name",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L2:2",
+   "raw": "Simona",
+   "field": "member.first_name",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L2:3",
+   "raw": "08/04/1993",
+   "field": "member.birth_date",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L2:4",
+   "raw": "766 849 210",
+   "field": "member.phone",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L2:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L3:1",
+   "raw": "Kopecký",
+   "field": "member.last_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L3:2",
+   "raw": "Vojtěch",
+   "field": "member.first_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L3:3",
+   "raw": "09/08/1994",
+   "field": "member.birth_date",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L3:4",
+   "raw": "704 821 681",
+   "field": "member.phone",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L3:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L4:1",
+   "raw": "Benešová",
+   "field": "member.last_name",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L4:2",
+   "raw": "Libuše",
+   "field": "member.first_name",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L4:3",
+   "raw": "09/09/1968",
+   "field": "member.birth_date",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L4:4",
+   "raw": "768 952 666",
+   "field": "member.phone",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L4:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L5:1",
+   "raw": "Kopecký",
+   "field": "member.last_name",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L5:2",
+   "raw": "Pavel",
+   "field": "member.first_name",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L5:3",
+   "raw": "03/08/2014",
+   "field": "member.birth_date",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L5:4",
+   "raw": "795 985 928",
+   "field": "member.phone",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L5:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L6:1",
+   "raw": "Kadlecová",
+   "field": "member.last_name",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L6:2",
+   "raw": "Irena",
+   "field": "member.first_name",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L6:3",
+   "raw": "12/07/2010",
+   "field": "member.birth_date",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L6:4",
+   "raw": "7.77E+08",
+   "field": "member.phone",
+   "person": 12,
+   "payment": null,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L6:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L7:1",
+   "raw": "Mareš",
+   "field": "member.last_name",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L7:2",
+   "raw": "Vojtěch",
+   "field": "member.first_name",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L7:3",
+   "raw": "11/06/2013",
+   "field": "member.birth_date",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L7:4",
+   "raw": "761 876 005",
+   "field": "member.phone",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L7:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L8:1",
+   "raw": "Tichý",
+   "field": "member.last_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L8:2",
+   "raw": "Jakub",
+   "field": "member.first_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L8:3",
+   "raw": "04/04/1971",
+   "field": "member.birth_date",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L8:4",
+   "raw": "623 718 954",
+   "field": "member.phone",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L8:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L9:1",
+   "raw": "Valentová",
+   "field": "member.last_name",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L9:2",
+   "raw": "Magdaléna",
+   "field": "member.first_name",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L9:3",
+   "raw": "12/09/2006",
+   "field": "member.birth_date",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L9:4",
+   "raw": "765 311 494",
+   "field": "member.phone",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L9:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L10:1",
+   "raw": "Vaněk",
+   "field": "member.last_name",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L10:2",
+   "raw": "Karel",
+   "field": "member.first_name",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L10:3",
+   "raw": "03/12/2012",
+   "field": "member.birth_date",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L10:4",
+   "raw": "764 393 122",
+   "field": "member.phone",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L10:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L11:1",
+   "raw": "Kopecká",
+   "field": "member.last_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L11:2",
+   "raw": "Alena",
+   "field": "member.first_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L11:3",
+   "raw": "07/06/1989",
+   "field": "member.birth_date",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L11:4",
+   "raw": "770 565 342",
+   "field": "member.phone",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L11:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L12:1",
+   "raw": "Urbanová",
+   "field": "member.last_name",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L12:2",
+   "raw": "Lenka",
+   "field": "member.first_name",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L12:3",
+   "raw": "09/12/2011",
+   "field": "member.birth_date",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L12:4",
+   "raw": "741 855 036",
+   "field": "member.phone",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L12:5",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L13:1",
+   "raw": "Šimek",
+   "field": "member.last_name",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L13:2",
+   "raw": "Kamil",
+   "field": "member.first_name",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L13:3",
+   "raw": "11/06/1992",
+   "field": "member.birth_date",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L13:4",
+   "raw": "645 829 840",
+   "field": "member.phone",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "athletics.csv",
+   "table": "csv",
+   "at": "L13:5",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "A2",
+   "raw": "Marek Matoušek",
+   "field": "member.full_name",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "A3",
+   "raw": "Adam Konečný",
+   "field": "member.full_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "A4",
+   "raw": "Tomáš Říha",
+   "field": "member.full_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "A5",
+   "raw": "Karel Vaněk",
+   "field": "member.full_name",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "A6",
+   "raw": "Eliška Kopecká",
+   "field": "member.full_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "A2",
+   "raw": "Radek Kopecký",
+   "field": "member.full_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "A3",
+   "raw": "Anežka Kučerová",
+   "field": "member.full_name",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "A4",
+   "raw": "Monika Bláhová",
+   "field": "member.full_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "A5",
+   "raw": "Irena Kadlecová",
+   "field": "member.full_name",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "A6",
+   "raw": "Jakub Tichý",
+   "field": "member.full_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "sheet name",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "sheet name",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "sheet name",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "sheet name",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Juniors",
+   "at": "sheet name",
+   "raw": "Juniors",
+   "field": "enrolment.team",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "sheet name",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "sheet name",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "sheet name",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "sheet name",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "coaches.xlsx",
+   "table": "Seniors",
+   "at": "sheet name",
+   "raw": "Seniors",
+   "field": "enrolment.team",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A2",
+   "raw": "2026-07-04",
+   "field": "payment.paid_on",
+   "person": 8,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B2",
+   "raw": "Vojtěch Kopecký",
+   "field": "member.full_name",
+   "person": 8,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C2",
+   "raw": "800",
+   "field": "payment.amount",
+   "person": 8,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A3",
+   "raw": "2026-06-13",
+   "field": "payment.paid_on",
+   "person": 27,
+   "payment": 2,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B3",
+   "raw": "Milan Zíka",
+   "field": "member.full_name",
+   "person": 27,
+   "payment": 2,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C3",
+   "raw": "2400",
+   "field": "payment.amount",
+   "person": 27,
+   "payment": 2,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A4",
+   "raw": "2026-10-28",
+   "field": "payment.paid_on",
+   "person": 28,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B4",
+   "raw": "Monika Šimková",
+   "field": "member.full_name",
+   "person": 28,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C4",
+   "raw": "800",
+   "field": "payment.amount",
+   "person": 28,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A5",
+   "raw": "2026-08-05",
+   "field": "payment.paid_on",
+   "person": 10,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B5",
+   "raw": "Jakub Tichý",
+   "field": "member.full_name",
+   "person": 10,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C5",
+   "raw": "800",
+   "field": "payment.amount",
+   "person": 10,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A6",
+   "raw": "2026-02-04",
+   "field": "payment.paid_on",
+   "person": 17,
+   "payment": 5,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B6",
+   "raw": "Karel Vaněk",
+   "field": "member.full_name",
+   "person": 17,
+   "payment": 5,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C6",
+   "raw": "350",
+   "field": "payment.amount",
+   "person": 17,
+   "payment": 5,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A7",
+   "raw": "2026-02-01",
+   "field": "payment.paid_on",
+   "person": 30,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B7",
+   "raw": "Barbora Krejčová",
+   "field": "member.full_name",
+   "person": 30,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C7",
+   "raw": "1500",
+   "field": "payment.amount",
+   "person": 30,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A8",
+   "raw": "2026-02-08",
+   "field": "payment.paid_on",
+   "person": 14,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B8",
+   "raw": "Simona Ševčíková",
+   "field": "member.full_name",
+   "person": 14,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C8",
+   "raw": "1200",
+   "field": "payment.amount",
+   "person": 14,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A9",
+   "raw": "2026-04-04",
+   "field": "payment.paid_on",
+   "person": 26,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B9",
+   "raw": "Monika Bláhová",
+   "field": "member.full_name",
+   "person": 26,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C9",
+   "raw": "1500",
+   "field": "payment.amount",
+   "person": 26,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A10",
+   "raw": "2026-01-26",
+   "field": "payment.paid_on",
+   "person": 4,
+   "payment": 9,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B10",
+   "raw": "Petr Dvořák",
+   "field": "member.full_name",
+   "person": 4,
+   "payment": 9,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C10",
+   "raw": "1200",
+   "field": "payment.amount",
+   "person": 4,
+   "payment": 9,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A11",
+   "raw": "2026-05-01",
+   "field": "payment.paid_on",
+   "person": 2,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B11",
+   "raw": "Bohumil Pokorný",
+   "field": "member.full_name",
+   "person": 2,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C11",
+   "raw": "2400",
+   "field": "payment.amount",
+   "person": 2,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A12",
+   "raw": "2026-11-13",
+   "field": "payment.paid_on",
+   "person": 19,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B12",
+   "raw": "Kamil Šimek",
+   "field": "member.full_name",
+   "person": 19,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C12",
+   "raw": "500",
+   "field": "payment.amount",
+   "person": 19,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "A13",
+   "raw": "2026-04-27",
+   "field": "payment.paid_on",
+   "person": 5,
+   "payment": 12,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "B13",
+   "raw": "Jiří Jandk",
+   "field": "member.full_name",
+   "person": 5,
+   "payment": 12,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "payments.xlsx",
+   "table": "List1",
+   "at": "C13",
+   "raw": "2400",
+   "field": "payment.amount",
+   "person": 5,
+   "payment": 12,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 1",
+   "at": "p1:L3",
+   "raw": "Filip Hrubý",
+   "field": "member.full_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Full name"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 1",
+   "at": "p1:L5",
+   "raw": "21. 7. 1976",
+   "field": "member.birth_date",
+   "person": 6,
+   "payment": null,
+   "ok": false,
+   "label": "Date of birth"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 1",
+   "at": "p1:L7",
+   "raw": "732 860 791",
+   "field": "member.phone",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Phone number"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 1",
+   "at": "p1:L9",
+   "raw": "filip.hruby18@posta.example",
+   "field": "member.email",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 2",
+   "at": "p2:L3",
+   "raw": "Alena Kopecká",
+   "field": "member.full_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": "Full name"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 2",
+   "at": "p2:L5",
+   "raw": "7. 6. 1989",
+   "field": "member.birth_date",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": "Date of birth"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 2",
+   "at": "p2:L7",
+   "raw": "770 565 342",
+   "field": "member.phone",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": "Phone number"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 2",
+   "at": "p2:L9",
+   "raw": "alena.kopecka6@posta.example",
+   "field": "member.email",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 3",
+   "at": "p3:L3",
+   "raw": "Tomáš Říha",
+   "field": "member.full_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": "Full name"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 3",
+   "at": "p3:L5",
+   "raw": "23. 9. 1974",
+   "field": "member.birth_date",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": "Date of birth"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 3",
+   "at": "p3:L7",
+   "raw": "633 119 640",
+   "field": "member.phone",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": "Phone number"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 3",
+   "at": "p3:L9",
+   "raw": "tomas.riha31@posta.example",
+   "field": "member.email",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 4",
+   "at": "p4:L3",
+   "raw": "Bohumil Štěpánek",
+   "field": "member.full_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Full name"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 4",
+   "at": "p4:L5",
+   "raw": "25. 12. 2003",
+   "field": "member.birth_date",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Date of birth"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 4",
+   "at": "p4:L7",
+   "raw": "762 188 419",
+   "field": "member.phone",
+   "person": 7,
+   "payment": null,
+   "ok": false,
+   "label": "Phone number"
+  },
+  {
+   "file": "applications.pdf",
+   "table": "page 4",
+   "at": "p4:L9",
+   "raw": "bohumil.stepanek19@posta.example",
+   "field": "member.email",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail"
+  }
+ ],
+ "headers": {
+  "members.xlsx|List1": [
+   "2"
+  ],
+  "athletics.csv|csv": [
+   "1"
+  ],
+  "coaches.xlsx|Juniors": [
+   "1"
+  ],
+  "coaches.xlsx|Seniors": [
+   "1"
+  ],
+  "payments.xlsx|List1": [
+   "1"
+  ]
+ },
+ "cases": [
+  {
+   "id": "section-dates",
+   "kind": "date_order",
+   "rows": [
+    "athletics.csv|csv|2",
+    "athletics.csv|csv|3",
+    "athletics.csv|csv|5",
+    "athletics.csv|csv|6",
+    "athletics.csv|csv|7",
+    "athletics.csv|csv|9",
+    "athletics.csv|csv|10",
+    "athletics.csv|csv|11",
+    "athletics.csv|csv|12",
+    "athletics.csv|csv|13"
+   ],
+   "field": "birth_date",
+   "right": "DMY"
+  },
+  {
+   "id": "same-name-payment",
+   "kind": "person",
+   "rows": [
+    "payments.xlsx|List1|11"
+   ],
+   "field": null,
+   "right": "2"
+  },
+  {
+   "id": "typo-payment",
+   "kind": "person",
+   "rows": [
+    "payments.xlsx|List1|13"
+   ],
+   "field": null,
+   "right": "5"
+  },
+  {
+   "id": "parent-payment",
+   "kind": "person",
+   "rows": [
+    "payments.xlsx|List1|10"
+   ],
+   "field": null,
+   "right": "4"
+  },
+  {
+   "id": "wrong-birth-date",
+   "kind": "person",
+   "rows": [
+    "members.xlsx|List1|4",
+    "applications.pdf|page 1|p1"
+   ],
+   "field": null,
+   "right": "6"
+  },
+  {
+   "id": "two-phones",
+   "kind": "conflict",
+   "rows": [
+    "members.xlsx|List1|13",
+    "applications.pdf|page 4|p4"
+   ],
+   "field": "phone",
+   "right": "+420607623085"
+  }
+ ]
+}

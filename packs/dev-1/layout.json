@@ -1,0 +1,231 @@
+{
+ "club": "SK Modrá Vrba",
+ "seed": 1,
+ "clean": false,
+ "teams": [
+  "Žáci",
+  "Dorost",
+  "Dospělí"
+ ],
+ "counts": {
+  "office": 30,
+  "section": 14,
+  "both": 6,
+  "coach": 12,
+  "payments": 16,
+  "forms": 5
+ },
+ "files": [
+  {
+   "name": "clenove.xlsx",
+   "role": "office",
+   "title_rows": [
+    "SK Modrá Vrba",
+    "Evidence členů, sezona 2026"
+   ],
+   "columns": [
+    {
+     "header": [
+      "Člen",
+      "Jméno"
+     ],
+     "holds": "first_name"
+    },
+    {
+     "header": [
+      "Člen",
+      "Příjmení"
+     ],
+     "holds": "last_name"
+    },
+    {
+     "header": [
+      "Člen",
+      "Datum narození"
+     ],
+     "holds": "birth_date"
+    },
+    {
+     "header": [
+      "Kontakt",
+      "E-mail"
+     ],
+     "holds": "email"
+    },
+    {
+     "header": [
+      "Kontakt",
+      "Telefon"
+     ],
+     "holds": "phone"
+    },
+    {
+     "header": [
+      "Zákonný zástupce",
+      "Jméno a příjmení"
+     ],
+     "holds": "guardian_name"
+    },
+    {
+     "header": [
+      "Zákonný zástupce",
+      "Telefon"
+     ],
+     "holds": "guardian_phone"
+    },
+    {
+     "header": [
+      "Ostatní",
+      "Tým"
+     ],
+     "holds": "team"
+    },
+    {
+     "header": [
+      "Ostatní",
+      "Poznámka"
+     ],
+     "holds": "note"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "excel and text",
+   "money_style": "1200",
+   "hidden_sheet": "2024",
+   "total_label": null,
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  },
+  {
+   "name": "stolni_tenis.csv",
+   "role": "section",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "Příjmení"
+     ],
+     "holds": "last_name"
+    },
+    {
+     "header": [
+      "Jméno"
+     ],
+     "holds": "first_name"
+    },
+    {
+     "header": [
+      "Datum narození"
+     ],
+     "holds": "birth_date"
+    },
+    {
+     "header": [
+      "Telefon"
+     ],
+     "holds": "phone"
+    },
+    {
+     "header": [
+      "Tým"
+     ],
+     "holds": "team"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "mm/dd/yyyy",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": null,
+   "encoding": "cp1250",
+   "delimiter": ";"
+  },
+  {
+   "name": "treneri.xlsx",
+   "role": "coach",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "č."
+     ],
+     "holds": "row_number"
+    },
+    {
+     "header": [
+      "Příjmení a jméno"
+     ],
+     "holds": "full_name"
+    }
+   ],
+   "name_style": "NOVÁK Jan",
+   "date_style": "d.m.yyyy",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": null,
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  },
+  {
+   "name": "platby.xlsx",
+   "role": "payments",
+   "title_rows": [
+    "Platby 2026"
+   ],
+   "columns": [
+    {
+     "header": [
+      "Datum platby"
+     ],
+     "holds": "paid_on"
+    },
+    {
+     "header": [
+      "Příjmení a jméno"
+     ],
+     "holds": "full_name"
+    },
+    {
+     "header": [
+      "Částka"
+     ],
+     "holds": "amount"
+    }
+   ],
+   "name_style": "Nováková, Jana",
+   "date_style": "excel",
+   "money_style": "1 200,00",
+   "hidden_sheet": null,
+   "total_label": "Celkem",
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  }
+ ],
+ "form": {
+  "name": "prihlasky.pdf",
+  "title": "Přihláška do SK Modrá Vrba",
+  "label_position": "same line",
+  "labels": [
+   {
+    "holds": "full_name",
+    "label": "Jméno a příjmení"
+   },
+   {
+    "holds": "birth_date",
+    "label": "Datum narození"
+   },
+   {
+    "holds": "phone",
+    "label": "Telefon"
+   },
+   {
+    "holds": "email",
+    "label": "E-mail"
+   },
+   {
+    "holds": "team",
+    "label": "Tým"
+   }
+  ]
+ }
+}

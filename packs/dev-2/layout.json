@@ -1,0 +1,194 @@
+{
+ "club": "TJ Stříbrný Potok",
+ "seed": 2,
+ "clean": false,
+ "teams": [
+  "Juniors",
+  "Seniors"
+ ],
+ "counts": {
+  "office": 24,
+  "section": 12,
+  "both": 4,
+  "coach": 10,
+  "payments": 12,
+  "forms": 4
+ },
+ "files": [
+  {
+   "name": "members.xlsx",
+   "role": "office",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "First name"
+     ],
+     "holds": "first_name"
+    },
+    {
+     "header": [
+      "Surname"
+     ],
+     "holds": "last_name"
+    },
+    {
+     "header": [
+      "Date of birth"
+     ],
+     "holds": "birth_date"
+    },
+    {
+     "header": [
+      "E-mail"
+     ],
+     "holds": "email"
+    },
+    {
+     "header": [
+      "Phone"
+     ],
+     "holds": "phone"
+    },
+    {
+     "header": [
+      "Guardian name"
+     ],
+     "holds": "guardian_name"
+    },
+    {
+     "header": [
+      "Guardian phone"
+     ],
+     "holds": "guardian_phone"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "excel",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": null,
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  },
+  {
+   "name": "athletics.csv",
+   "role": "section",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "Surname"
+     ],
+     "holds": "last_name"
+    },
+    {
+     "header": [
+      "First name"
+     ],
+     "holds": "first_name"
+    },
+    {
+     "header": [
+      "Born"
+     ],
+     "holds": "birth_date"
+    },
+    {
+     "header": [
+      "Mobile"
+     ],
+     "holds": "phone"
+    },
+    {
+     "header": [
+      "Team"
+     ],
+     "holds": "team"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "dd/mm/yyyy",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": null,
+   "encoding": "utf-8-sig",
+   "delimiter": ","
+  },
+  {
+   "name": "coaches.xlsx",
+   "role": "coach",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "Full name"
+     ],
+     "holds": "full_name"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "d.m.yyyy",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": null,
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  },
+  {
+   "name": "payments.xlsx",
+   "role": "payments",
+   "title_rows": [],
+   "columns": [
+    {
+     "header": [
+      "Paid on"
+     ],
+     "holds": "paid_on"
+    },
+    {
+     "header": [
+      "Payer"
+     ],
+     "holds": "full_name"
+    },
+    {
+     "header": [
+      "Amount"
+     ],
+     "holds": "amount"
+    }
+   ],
+   "name_style": "Jan Novák",
+   "date_style": "excel",
+   "money_style": "1200",
+   "hidden_sheet": null,
+   "total_label": "Total",
+   "encoding": "utf-8-sig",
+   "delimiter": ";"
+  }
+ ],
+ "form": {
+  "name": "applications.pdf",
+  "title": "Membership application",
+  "label_position": "line above",
+  "labels": [
+   {
+    "holds": "full_name",
+    "label": "Full name"
+   },
+   {
+    "holds": "birth_date",
+    "label": "Date of birth"
+   },
+   {
+    "holds": "phone",
+    "label": "Phone number"
+   },
+   {
+    "holds": "email",
+    "label": "E-mail"
+   }
+  ]
+ }
+}
