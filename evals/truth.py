@@ -171,7 +171,7 @@ def check_pack(folder) -> list[str]:
 def true_plan(truth: Truth, file_name: str, table: Table) -> TablePlan | FormAnswer:
     cells = [c for c in truth.cells if c.file == file_name and c.table == table.name]
     if table.kind == "form":
-        items = [FormItem(field=c.field, label=c.label or "", value=c.raw, line=int(c.at.partition(":L")[2]))
+        items = [FormItem(field=c.field, label=c.label or "", value=c.raw, line=int(c.at.partition(":L")[2]) - 1)
                  for c in cells]
         return FormAnswer(items=sorted(items, key=lambda item: item.line))
     fields = {c.at: c.field for c in cells}

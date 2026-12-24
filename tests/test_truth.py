@@ -1,5 +1,6 @@
 import json
 from datetime import date
+from pathlib import Path
 
 import openpyxl
 import pytest
@@ -7,6 +8,7 @@ from fpdf import FPDF
 
 from evals.truth import check_pack, load_truth, main, true_plan
 from kartoteka.models import Cell, ColumnPlan, Table, TablePlan
+from kartoteka.read import read
 
 HEADER = ["Jméno", "Příjmení", "Datum narození"]
 ROWS = [["Jan", "Novák", "25. 6. 2012"], ["Ema", "Dvořáková", "3. 4. 2014"]]
@@ -95,3 +97,16 @@ def test_check_pack_line_ends(tmp_path, end):
         cell["at"] = cell["at"].replace("L3:", "L4:")
     write(tmp_path, truth)
     assert check_pack(tmp_path) == []
+
+
+def test_true_plan_form_lines_count_from_0():
+    """A plan's list positions count from 0 (PLAN), an address counts from 1."""
+    folder = Path(__file__).parent.parent / "packs" / "dev-2"
+    truth = load_truth(folder)
+    tables, _ = read("applications.pdf", (folder / "applications.pdf").read_bytes())
+    assert tables
+    for table in tables:
+        items = true_plan(truth, "applications.pdf", table).items
+        assert items
+        for item in items:
+            assert item.value in table.rows[item.line][0].text, (table.name, item.line)
