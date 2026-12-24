@@ -712,9 +712,28 @@ def reachable(truth: Truth) -> int:
         short = cell.field.partition(".")[2]
         return ["first_name", "last_name"] if short.startswith("full_name") else [short]
 
-    free = [cells for key, cells in rows.items() if key not in asked]
+    def words(text):
+        return frozenset(re.findall(r"\w+", fold(text)))
+
+    def member_row(cells):  # SPEC "Matching people": not a payment, with a birth date
+        return all(c.payment is None for c in cells) and any(c.field == "member.birth_date" for c in cells)
+
+    held = set()  # names of people, and of their guardians, who wait for an answer
+    for key, cells in rows.items():
+        if key in asked and member_row(cells):
+            for person in {c.person for c in cells}:
+                fields = values[person]
+                held |= {words(f"{fields.get('first_name', '')} {fields.get('last_name', '')}"),
+                         words(fields.get("guardian_name", ""))}
+    held.discard(frozenset())
+
+    def waits(cells):  # a row that makes no member looks for its person by name, and waits with it
+        names = " ".join(c.raw for c in cells if c.field.startswith(("member.first", "member.last", "member.full")))
+        return not member_row(cells) and words(names) in held
+
+    free = [cells for key, cells in rows.items() if key not in asked and not waits(cells)]
     counted = set()
-    for cells in free:
+    for cells in filter(member_row, free):
         right = {(c.person, name) for c in cells if c.ok for name in shorts(c)}
         counted |= {person for person, _ in right
                     if all((person, name) in right for name in ("first_name", "last_name", "birth_date"))}

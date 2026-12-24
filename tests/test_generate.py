@@ -221,3 +221,44 @@ def test_section_birthdays_show_the_order():
     club = _Club(layout())
     days = [club.birth(2000, 2000, short_day=True) for _ in range(132)]  # every day that shows the order
     assert all(day[5:7] != day[8:] for day in days)
+
+
+def row_cells(row, person, payment=None, **raw):
+    """One line of a hand-made key: field=text."""
+    names = {"first": "member.first_name", "last": "member.last_name", "born": "member.birth_date",
+             "team": "enrolment.team", "paid": "payment.paid_on", "amount": "payment.amount"}
+    return [{"file": "a.csv", "table": "csv", "at": f"L{row}:{column}", "raw": text, "field": names[name],
+             "person": person, "payment": payment, "ok": True, "label": None}
+            for column, (name, text) in enumerate(raw.items(), start=1)]
+
+
+def hand_made(people, cells, held=()):
+    return Truth.model_validate({
+        "people": [{"id": i, "teams": [], "fields": fields} for i, fields in people.items()],
+        "payments": [], "headers": {}, "cells": cells,
+        "cases": [{"id": "d", "kind": "date_order", "rows": [f"a.csv|csv|{row}" for row in held],
+                   "field": "birth_date", "right": "DMY"}] if held else []})
+
+
+JAN = {"first_name": "Jan", "last_name": "Novák", "birth_date": "2014-04-03"}
+
+
+def test_reachable_payment_row_makes_no_member():
+    cells = row_cells(2, 1, payment=1, first="Jan", last="Novák", born="3. 4. 2014", paid="1. 2. 2026",
+                      amount="500")
+    assert reachable(hand_made({1: JAN}, cells)) == 0
+
+
+def test_reachable_row_waits_for_a_held_name():
+    """SPEC "Matching people" 3: a row that makes no member waits while somebody of that name, or with a guardian
+    of that name, is held back by a question."""
+    people = {1: {**JAN, "guardian_name": "Petr Novák"},
+              2: {"first_name": "Petr", "last_name": "Novák", "birth_date": "1980-05-06"}}
+    cells = (row_cells(2, 1, first="Jan", last="Novák", born="3. 4. 2014")        # office
+             + row_cells(3, 1, first="Jan", last="Novák", born="03/04/2014")      # section, held
+             + row_cells(4, 1, first="Jan", last="NOVÁK", team="A")               # coach
+             + row_cells(5, 1, payment=1, first="Jan", last="Novák", paid="1. 2. 2026", amount="500")
+             + row_cells(6, 2, first="Petr", last="Novák", born="6. 5. 1980")     # office
+             + row_cells(7, 2, first="Petr", last="Novák", team="B"))             # coach: Jan's guardian
+    assert reachable(hand_made(people, cells, held=[3])) == 6  # the two office rows
+    assert reachable(hand_made(people, cells)) == 10
