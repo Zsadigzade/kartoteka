@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import openpyxl
@@ -415,3 +415,72 @@ def test_commas_in_title_rows(tmp_path):
     path.write_text("SK Vrba, z. s.\nOddíl, sezona\nA;B;C;D\n" + "Nová, Jana;1;2;3\n" * 5,
                     encoding="utf-8", newline="\n")
     assert _open(path)["csv"]["L8:4"] == "3"
+
+
+KOS, VRBA = {"first_name": "Petr", "last_name": "Kos"}, {"first_name": "Jan", "last_name": "Vrba", "guardian_name": "Petr Kos"}
+NAME, TEAM_CELL, MAIL = "member.full_name", "enrolment.team", "member.email"
+
+
+def one_sheet(folder, sheet, rows, people, sheet_team=(), payments=(), cases=()):
+    """A truth from one sheet. A cell with an answer is (stored, field, person, ok[, payment[, raw]]); row 1 is the header."""
+    book = openpyxl.Workbook()
+    book.active.title = sheet
+    cells = []
+    for line, row in enumerate(rows, 1):
+        for column, value in enumerate(row, 1):
+            stored, *key = value if isinstance(value, tuple) else (value,)
+            at = book.active.cell(line, column, stored).coordinate
+            if key:
+                field, person, ok, payment, raw = [*key, None, None][:5]
+                cells.append({"file": "o.xlsx", "table": sheet, "at": at, "raw": raw or str(stored), "field": field,
+                              "person": person, "payment": payment, "ok": ok, "label": None})
+    book.save(folder / "o.xlsx")
+    cells += [{"file": "o.xlsx", "table": sheet, "at": "sheet name", "raw": sheet, "field": TEAM_CELL, "person": person,
+               "payment": None, "ok": True, "label": None} for person in sheet_team]
+    write(folder, {"people": [{"id": i, "fields": fields, "teams": teams} for i, (fields, teams) in enumerate(people, 1)],
+                   "payments": list(payments), "cells": cells, "headers": {f"o.xlsx|{sheet}": ["1"]}, "cases": list(cases)})
+    return check_pack(folder)
+
+
+PETR, JAN = ("Petr Kos", NAME, 1, True), ("Jan Vrba", NAME, 2, True)
+JANUARY = [{"id": 1, "person": 2, "paid_on": "2026-01-05", "amount": 50000}]
+
+
+def paid(name, day=("5.1.2026", "payment.paid_on", 2, True, 1)):
+    return [name, day, (500, "payment.amount", 2, True, 1)]
+
+
+HONEST = {
+    "attendance marks like the team": dict(sheet="A", people=[(KOS, ["A"]), (VRBA, ["A"])], sheet_team=[1, 2], rows=[
+        ["Jméno", "1.9.", "8.9."], [PETR, "A", "N"], [JAN, "N", "A"]]),
+    "row number like the team": dict(sheet="1", people=[(KOS, ["1"]), (VRBA, ["1"])], sheet_team=[1, 2], rows=[
+        ["Č.", "Jméno"], [1, PETR], [2, JAN]]),
+    "the trainer is a parent": dict(sheet="L", people=[(KOS, ["Muži"]), (VRBA, ["Žáci"])], rows=[
+        ["Jméno", "Tým", "Trenér"], [PETR, ("Muži", TEAM_CELL, 1, True)], [JAN, ("Žáci", TEAM_CELL, 2, True), "Petr Kos"]]),
+    "mistyped e-mail of a parent": dict(sheet="L", people=[({**KOS, "email": "petr@k.example"}, []), (VRBA, [])], rows=[
+        ["Jméno", "E-mail", "E-mail rodiče"], [PETR, ("petr@k.example", MAIL, 1, True)],
+        [JAN, None, ("petr@k.exmaple", MAIL, 1, False)]]),
+    "payment with a surname only": dict(sheet="L", people=[(KOS, []), (VRBA, [])], payments=JANUARY, rows=[
+        ["Kdo", "Datum", "Kč"], [PETR], paid(("Vrba", "member.last_name", 2, True, 1))]),
+    "payment with a time of day": dict(sheet="L", people=[(KOS, []), (VRBA, [])], payments=JANUARY, rows=[
+        ["Kdo", "Datum", "Kč"], [PETR], paid(("Jan Vrba", NAME, 2, True, 1), (
+            datetime(2026, 1, 5, 14, 32), "payment.paid_on", 2, True, 1, "2026-01-05"))]),
+    "hyphen lost": dict(sheet="L", people=[({"first_name": "Eva", "last_name": "Malá-Horká"}, [])], rows=[
+        ["Jméno"], [("Eva Malá Horká", NAME, 1, False)]]),
+    "surname conflict in whole names": dict(sheet="L", people=[({"first_name": "Eva", "last_name": "Malá"}, [])], rows=[
+        ["Jméno"], [("Eva Malá", NAME, 1, True)], [("Eva Maláá", NAME, 1, False)]],
+        cases=[{"id": "k", "kind": "conflict", "rows": ["o.xlsx|L|2", "o.xlsx|L|3"], "field": "last_name", "right": "Malá"}]),
+}
+
+
+@pytest.mark.parametrize("name", HONEST)
+def test_check_pack_accepts_honest_oddity(tmp_path, name):
+    assert one_sheet(tmp_path, **HONEST[name]) == []
+
+
+def test_check_pack_split_name_without_its_first_name(tmp_path):
+    """A surname alone names a payment, but not when the first name stands beside it."""
+    row = paid(("Vrba", "member.last_name", 2, True, 1))
+    problems = one_sheet(tmp_path, "L", [["Kdo", "Datum", "Kč"], [PETR], [*row, "Jan"]], [(KOS, []), (VRBA, [])],
+                         payments=JANUARY)
+    assert problems == ["payment 1: no row with name, date and amount"]

@@ -168,7 +168,7 @@ def _writes(field: str, raw: str, value, clean: bool) -> bool:
     short = field.partition(".")[2]
     if short.endswith(("first_name", "last_name", "guardian_name")) or short.startswith("full_name"):
         if clean:
-            return _words(raw) == _words(value)
+            return _words(raw) == _words(value) and raw.count("-") == value.count("-")
         return Counter(fold(value).split()) <= Counter(fold(raw).split())
     if short.endswith("phone"):
         number = _national(value)
@@ -255,7 +255,10 @@ def _answers(case: Case, cells: list[TruthCell], people: dict, payments: dict) -
     if case.kind == "columns":
         fields = [f for f in get_args(Field) if right in (f, f.partition(".")[2])]
         return right == "nothing" or bool(fields) and (not cells or any(c.field in fields for c in cells))
-    held = [c for c in cells if c.field.partition(".")[2] == case.field]
+    whole = case.field in ("first_name", "last_name")  # a whole name holds both
+    held = [c.model_copy(update={"field": f"member.{case.field}"}) if whole and c.field.startswith("member.full_name") else c
+            for c in cells]
+    held = [c for c in held if c.field.partition(".")[2] == case.field]
     if case.field == "team":
         return any(fold(right) == fold(team) for c in held if c.person in people for team in people[c.person].teams)
     stored = [(c, value(c, c.field)) for c in held]
@@ -294,8 +297,13 @@ def _member_row(texts: list[str], people: list[Person], form: bool) -> bool:
     return False
 
 
-def _left_out(row: dict[str, str], cells: list[TruthCell], person: Person) -> list[str]:
-    """Addresses of a member's row that hold, as nothing else, a value of theirs the row has no cell for."""
+def _column(at: str) -> str:
+    return at.partition(":")[2] or at.rstrip("0123456789")
+
+
+def _left_out(row: dict[str, str], cells: list[TruthCell], person: Person, columns: set[tuple[str, str]]) -> list[str]:
+    """Addresses of a member's row that hold, as nothing else, a value of theirs the row has no cell for.
+    A name or a team only in a column where the key has this field: a mark "A" is no team, a trainer no guardian."""
     held = {cell.field.partition(".")[2] for cell in cells}
     if any(short.startswith("full_name") for short in held):
         held |= {"first_name", "last_name"}
@@ -307,7 +315,9 @@ def _left_out(row: dict[str, str], cells: list[TruthCell], person: Person) -> li
     teams = set() if "team" in held else {fold(team) for team in person.teams}
     keyed = {cell.at for cell in cells}
     return [at for at, text in row.items() if at not in keyed and (
-        fold(text) in teams or any(value and _writes(field, text, value, clean=True) for field, value in values))]
+        fold(text) in teams and (_column(at), "enrolment.team") in columns
+        or any(value and _writes(field, text, value, clean=True)
+               and (not field.endswith("name") or (_column(at), field) in columns) for field, value in values))]
 
 
 def _unseen(path: Path) -> set[tuple[str, str]]:
@@ -348,6 +358,20 @@ def check_pack(folder) -> list[str]:
         file, table, row = key.split("|") if key.count("|") == 2 else ("", "", "")
         return bool(file) and row in rows(file, table)
 
+    def is_guardian(one, persons):
+        name = _value("member.full_name", people.get(one), None)
+        return bool(name) and any(_words(people[i].fields.get("guardian_name", "")) == _words(name)
+                                  for i in persons if i in people)
+
+    def names_payment(key, fields):
+        number, file, table, row = key
+        if any(name <= fields for name in whole):
+            return True
+        person = people.get(payments[number].person) if number in payments else None
+        first = person and person.fields.get("first_name")
+        # a surname alone is a name, unless the first name stands beside it and is not in the key
+        return "member.last_name" in fields and not (first and fold(first) in map(fold, texts(file, table, row)))
+
     problems = []
     people = {person.id: person for person in truth.people}
     payments = {payment.id: payment for payment in truth.payments}
@@ -375,7 +399,8 @@ def check_pack(folder) -> list[str]:
             text = found.get(cell.table, {}).get(cell.at)
             form = cell.file.lower().endswith(".pdf")
             right = text is not None and bool(cell.raw) and (
-                _on_line(cell.raw, text, cell.label) if form else cell.raw == text)
+                _on_line(cell.raw, text, cell.label) if form else cell.raw == text
+                or re.fullmatch(rf"{re.escape(cell.raw)} \d\d:\d\d:\d\d(\.\d+)?", text))  # a date with its time of day
         if not right:
             problems.append(where)
         elif _ok_fault(cell, people.get(cell.person), payments.get(cell.payment)) or (
@@ -398,7 +423,7 @@ def check_pack(folder) -> list[str]:
     problems += [f"person {i}: no cell" for i in sorted(people.keys() - seen)]
     whole = [{"member.full_name"}, {"member.full_name_reversed"}, {"member.first_name", "member.last_name"}]
     complete = {key[0] for key, fields in in_payment_row.items()
-                if {"payment.paid_on", "payment.amount"} <= fields and any(name <= fields for name in whole)}
+                if {"payment.paid_on", "payment.amount"} <= fields and names_payment(key, fields)}
     problems += [f"payment {i}: no row with name, date and amount" for i in sorted(payments.keys() - complete)]
     problems += [f"payment {p.id}: unknown person" for p in truth.payments if p.person not in people]
     problems += [f"header {key}|{row}: no such row" for key, numbers in truth.headers.items()
@@ -430,6 +455,8 @@ def check_pack(folder) -> list[str]:
             key = f"{path.name}|{table}"
             headers = header_texts(key)
             first = min((int(n) for n in truth.headers.get(key, []) if n.isdigit()), default=0)
+            columns = {(_column(c.at), c.field.removesuffix("_reversed")) for c in truth.cells
+                       if (c.file, c.table) == (path.name, table)}
             rows: dict[str, dict[str, str]] = {}
             for at, text in found.items():
                 rows.setdefault(row_of(at), {})[at] = text
@@ -442,14 +469,14 @@ def check_pack(folder) -> list[str]:
                     person = people.get(cells[0].person)
                     if len(persons) == 1 and person:
                         problems += [f"{key}|{at}: a value not in the key"
-                                     for at in _left_out(by_address, cells, person)]
+                                     for at in _left_out(by_address, cells, person, columns)]
                         if (fold(table) in map(fold, person.teams) and (path.name, table, person.id) not in sheet_cells
                                 and all(c.field != "enrolment.team" for c in cells)):
                             problems.append(f"{key}|{row}: no sheet name cell")
                     problems += [f"{key}|{c.at}: a damaged value of a person not in the row" for c in cells
                                  if not c.ok and c.field.endswith(("birth_date", "email", "phone"))
                                  and [o.person for o in cells].count(c.person) == 1 and any(o.ok for o in cells)
-                                 and len(persons) > 1]
+                                 and len(persons) > 1 and not is_guardian(c.person, persons)]
                 if (f"{key}|{row}" in keyed_cells or (table, row) in unseen or row in truth.headers.get(key, [])
                         or (not form and int(row) < first) or [fold(t) for t in held] in headers):
                     continue
