@@ -1,0 +1,3897 @@
+{
+ "people": [
+  {
+   "id": 1,
+   "fields": {
+    "first_name": "Antonín",
+    "last_name": "Kolář",
+    "birth_date": "1973-02-19",
+    "email": "antonin.kolar1@posta.example",
+    "phone": "+420776065200"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 2,
+   "fields": {
+    "first_name": "Antonín",
+    "last_name": "Kolář",
+    "birth_date": "2004-07-06",
+    "email": "antonin.kolar2@posta.example",
+    "phone": "+420763465493"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 3,
+   "fields": {
+    "first_name": "Petr",
+    "last_name": "Dvořák",
+    "birth_date": "1986-10-27",
+    "email": "petr.dvorak3@posta.example",
+    "phone": "+420634432138"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 4,
+   "fields": {
+    "first_name": "Ema",
+    "last_name": "Dvořáková",
+    "birth_date": "2015-09-25",
+    "email": "ema.dvorakova4@posta.example",
+    "phone": "+420679707371",
+    "guardian_name": "Petr Dvořák",
+    "guardian_phone": "+420634432138"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 5,
+   "fields": {
+    "first_name": "Aleš",
+    "last_name": "Němec",
+    "birth_date": "1983-04-17",
+    "email": "ales.nemec16@posta.example",
+    "phone": "+420690626747"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 6,
+   "fields": {
+    "first_name": "Tereza",
+    "last_name": "Marešová",
+    "birth_date": "1979-10-06",
+    "email": "tereza.maresova17@posta.example",
+    "phone": "+420609448556"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 7,
+   "fields": {
+    "first_name": "Hana",
+    "last_name": "Sedláčková",
+    "birth_date": "1991-08-22",
+    "email": "hana.sedlackova18@posta.example",
+    "phone": "+420767317076"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 8,
+   "fields": {
+    "first_name": "František",
+    "last_name": "Mašek",
+    "birth_date": "1985-03-08",
+    "email": "frantisek.masek5@posta.example",
+    "phone": "+420700554657"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 9,
+   "fields": {
+    "first_name": "Nikola",
+    "last_name": "Navrátilová",
+    "birth_date": "2005-01-04",
+    "email": "nikola.navratilova6@posta.example",
+    "phone": "+420645342416"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 10,
+   "fields": {
+    "first_name": "Ivo",
+    "last_name": "Růžička",
+    "birth_date": "1973-10-05",
+    "email": "ivo.ruzicka7@posta.example",
+    "phone": "+420694195857"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 11,
+   "fields": {
+    "first_name": "Kamila",
+    "last_name": "Vlčková",
+    "birth_date": "2005-12-09",
+    "phone": "+420770544625"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 12,
+   "fields": {
+    "first_name": "Lukáš",
+    "last_name": "Šindelář",
+    "birth_date": "2006-01-05",
+    "phone": "+420792747239"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 13,
+   "fields": {
+    "first_name": "Gabriela",
+    "last_name": "Lišková",
+    "birth_date": "2013-12-06",
+    "phone": "+420686392450",
+    "guardian_phone": "+420689088267"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 14,
+   "fields": {
+    "first_name": "Viktor",
+    "last_name": "Růžička",
+    "birth_date": "1977-09-03",
+    "phone": "+420689234159"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 15,
+   "fields": {
+    "first_name": "Irena",
+    "last_name": "Šimková",
+    "birth_date": "1965-03-07",
+    "phone": "+420643294131"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 16,
+   "fields": {
+    "first_name": "Lukáš",
+    "last_name": "Růžička",
+    "birth_date": "2005-11-02",
+    "phone": "+420700284412"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 17,
+   "fields": {
+    "first_name": "Daniela",
+    "last_name": "Vaňková",
+    "birth_date": "1968-03-05",
+    "phone": "+420687601217"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 18,
+   "fields": {
+    "first_name": "Aleš",
+    "last_name": "Bláha",
+    "birth_date": "2014-09-11",
+    "phone": "+420634673611"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 19,
+   "fields": {
+    "first_name": "Ondřej",
+    "last_name": "Holub",
+    "birth_date": "2009-08-22",
+    "email": "ondrej.holub19@posta.example",
+    "phone": "+420756411839",
+    "guardian_name": "Daniela Holubová",
+    "guardian_phone": "+420723942265"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 20,
+   "fields": {
+    "first_name": "Alena",
+    "last_name": "Holubová",
+    "birth_date": "2015-07-14",
+    "email": "ondrej.holub19@posta.example",
+    "phone": "+420627049307",
+    "guardian_name": "Eliška Holubová",
+    "guardian_phone": "+420660915050"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 21,
+   "fields": {
+    "first_name": "Simona",
+    "last_name": "Marešová",
+    "birth_date": "2007-03-11",
+    "email": "simona.maresova21@posta.example",
+    "phone": "+420772160267"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 22,
+   "fields": {
+    "first_name": "Dominik",
+    "last_name": "Krejčí",
+    "birth_date": "2003-03-05",
+    "email": "dominik.krejci22@posta.example",
+    "phone": "+420736211414"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 23,
+   "fields": {
+    "first_name": "Lucie",
+    "last_name": "Ševčíková",
+    "birth_date": "2016-12-08",
+    "email": "lucie.sevcikova23@posta.example",
+    "phone": "+420762306810",
+    "guardian_name": "Markéta Ševčíková",
+    "guardian_phone": "+420745381956"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 24,
+   "fields": {
+    "first_name": "Martin",
+    "last_name": "Veselý",
+    "birth_date": "1997-05-08",
+    "email": "martin.vesely24@posta.example",
+    "phone": "+420789998374"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 25,
+   "fields": {
+    "first_name": "Kristýna",
+    "last_name": "Marešová",
+    "birth_date": "1969-09-22",
+    "email": "kristyna.maresova25@posta.example",
+    "phone": "+420734376936"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 26,
+   "fields": {
+    "first_name": "Robert",
+    "last_name": "Sýkora",
+    "birth_date": "2018-01-05",
+    "email": "robert.sykora26@posta.example",
+    "phone": "+420687151728",
+    "guardian_name": "Adéla Sýkorová",
+    "guardian_phone": "+420616196724"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 27,
+   "fields": {
+    "first_name": "Dagmar",
+    "last_name": "Vlčková",
+    "birth_date": "1976-11-09",
+    "email": "dagmar.vlckova27@posta.example",
+    "phone": "+420656273769"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 28,
+   "fields": {
+    "first_name": "Richard",
+    "last_name": "Liška",
+    "birth_date": "1972-01-10",
+    "email": "richard.liska28@posta.example",
+    "phone": "+420635704360"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 29,
+   "fields": {
+    "first_name": "Zuzana",
+    "last_name": "Benešová",
+    "birth_date": "1985-06-04",
+    "email": "zuzana.benesova29@posta.example",
+    "phone": "+420689514676"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 30,
+   "fields": {
+    "first_name": "Václav",
+    "last_name": "Dušek",
+    "birth_date": "2001-05-17",
+    "email": "vaclav.dusek30@posta.example",
+    "phone": "+420797623377"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 31,
+   "fields": {
+    "first_name": "Irena",
+    "last_name": "Dušková",
+    "birth_date": "1987-06-18",
+    "email": "irena.duskova31@posta.example",
+    "phone": "+420676804790"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  },
+  {
+   "id": 32,
+   "fields": {
+    "first_name": "Stanislav",
+    "last_name": "Němec",
+    "birth_date": "1961-01-08",
+    "email": "stanislav.nemec32@posta.example",
+    "phone": "+420744146083"
+   },
+   "teams": [
+    "Ml. žactvo"
+   ]
+  },
+  {
+   "id": 33,
+   "fields": {
+    "first_name": "Michaela",
+    "last_name": "Hrubá",
+    "birth_date": "1995-12-18",
+    "email": "michaela.hruba33@posta.example",
+    "phone": "+420660324609"
+   },
+   "teams": [
+    "St. žactvo"
+   ]
+  },
+  {
+   "id": 34,
+   "fields": {
+    "first_name": "David",
+    "last_name": "Dostál",
+    "birth_date": "1979-05-05",
+    "email": "david.dostal34@posta.example",
+    "phone": "+420762444212"
+   },
+   "teams": [
+    "Minižactvo"
+   ]
+  }
+ ],
+ "payments": [
+  {
+   "id": 1,
+   "person": 33,
+   "paid_on": "2026-11-05",
+   "amount": 150000
+  },
+  {
+   "id": 2,
+   "person": 5,
+   "paid_on": "2026-04-26",
+   "amount": 80000
+  },
+  {
+   "id": 3,
+   "person": 17,
+   "paid_on": "2026-10-18",
+   "amount": 120000
+  },
+  {
+   "id": 4,
+   "person": 19,
+   "paid_on": "2026-06-22",
+   "amount": 80000
+  },
+  {
+   "id": 5,
+   "person": 4,
+   "paid_on": "2026-08-13",
+   "amount": 240000
+  },
+  {
+   "id": 6,
+   "person": 22,
+   "paid_on": "2026-11-14",
+   "amount": 35000
+  },
+  {
+   "id": 7,
+   "person": 27,
+   "paid_on": "2026-04-17",
+   "amount": 240000
+  },
+  {
+   "id": 8,
+   "person": 13,
+   "paid_on": "2026-08-26",
+   "amount": 50000
+  },
+  {
+   "id": 9,
+   "person": 18,
+   "paid_on": "2026-01-12",
+   "amount": 80000
+  },
+  {
+   "id": 10,
+   "person": 14,
+   "paid_on": "2026-07-19",
+   "amount": 80000
+  },
+  {
+   "id": 11,
+   "person": 1,
+   "paid_on": "2026-02-09",
+   "amount": 80000
+  }
+ ],
+ "cells": [
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B5",
+   "raw": "Vlčková",
+   "field": "member.last_name",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C5",
+   "raw": "Dagmar",
+   "field": "member.first_name",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D5",
+   "raw": "1976-11-09",
+   "field": "member.birth_date",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E5",
+   "raw": "dagmar.vlckova27@posta.example",
+   "field": "member.email",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F5",
+   "raw": "656 273 769",
+   "field": "member.phone",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I5",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 27,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B6",
+   "raw": "Mašek",
+   "field": "member.last_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C6",
+   "raw": "František",
+   "field": "member.first_name",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D6",
+   "raw": "8. 3. 1985",
+   "field": "member.birth_date",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E6",
+   "raw": "frantisek.masek5@posta.example",
+   "field": "member.email",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F6",
+   "raw": "700 554 657",
+   "field": "member.phone",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I6",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B7",
+   "raw": "Marešová",
+   "field": "member.last_name",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C7",
+   "raw": "Kristýna",
+   "field": "member.first_name",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D7",
+   "raw": "1969-09-22",
+   "field": "member.birth_date",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E7",
+   "raw": "kristyna.maresova25@posta.example",
+   "field": "member.email",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F7",
+   "raw": "734 376 936",
+   "field": "member.phone",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I7",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 25,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B8",
+   "raw": "Marešová",
+   "field": "member.last_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C8",
+   "raw": "Tereza",
+   "field": "member.first_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D8",
+   "raw": "6. 10. 1979",
+   "field": "member.birth_date",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E8",
+   "raw": "tereza.maresova17@posta.example",
+   "field": "member.email",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F8",
+   "raw": "609 448 556",
+   "field": "member.phone",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I8",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B9",
+   "raw": "Dušková",
+   "field": "member.last_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C9",
+   "raw": "Irena",
+   "field": "member.first_name",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D9",
+   "raw": "1987-06-18",
+   "field": "member.birth_date",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E9",
+   "raw": "irena.duskova31@posta.example",
+   "field": "member.email",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F9",
+   "raw": "676 804 790",
+   "field": "member.phone",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I9",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B10",
+   "raw": "Němec",
+   "field": "member.last_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C10",
+   "raw": "Stanislav",
+   "field": "member.first_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D10",
+   "raw": "8. 1. 1961",
+   "field": "member.birth_date",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E10",
+   "raw": "stanislav.nemec32@posta.example",
+   "field": "member.email",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F10",
+   "raw": "744 146 083",
+   "field": "member.phone",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I10",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B11",
+   "raw": "Marešová",
+   "field": "member.last_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C11",
+   "raw": "Simona",
+   "field": "member.first_name",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D11",
+   "raw": "2007-03-11",
+   "field": "member.birth_date",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E11",
+   "raw": "simona.maresova21@posta.example",
+   "field": "member.email",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F11",
+   "raw": "772 160 267",
+   "field": "member.phone",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I11",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 21,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B12",
+   "raw": "Kolář",
+   "field": "member.last_name",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C12",
+   "raw": "Antonín",
+   "field": "member.first_name",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D12",
+   "raw": "19. 2. 1973",
+   "field": "member.birth_date",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E12",
+   "raw": "antonin.kolar1@posta.example",
+   "field": "member.email",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F12",
+   "raw": "776 065 200",
+   "field": "member.phone",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I12",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 1,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B13",
+   "raw": "Navrátilová",
+   "field": "member.last_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C13",
+   "raw": "Nikola",
+   "field": "member.first_name",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D13",
+   "raw": "2005-01-04",
+   "field": "member.birth_date",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E13",
+   "raw": "nikola.navratilova6@posta.example",
+   "field": "member.email",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F13",
+   "raw": "645 342 416",
+   "field": "member.phone",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I13",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B14",
+   "raw": "Liška",
+   "field": "member.last_name",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C14",
+   "raw": "Richard",
+   "field": "member.first_name",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D14",
+   "raw": "10. 1. 1972",
+   "field": "member.birth_date",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E14",
+   "raw": "richard.liska28@posta.example",
+   "field": "member.email",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F14",
+   "raw": "635 704 360",
+   "field": "member.phone",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I14",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 28,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B15",
+   "raw": "Dvořák",
+   "field": "member.last_name",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C15",
+   "raw": "Petr",
+   "field": "member.first_name",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D15",
+   "raw": "1986-10-27",
+   "field": "member.birth_date",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E15",
+   "raw": "petr.dvorak3@posta.example",
+   "field": "member.email",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F15",
+   "raw": "634 432 138",
+   "field": "member.phone",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I15",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 3,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B16",
+   "raw": "Sýkora",
+   "field": "member.last_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C16",
+   "raw": "Robert",
+   "field": "member.first_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D16",
+   "raw": "5. 1. 2018",
+   "field": "member.birth_date",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E16",
+   "raw": "robert.sykora26@posta.example",
+   "field": "member.email",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F16",
+   "raw": "687 151 728",
+   "field": "member.phone",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "G16",
+   "raw": "Adéla Sýkorová",
+   "field": "member.guardian_name",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "H16",
+   "raw": "616 196 724",
+   "field": "member.guardian_phone",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I16",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 26,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B17",
+   "raw": "Holubová",
+   "field": "member.last_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C17",
+   "raw": "Alena",
+   "field": "member.first_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D17",
+   "raw": "2015-07-14",
+   "field": "member.birth_date",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E17",
+   "raw": "ondrej.holub19@posta.example",
+   "field": "member.email",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F17",
+   "raw": "627 049 307",
+   "field": "member.phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "G17",
+   "raw": "Eliška Holubová",
+   "field": "member.guardian_name",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "H17",
+   "raw": "660 915 050",
+   "field": "member.guardian_phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I17",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B18",
+   "raw": "Hrubá",
+   "field": "member.last_name",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C18",
+   "raw": "Michaela",
+   "field": "member.first_name",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D18",
+   "raw": "18. 12. 1995",
+   "field": "member.birth_date",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E18",
+   "raw": "michaela.hruba33@posta.example",
+   "field": "member.email",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F18",
+   "raw": "660 324 609",
+   "field": "member.phone",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I18",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B19",
+   "raw": "Ševčíková",
+   "field": "member.last_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C19",
+   "raw": "Lucie",
+   "field": "member.first_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D19",
+   "raw": "2016-12-08",
+   "field": "member.birth_date",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E19",
+   "raw": "lucie.sevcikova23@posta.example",
+   "field": "member.email",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F19",
+   "raw": "762 306 810",
+   "field": "member.phone",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "G19",
+   "raw": "Markéta Ševčíková",
+   "field": "member.guardian_name",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "H19",
+   "raw": "745 381 956",
+   "field": "member.guardian_phone",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I19",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 23,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B20",
+   "raw": "Růžička",
+   "field": "member.last_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C20",
+   "raw": "Ivo",
+   "field": "member.first_name",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D20",
+   "raw": "5. 10. 1973",
+   "field": "member.birth_date",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E20",
+   "raw": "ivo.ruzicka7@posta.example",
+   "field": "member.email",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F20",
+   "raw": "694 195 857",
+   "field": "member.phone",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I20",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B21",
+   "raw": "Němec",
+   "field": "member.last_name",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C21",
+   "raw": "Aleš",
+   "field": "member.first_name",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D21",
+   "raw": "1983-04-17",
+   "field": "member.birth_date",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E21",
+   "raw": "ales.nemec16@posta.example",
+   "field": "member.email",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F21",
+   "raw": "690 626 747",
+   "field": "member.phone",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I21",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 5,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B22",
+   "raw": "Krejčí",
+   "field": "member.last_name",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C22",
+   "raw": "Dominik",
+   "field": "member.first_name",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D22",
+   "raw": "5. 3. 2003",
+   "field": "member.birth_date",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E22",
+   "raw": "dominik.krejci22@posta.example",
+   "field": "member.email",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F22",
+   "raw": "736 211 414",
+   "field": "member.phone",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I22",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B23",
+   "raw": "Dvořáková",
+   "field": "member.last_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C23",
+   "raw": "Ema",
+   "field": "member.first_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D23",
+   "raw": "2015-09-25",
+   "field": "member.birth_date",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E23",
+   "raw": "ema.dvorakova4@posta.example",
+   "field": "member.email",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F23",
+   "raw": "679 707 371",
+   "field": "member.phone",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "G23",
+   "raw": "Petr Dvořák",
+   "field": "member.guardian_name",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "H23",
+   "raw": "634 432 138",
+   "field": "member.guardian_phone",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I23",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 4,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B24",
+   "raw": "Veselý",
+   "field": "member.last_name",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C24",
+   "raw": "Martin",
+   "field": "member.first_name",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D24",
+   "raw": "8. 5. 1997",
+   "field": "member.birth_date",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E24",
+   "raw": "martin.vesely24@posta.example",
+   "field": "member.email",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F24",
+   "raw": "789 998 374",
+   "field": "member.phone",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I24",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 24,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B25",
+   "raw": "Holub",
+   "field": "member.last_name",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C25",
+   "raw": "Ondřej",
+   "field": "member.first_name",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D25",
+   "raw": "2009-08-22",
+   "field": "member.birth_date",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E25",
+   "raw": "ondrej.holub19@posta.example",
+   "field": "member.email",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F25",
+   "raw": "756 411 839",
+   "field": "member.phone",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "G25",
+   "raw": "Daniela Holubová",
+   "field": "member.guardian_name",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "H25",
+   "raw": "723 942 265",
+   "field": "member.guardian_phone",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I25",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 19,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B26",
+   "raw": "Kolář",
+   "field": "member.last_name",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C26",
+   "raw": "Antonín",
+   "field": "member.first_name",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D26",
+   "raw": "6. 7. 2004",
+   "field": "member.birth_date",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E26",
+   "raw": "antonin.kolar2@posta.example",
+   "field": "member.email",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F26",
+   "raw": "763 465 493",
+   "field": "member.phone",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I26",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 2,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B27",
+   "raw": "Sedláčková",
+   "field": "member.last_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C27",
+   "raw": "Hana",
+   "field": "member.first_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D27",
+   "raw": "1991-08-22",
+   "field": "member.birth_date",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E27",
+   "raw": "hana.sedlackova18@posta.example",
+   "field": "member.email",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F27",
+   "raw": "767 317 076",
+   "field": "member.phone",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I27",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B28",
+   "raw": "Dostál",
+   "field": "member.last_name",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C28",
+   "raw": "David",
+   "field": "member.first_name",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D28",
+   "raw": "5. 5. 1979",
+   "field": "member.birth_date",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E28",
+   "raw": "david.dostal34@posta.example",
+   "field": "member.email",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F28",
+   "raw": "762 444 212",
+   "field": "member.phone",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I28",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 34,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B29",
+   "raw": "Dušek",
+   "field": "member.last_name",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C29",
+   "raw": "Václav",
+   "field": "member.first_name",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D29",
+   "raw": "2001-05-17",
+   "field": "member.birth_date",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E29",
+   "raw": "vaclav.dusek30@posta.example",
+   "field": "member.email",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F29",
+   "raw": "797 623 377",
+   "field": "member.phone",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I29",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 30,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "B30",
+   "raw": "Benešová",
+   "field": "member.last_name",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "C30",
+   "raw": "Zuzana",
+   "field": "member.first_name",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "D30",
+   "raw": "4. 6. 1985",
+   "field": "member.birth_date",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "E30",
+   "raw": "zuzana.benesova29@posta.example",
+   "field": "member.email",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "F30",
+   "raw": "689 514 676",
+   "field": "member.phone",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Clenove_evid_26.xlsx",
+   "table": "List1",
+   "at": "I30",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 29,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L2:1",
+   "raw": "RŮŽIČKA Viktor",
+   "field": "member.full_name_reversed",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L2:2",
+   "raw": "03/09/1977",
+   "field": "member.birth_date",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L2:3",
+   "raw": "689 234 159",
+   "field": "member.phone",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L2:4",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 14,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L3:1",
+   "raw": "MAŠEK František",
+   "field": "member.full_name_reversed",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L3:2",
+   "raw": "08/03/1985",
+   "field": "member.birth_date",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L3:3",
+   "raw": "700 554 657",
+   "field": "member.phone",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L3:4",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 8,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L4:1",
+   "raw": "ŠINDELÁŘ Lukáš",
+   "field": "member.full_name_reversed",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L4:2",
+   "raw": "05/01/2006",
+   "field": "member.birth_date",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L4:3",
+   "raw": "792 747 239",
+   "field": "member.phone",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L4:4",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L5:1",
+   "raw": "VLČKOVÁ Kamila",
+   "field": "member.full_name_reversed",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L5:2",
+   "raw": "09/12/2005",
+   "field": "member.birth_date",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L5:3",
+   "raw": "7.77E+08",
+   "field": "member.phone",
+   "person": 11,
+   "payment": null,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L5:4",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L6:1",
+   "raw": "RŮŽIČKA Lukáš",
+   "field": "member.full_name_reversed",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L6:2",
+   "raw": "02/11/2005",
+   "field": "member.birth_date",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L6:3",
+   "raw": "700 284 412",
+   "field": "member.phone",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L6:4",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 16,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L7:1",
+   "raw": "LIŠKOVÁ Gabriela",
+   "field": "member.full_name_reversed",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L7:2",
+   "raw": "06/12/2013",
+   "field": "member.birth_date",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L7:3",
+   "raw": "686 392 450",
+   "field": "member.phone",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L7:4",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L8:1",
+   "raw": "BLÁHA Aleš",
+   "field": "member.full_name_reversed",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L8:2",
+   "raw": "11/09/2014",
+   "field": "member.birth_date",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L8:3",
+   "raw": "634 673 611",
+   "field": "member.phone",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L8:4",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 18,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L9:1",
+   "raw": "NAVRÁTILOVÁ Nikola",
+   "field": "member.full_name_reversed",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L9:2",
+   "raw": "04/01/2005",
+   "field": "member.birth_date",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L9:3",
+   "raw": "645 342 416",
+   "field": "member.phone",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L9:4",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 9,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L10:1",
+   "raw": "ŠIMKOVÁ Irena",
+   "field": "member.full_name_reversed",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L10:2",
+   "raw": "07/03/1965",
+   "field": "member.birth_date",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L10:3",
+   "raw": "643 294 131",
+   "field": "member.phone",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L10:4",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L11:1",
+   "raw": "VAŇKOVÁ Daniela",
+   "field": "member.full_name_reversed",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L11:2",
+   "raw": "05/03/1968",
+   "field": "member.birth_date",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L11:3",
+   "raw": "687 601 217",
+   "field": "member.phone",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L11:4",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 17,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L12:1",
+   "raw": "RŮŽIČKA Ivo",
+   "field": "member.full_name_reversed",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L12:2",
+   "raw": "05/10/1973",
+   "field": "member.birth_date",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L12:3",
+   "raw": "694 195 857",
+   "field": "member.phone",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "vjb_ml_export.csv",
+   "table": "csv",
+   "at": "L12:4",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 10,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "B3",
+   "raw": "Krejčí, Dominik",
+   "field": "member.full_name_reversed",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "C3",
+   "raw": "5. 3. 2003",
+   "field": "member.birth_date",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "D3",
+   "raw": "736 211 414",
+   "field": "member.phone",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "B4",
+   "raw": "Dušková, Irena",
+   "field": "member.full_name_reversed",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "C4",
+   "raw": "18. 6. 1987",
+   "field": "member.birth_date",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "D4",
+   "raw": "676 804 790",
+   "field": "member.phone",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "B5",
+   "raw": "Lišková, Gabriela",
+   "field": "member.full_name_reversed",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "C5",
+   "raw": "6. 12. 2013",
+   "field": "member.birth_date",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "D5",
+   "raw": "686 392 450",
+   "field": "member.phone",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "E5",
+   "raw": "689 088 267",
+   "field": "member.guardian_phone",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "B3",
+   "raw": "Němec, Stanislav",
+   "field": "member.full_name_reversed",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "C3",
+   "raw": "8. 1. 1961",
+   "field": "member.birth_date",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "D3",
+   "raw": "744 146 083",
+   "field": "member.phone",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "B4",
+   "raw": "Holubová, Alena",
+   "field": "member.full_name_reversed",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "C4",
+   "raw": "14. 7. 2015",
+   "field": "member.birth_date",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "D4",
+   "raw": "627 049 307",
+   "field": "member.phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "E4",
+   "raw": "660 915 050",
+   "field": "member.guardian_phone",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "B5",
+   "raw": "Vlčková, Kamila",
+   "field": "member.full_name_reversed",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "C5",
+   "raw": "9. 12. 2005",
+   "field": "member.birth_date",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "D5",
+   "raw": "770 544 625",
+   "field": "member.phone",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "B3",
+   "raw": "Šindelář, Lukáš",
+   "field": "member.full_name_reversed",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "C3",
+   "raw": "5. 1. 2006",
+   "field": "member.birth_date",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "D3",
+   "raw": "792 747 239",
+   "field": "member.phone",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "B4",
+   "raw": "Hrubá, Michaela",
+   "field": "member.full_name_reversed",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "C4",
+   "raw": "18. 12. 1995",
+   "field": "member.birth_date",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "D4",
+   "raw": "660 324 609",
+   "field": "member.phone",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "B5",
+   "raw": "Šimková, Irena",
+   "field": "member.full_name_reversed",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "C5",
+   "raw": "7. 3. 1965",
+   "field": "member.birth_date",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "D5",
+   "raw": "643 294 131",
+   "field": "member.phone",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "sheet name",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 22,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "sheet name",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 31,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Minižactvo",
+   "at": "sheet name",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 13,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "sheet name",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "sheet name",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 20,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "Ml. žactvo",
+   "at": "sheet name",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 11,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "sheet name",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 12,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "sheet name",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 33,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Soup_tren_ml.xlsx",
+   "table": "St. žactvo",
+   "at": "sheet name",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 15,
+   "payment": null,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B4",
+   "raw": "Michaela Hrubá",
+   "field": "member.full_name",
+   "person": 33,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C4",
+   "raw": "2026-11-05",
+   "field": "payment.paid_on",
+   "person": 33,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D4",
+   "raw": "1 500,00",
+   "field": "payment.amount",
+   "person": 33,
+   "payment": 1,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B5",
+   "raw": "Aleš Němkc",
+   "field": "member.full_name",
+   "person": 5,
+   "payment": 2,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C5",
+   "raw": "2026-04-26",
+   "field": "payment.paid_on",
+   "person": 5,
+   "payment": 2,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D5",
+   "raw": "800,00",
+   "field": "payment.amount",
+   "person": 5,
+   "payment": 2,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B6",
+   "raw": "Daniela Vaňková",
+   "field": "member.full_name",
+   "person": 17,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C6",
+   "raw": "2026-10-18",
+   "field": "payment.paid_on",
+   "person": 17,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D6",
+   "raw": "1 200,00",
+   "field": "payment.amount",
+   "person": 17,
+   "payment": 3,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B7",
+   "raw": "Ondřej Holub",
+   "field": "member.full_name",
+   "person": 19,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C7",
+   "raw": "2026-06-22",
+   "field": "payment.paid_on",
+   "person": 19,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D7",
+   "raw": "800,00",
+   "field": "payment.amount",
+   "person": 19,
+   "payment": 4,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B8",
+   "raw": "Petr Dvořák",
+   "field": "member.full_name",
+   "person": 4,
+   "payment": 5,
+   "ok": false,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C8",
+   "raw": "2026-08-13",
+   "field": "payment.paid_on",
+   "person": 4,
+   "payment": 5,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D8",
+   "raw": "2 400,00",
+   "field": "payment.amount",
+   "person": 4,
+   "payment": 5,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B9",
+   "raw": "Dominik Krejčí",
+   "field": "member.full_name",
+   "person": 22,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C9",
+   "raw": "2026-11-14",
+   "field": "payment.paid_on",
+   "person": 22,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D9",
+   "raw": "350,00",
+   "field": "payment.amount",
+   "person": 22,
+   "payment": 6,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B10",
+   "raw": "Dagmar Vlčková",
+   "field": "member.full_name",
+   "person": 27,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C10",
+   "raw": "2026-04-17",
+   "field": "payment.paid_on",
+   "person": 27,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D10",
+   "raw": "2 400,00",
+   "field": "payment.amount",
+   "person": 27,
+   "payment": 7,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B11",
+   "raw": "Gabriela Lišková",
+   "field": "member.full_name",
+   "person": 13,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C11",
+   "raw": "2026-08-26",
+   "field": "payment.paid_on",
+   "person": 13,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D11",
+   "raw": "500,00",
+   "field": "payment.amount",
+   "person": 13,
+   "payment": 8,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B12",
+   "raw": "Aleš Bláha",
+   "field": "member.full_name",
+   "person": 18,
+   "payment": 9,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C12",
+   "raw": "2026-01-12",
+   "field": "payment.paid_on",
+   "person": 18,
+   "payment": 9,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D12",
+   "raw": "800,00",
+   "field": "payment.amount",
+   "person": 18,
+   "payment": 9,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B13",
+   "raw": "Viktor Růžička",
+   "field": "member.full_name",
+   "person": 14,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C13",
+   "raw": "2026-07-19",
+   "field": "payment.paid_on",
+   "person": 14,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D13",
+   "raw": "800,00",
+   "field": "payment.amount",
+   "person": 14,
+   "payment": 10,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "B14",
+   "raw": "Antonín Kolář",
+   "field": "member.full_name",
+   "person": 1,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "C14",
+   "raw": "2026-02-09",
+   "field": "payment.paid_on",
+   "person": 1,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prispevky_II_pol_26.xlsx",
+   "table": "List1",
+   "at": "D14",
+   "raw": "800,00",
+   "field": "payment.amount",
+   "person": 1,
+   "payment": 11,
+   "ok": true,
+   "label": null
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L2",
+   "raw": "Marešová",
+   "field": "member.last_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Příjm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L3",
+   "raw": "Tereza",
+   "field": "member.first_name",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Kř. jm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L4",
+   "raw": "15. 3. 2002",
+   "field": "member.birth_date",
+   "person": 6,
+   "payment": null,
+   "ok": false,
+   "label": "Dat. nar."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L5",
+   "raw": "609 448 556",
+   "field": "member.phone",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Tel. č. čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L6",
+   "raw": "tereza.maresova17@posta.example",
+   "field": "member.email",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 1",
+   "at": "p1:L7",
+   "raw": "St. žactvo",
+   "field": "enrolment.team",
+   "person": 6,
+   "payment": null,
+   "ok": true,
+   "label": "Druž."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L2",
+   "raw": "Sedláčková",
+   "field": "member.last_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Příjm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L3",
+   "raw": "Hana",
+   "field": "member.first_name",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Kř. jm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L4",
+   "raw": "22. 8. 1991",
+   "field": "member.birth_date",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Dat. nar."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L5",
+   "raw": "748 791 650",
+   "field": "member.phone",
+   "person": 7,
+   "payment": null,
+   "ok": false,
+   "label": "Tel. č. čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L6",
+   "raw": "hana.sedlackova18@posta.example",
+   "field": "member.email",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 2",
+   "at": "p2:L7",
+   "raw": "Minižactvo",
+   "field": "enrolment.team",
+   "person": 7,
+   "payment": null,
+   "ok": true,
+   "label": "Druž."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L2",
+   "raw": "Němec",
+   "field": "member.last_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "Příjm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L3",
+   "raw": "Stanislav",
+   "field": "member.first_name",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "Kř. jm."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L4",
+   "raw": "8. 1. 1961",
+   "field": "member.birth_date",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "Dat. nar."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L5",
+   "raw": "744 146 083",
+   "field": "member.phone",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "Tel. č. čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L6",
+   "raw": "stanislav.nemec32@posta.example",
+   "field": "member.email",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "E-mail čl."
+  },
+  {
+   "file": "Prihl_ml_26.pdf",
+   "table": "page 3",
+   "at": "p3:L7",
+   "raw": "Ml. žactvo",
+   "field": "enrolment.team",
+   "person": 32,
+   "payment": null,
+   "ok": true,
+   "label": "Druž."
+  }
+ ],
+ "headers": {
+  "Clenove_evid_26.xlsx|List1": [
+   "3",
+   "4"
+  ],
+  "vjb_ml_export.csv|csv": [
+   "1"
+  ],
+  "Soup_tren_ml.xlsx|Minižactvo": [
+   "2"
+  ],
+  "Soup_tren_ml.xlsx|Ml. žactvo": [
+   "2"
+  ],
+  "Soup_tren_ml.xlsx|St. žactvo": [
+   "2"
+  ],
+  "Prispevky_II_pol_26.xlsx|List1": [
+   "3"
+  ]
+ },
+ "cases": [
+  {
+   "id": "section-dates",
+   "kind": "date_order",
+   "rows": [
+    "vjb_ml_export.csv|csv|2",
+    "vjb_ml_export.csv|csv|3",
+    "vjb_ml_export.csv|csv|4",
+    "vjb_ml_export.csv|csv|5",
+    "vjb_ml_export.csv|csv|6",
+    "vjb_ml_export.csv|csv|7",
+    "vjb_ml_export.csv|csv|8",
+    "vjb_ml_export.csv|csv|9",
+    "vjb_ml_export.csv|csv|10",
+    "vjb_ml_export.csv|csv|11",
+    "vjb_ml_export.csv|csv|12"
+   ],
+   "field": "birth_date",
+   "right": "DMY"
+  },
+  {
+   "id": "same-name-payment",
+   "kind": "person",
+   "rows": [
+    "Prispevky_II_pol_26.xlsx|List1|14"
+   ],
+   "field": null,
+   "right": "1"
+  },
+  {
+   "id": "typo-payment",
+   "kind": "person",
+   "rows": [
+    "Prispevky_II_pol_26.xlsx|List1|5"
+   ],
+   "field": null,
+   "right": "5"
+  },
+  {
+   "id": "parent-payment",
+   "kind": "person",
+   "rows": [
+    "Prispevky_II_pol_26.xlsx|List1|8"
+   ],
+   "field": null,
+   "right": "4"
+  },
+  {
+   "id": "wrong-birth-date",
+   "kind": "person",
+   "rows": [
+    "Clenove_evid_26.xlsx|List1|8",
+    "Prihl_ml_26.pdf|page 1|p1"
+   ],
+   "field": null,
+   "right": "6"
+  },
+  {
+   "id": "two-phones",
+   "kind": "conflict",
+   "rows": [
+    "Clenove_evid_26.xlsx|List1|27",
+    "Prihl_ml_26.pdf|page 2|p2"
+   ],
+   "field": "phone",
+   "right": "+420767317076"
+  }
+ ]
+}

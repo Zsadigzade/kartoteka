@@ -1,0 +1,238 @@
+{
+  "club": "Wasserfreunde Kieselau e. V.",
+  "seed": 202,
+  "clean": false,
+  "teams": [
+    "Seepferdchen",
+    "Seesterne",
+    "Delfine",
+    "Haie"
+  ],
+  "counts": {
+    "office": 34,
+    "section": 15,
+    "both": 7,
+    "coach": 13,
+    "payments": 18,
+    "forms": 6
+  },
+  "files": [
+    {
+      "name": "Mitgliederverwaltung.xlsx",
+      "role": "office",
+      "title_rows": [
+        "Wasserfreunde Kieselau e. V.",
+        "Mitgliederverzeichnis – Geschäftsstelle",
+        "Stand 01.09.2026"
+      ],
+      "columns": [
+        {
+          "header": ["Mitglied", "Lfd. Nr."],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Mitglied", "Nachname"],
+          "holds": "last_name"
+        },
+        {
+          "header": ["Mitglied", "Vorname"],
+          "holds": "first_name"
+        },
+        {
+          "header": ["Mitglied", "Geburtsdatum"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["Kontaktdaten", "E-Mail-Adresse"],
+          "holds": "email"
+        },
+        {
+          "header": ["Kontaktdaten", "Telefon / Mobil"],
+          "holds": "phone"
+        },
+        {
+          "header": ["Erziehungsberechtigte", "Name, Vorname"],
+          "holds": "guardian_name"
+        },
+        {
+          "header": ["Erziehungsberechtigte", "Tel. erreichbar unter"],
+          "holds": "guardian_phone"
+        },
+        {
+          "header": ["Vereinsintern", "Trainingsgruppe"],
+          "holds": "team"
+        },
+        {
+          "header": ["Vereinsintern", "Bemerkungen"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "Nováková, Jana",
+      "date_style": "excel and text",
+      "money_style": "1 200,00",
+      "hidden_sheet": "Mitglieder 2025",
+      "total_label": null,
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    },
+    {
+      "name": "Abteilung_Jugendschwimmen.csv",
+      "role": "section",
+      "title_rows": [],
+      "columns": [
+        {
+          "header": ["Name, Vorname"],
+          "holds": "full_name"
+        },
+        {
+          "header": ["Geb.-Datum"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["Gruppe"],
+          "holds": "team"
+        },
+        {
+          "header": ["Telefon-Nr."],
+          "holds": "phone"
+        },
+        {
+          "header": ["E-Mail"],
+          "holds": "email"
+        },
+        {
+          "header": ["Anmerkung"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "Nováková, Jana",
+      "date_style": "dd/mm/yyyy",
+      "money_style": "1200",
+      "hidden_sheet": null,
+      "total_label": null,
+      "encoding": "cp1250",
+      "delimiter": ";"
+    },
+    {
+      "name": "Trainingslisten_Herbst.xlsx",
+      "role": "coach",
+      "title_rows": [
+        "Schwimmtraining – Herbst 2026",
+        "Teilnehmerliste für die Übungsleitung"
+      ],
+      "columns": [
+        {
+          "header": ["Nr."],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Vor- und Nachname"],
+          "holds": "full_name"
+        },
+        {
+          "header": ["Geb. am"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["Ansprechpartner (Eltern)"],
+          "holds": "guardian_name"
+        },
+        {
+          "header": ["Notfallnummer"],
+          "holds": "guardian_phone"
+        },
+        {
+          "header": ["Hinweise zum Training"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "Jan Novák",
+      "date_style": "d.m.yyyy",
+      "money_style": "1200",
+      "hidden_sheet": "Alte Gruppeneinteilung",
+      "total_label": null,
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    },
+    {
+      "name": "Beitragseingaenge_2026.xlsx",
+      "role": "payments",
+      "title_rows": [
+        "Wasserfreunde Kieselau e. V. – Kassenführung",
+        "Eingegangene Mitgliedsbeiträge 2026"
+      ],
+      "columns": [
+        {
+          "header": ["Lfd. Nr."],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Mitglied (Nachname Vorname)"],
+          "holds": "full_name"
+        },
+        {
+          "header": ["Zahlungseingang am"],
+          "holds": "paid_on"
+        },
+        {
+          "header": ["Betrag in EUR"],
+          "holds": "amount"
+        },
+        {
+          "header": ["Verwendungszweck / Vermerk"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "NOVÁK Jan",
+      "date_style": "excel",
+      "money_style": "1 200,00",
+      "hidden_sheet": "Vorjahr",
+      "total_label": "Gesamtsumme",
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    }
+  ],
+  "form": {
+    "name": "Aufnahmeantraege.pdf",
+    "title": "Wasserfreunde Kieselau e. V. – Antrag auf Mitgliedschaft",
+    "labels": [
+      {
+        "holds": "last_name",
+        "label": "Familienname"
+      },
+      {
+        "holds": "first_name",
+        "label": "Vorname"
+      },
+      {
+        "holds": "birth_date",
+        "label": "Geburtsdatum"
+      },
+      {
+        "holds": "phone",
+        "label": "Telefon / Mobilfunknummer"
+      },
+      {
+        "holds": "email",
+        "label": "E-Mail-Adresse"
+      },
+      {
+        "holds": "guardian_name",
+        "label": "Vor- und Nachname eines Erziehungsberechtigten"
+      },
+      {
+        "holds": "guardian_phone",
+        "label": "Telefonnummer des Erziehungsberechtigten"
+      },
+      {
+        "holds": "team",
+        "label": "Gewünschte Trainingsgruppe"
+      },
+      {
+        "holds": "note",
+        "label": "Sonstige Mitteilungen an den Verein"
+      }
+    ],
+    "label_position": "line above"
+  }
+}

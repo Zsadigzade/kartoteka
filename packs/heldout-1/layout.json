@@ -1,0 +1,224 @@
+{
+  "club": "Badmintonový klub Modrá pírka",
+  "seed": 101,
+  "clean": true,
+  "teams": [
+    "Přípravka",
+    "Mladší žactvo",
+    "Starší žactvo"
+  ],
+  "counts": {
+    "office": 28,
+    "section": 13,
+    "both": 5,
+    "coach": 11,
+    "payments": 14,
+    "forms": 4
+  },
+  "files": [
+    {
+      "name": "Evidence členů.xlsx",
+      "role": "office",
+      "title_rows": [
+        "Badmintonový klub Modrá pírka",
+        "Evidence členů"
+      ],
+      "columns": [
+        {
+          "header": ["Pořadové číslo"],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Příjmení"],
+          "holds": "last_name"
+        },
+        {
+          "header": ["Jméno"],
+          "holds": "first_name"
+        },
+        {
+          "header": ["Datum narození"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["E-mail"],
+          "holds": "email"
+        },
+        {
+          "header": ["Telefon"],
+          "holds": "phone"
+        },
+        {
+          "header": ["Jméno a příjmení zákonného zástupce"],
+          "holds": "guardian_name"
+        },
+        {
+          "header": ["Telefon zákonného zástupce"],
+          "holds": "guardian_phone"
+        },
+        {
+          "header": ["Tréninková skupina"],
+          "holds": "team"
+        }
+      ],
+      "name_style": "Jan Novák",
+      "date_style": "excel",
+      "money_style": "1 200,00",
+      "hidden_sheet": null,
+      "total_label": null,
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    },
+    {
+      "name": "Seznam členů oddílu mládeže.csv",
+      "role": "section",
+      "title_rows": [],
+      "columns": [
+        {
+          "header": ["Příjmení"],
+          "holds": "last_name"
+        },
+        {
+          "header": ["Jméno"],
+          "holds": "first_name"
+        },
+        {
+          "header": ["Datum narození"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["Telefon"],
+          "holds": "phone"
+        },
+        {
+          "header": ["Tréninková skupina"],
+          "holds": "team"
+        }
+      ],
+      "name_style": "Jan Novák",
+      "date_style": "d.m.yyyy",
+      "money_style": "1 200,00",
+      "hidden_sheet": null,
+      "total_label": null,
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    },
+    {
+      "name": "Soupisky tréninkových skupin.xlsx",
+      "role": "coach",
+      "title_rows": [
+        "Badmintonový klub Modrá pírka",
+        "Soupiska tréninkové skupiny"
+      ],
+      "columns": [
+        {
+          "header": ["Pořadové číslo"],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Jméno a příjmení"],
+          "holds": "full_name"
+        },
+        {
+          "header": ["Datum narození"],
+          "holds": "birth_date"
+        },
+        {
+          "header": ["Telefon"],
+          "holds": "phone"
+        },
+        {
+          "header": ["Telefon zákonného zástupce"],
+          "holds": "guardian_phone"
+        },
+        {
+          "header": ["Poznámka trenéra"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "Jan Novák",
+      "date_style": "excel",
+      "money_style": "1 200,00",
+      "hidden_sheet": null,
+      "total_label": null,
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    },
+    {
+      "name": "Přehled úhrad členských příspěvků.xlsx",
+      "role": "payments",
+      "title_rows": [
+        "Badmintonový klub Modrá pírka",
+        "Přehled úhrad členských příspěvků"
+      ],
+      "columns": [
+        {
+          "header": ["Pořadové číslo"],
+          "holds": "row_number"
+        },
+        {
+          "header": ["Jméno a příjmení člena"],
+          "holds": "full_name"
+        },
+        {
+          "header": ["Datum úhrady"],
+          "holds": "paid_on"
+        },
+        {
+          "header": ["Uhrazená částka (Kč)"],
+          "holds": "amount"
+        },
+        {
+          "header": ["Poznámka"],
+          "holds": "note"
+        }
+      ],
+      "name_style": "Jan Novák",
+      "date_style": "excel",
+      "money_style": "1 200,00",
+      "hidden_sheet": null,
+      "total_label": "Celkem",
+      "encoding": "utf-8-sig",
+      "delimiter": ";"
+    }
+  ],
+  "form": {
+    "name": "Přihlášky do klubu.pdf",
+    "title": "Přihláška do Badmintonového klubu Modrá pírka",
+    "labels": [
+      {
+        "holds": "first_name",
+        "label": "Jméno"
+      },
+      {
+        "holds": "last_name",
+        "label": "Příjmení"
+      },
+      {
+        "holds": "birth_date",
+        "label": "Datum narození"
+      },
+      {
+        "holds": "email",
+        "label": "E-mail"
+      },
+      {
+        "holds": "phone",
+        "label": "Telefon"
+      },
+      {
+        "holds": "guardian_name",
+        "label": "Jméno a příjmení zákonného zástupce"
+      },
+      {
+        "holds": "guardian_phone",
+        "label": "Telefon zákonného zástupce"
+      },
+      {
+        "holds": "team",
+        "label": "Tréninková skupina"
+      }
+    ],
+    "label_position": "same line"
+  }
+}

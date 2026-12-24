@@ -1,0 +1,6108 @@
+{
+  "people": [
+    {
+      "id": 1,
+      "fields": {
+        "first_name": "Kamila",
+        "last_name": "Šerokvětová",
+        "birth_date": "2016-05-21",
+        "guardian_name": "Jitka Šerokvětová",
+        "guardian_phone": "+420000384617"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 2,
+      "fields": {
+        "first_name": "Jonáš",
+        "last_name": "Ryboklas",
+        "birth_date": "2017-12-06",
+        "guardian_name": "Viola Ryboklasová",
+        "guardian_phone": "+420000628115"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 3,
+      "fields": {
+        "first_name": "Řehoř",
+        "last_name": "Mědil",
+        "birth_date": "2018-03-30",
+        "guardian_name": "Miloš Mědil",
+        "guardian_phone": "+420000731942"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 4,
+      "fields": {
+        "first_name": "Tea",
+        "last_name": "Slunická",
+        "birth_date": "2015-11-07",
+        "guardian_name": "Dita Slunická",
+        "guardian_phone": "+420000309815"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 5,
+      "fields": {
+        "first_name": "Tobiáš",
+        "last_name": "Křivoháj",
+        "birth_date": "2016-01-19",
+        "guardian_name": "Pavel Křivoháj",
+        "guardian_phone": "+420000590442"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 6,
+      "fields": {
+        "first_name": "Olga",
+        "last_name": "Větrošilová",
+        "birth_date": "2019-08-25",
+        "guardian_name": "Martin Větrošil",
+        "guardian_phone": "+420000635418"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 7,
+      "fields": {
+        "first_name": "Vít",
+        "last_name": "Hruškolán",
+        "birth_date": "2017-09-11",
+        "guardian_name": "Zita Hruškolánová",
+        "guardian_phone": "+420000127403"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 8,
+      "fields": {
+        "first_name": "Sára",
+        "last_name": "Lískobrodská",
+        "birth_date": "2014-04-03",
+        "guardian_name": "Igor Lískobrodský",
+        "guardian_phone": "+420000843259"
+      },
+      "teams": [
+        "Žactvo"
+      ]
+    },
+    {
+      "id": 9,
+      "fields": {
+        "first_name": "Prokop",
+        "last_name": "Šerokvět",
+        "birth_date": "2013-10-28",
+        "guardian_name": "Jitka Šerokvětová",
+        "guardian_phone": "+420000384617"
+      },
+      "teams": [
+        "Žactvo"
+      ]
+    },
+    {
+      "id": 10,
+      "fields": {
+        "first_name": "Lada",
+        "last_name": "Soumrková",
+        "birth_date": "2012-07-14",
+        "phone": "+420000209746",
+        "guardian_name": "Eva Soumrková",
+        "guardian_phone": "+420000487931"
+      },
+      "teams": [
+        "Žactvo",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 11,
+      "fields": {
+        "first_name": "Oskar",
+        "last_name": "Březomil",
+        "birth_date": "2011-06-05",
+        "phone": "+420000713683",
+        "guardian_name": "Adam Březomil",
+        "guardian_phone": "+420000481257"
+      },
+      "teams": [
+        "Žactvo"
+      ]
+    },
+    {
+      "id": 12,
+      "fields": {
+        "first_name": "Matěj",
+        "last_name": "Kamenorád",
+        "birth_date": "2014-05-18",
+        "guardian_name": "Hana Kamenorádová",
+        "guardian_phone": "+420000921784"
+      },
+      "teams": [
+        "Žactvo"
+      ]
+    },
+    {
+      "id": 13,
+      "fields": {
+        "first_name": "Eliška",
+        "last_name": "Prutíková",
+        "birth_date": "2013-01-23",
+        "phone": "+420000385627",
+        "guardian_name": "Dan Prutík",
+        "guardian_phone": "+420000278346"
+      },
+      "teams": [
+        "Žactvo",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 14,
+      "fields": {
+        "first_name": "Natan",
+        "last_name": "Stříbroň",
+        "birth_date": "2012-02-29",
+        "guardian_name": "Ema Stříbroňová",
+        "guardian_phone": "+420000186202"
+      },
+      "teams": [
+        "Žactvo"
+      ]
+    },
+    {
+      "id": 15,
+      "fields": {
+        "first_name": "Ivona",
+        "last_name": "Krůpějová",
+        "birth_date": "2009-11-13",
+        "phone": "+420000301474",
+        "email": "iv.kr@pismenka.example",
+        "guardian_name": "Jan Krůpěj",
+        "guardian_phone": "+420000307618"
+      },
+      "teams": [
+        "Dorost"
+      ]
+    },
+    {
+      "id": 16,
+      "fields": {
+        "first_name": "Robin",
+        "last_name": "Zelenopruh",
+        "birth_date": "2009-10-09",
+        "phone": "+420000358119",
+        "email": "robin.z@dopis.example",
+        "guardian_name": "Ota Zelenopruh",
+        "guardian_phone": "+420000584817"
+      },
+      "teams": [
+        "Dorost",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 17,
+      "fields": {
+        "first_name": "Rozálie",
+        "last_name": "Hájopísková",
+        "birth_date": "2010-03-15",
+        "phone": "+420000521804",
+        "email": "rozalie.h@postak.example",
+        "guardian_name": "Ada Hájopísková",
+        "guardian_phone": "+420000415640"
+      },
+      "teams": [
+        "Dorost"
+      ]
+    },
+    {
+      "id": 18,
+      "fields": {
+        "first_name": "Vilém",
+        "last_name": "Chladobřeh",
+        "birth_date": "2008-02-04",
+        "phone": "+420000286930",
+        "email": "v.chladobreh@dopis.example"
+      },
+      "teams": [
+        "Dorost",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 19,
+      "fields": {
+        "first_name": "Vanda",
+        "last_name": "Vrboklasová",
+        "birth_date": "1983-05-17",
+        "phone": "+420000478317",
+        "email": "vrba.v@schranka.example"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 20,
+      "fields": {
+        "first_name": "Radek",
+        "last_name": "Modřínský",
+        "birth_date": "1976-06-16",
+        "phone": "+420000381264",
+        "email": "radek.m@pismenka.example"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 21,
+      "fields": {
+        "first_name": "Alžběta",
+        "last_name": "Šípkohorská",
+        "birth_date": "1998-12-24",
+        "phone": "+420000192543",
+        "email": "betka.s@schranka.example"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 22,
+      "fields": {
+        "first_name": "Čeněk",
+        "last_name": "Stráňovec",
+        "birth_date": "2001-08-14",
+        "phone": "+420000736920",
+        "email": "cenek.s@dopis.example"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 23,
+      "fields": {
+        "first_name": "Květa",
+        "last_name": "Smoloborská",
+        "birth_date": "1991-04-22",
+        "phone": "+420000325781",
+        "email": "kveta.s@postak.example"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 24,
+      "fields": {
+        "first_name": "Oldřich",
+        "last_name": "Mlýnopád",
+        "birth_date": "1930-01-12",
+        "phone": "+420000460193"
+      },
+      "teams": [
+        "Kondiční cvičení"
+      ]
+    },
+    {
+      "id": 25,
+      "fields": {
+        "first_name": "Zora",
+        "last_name": "Trnobílá",
+        "birth_date": "1944-10-17",
+        "phone": "+420000529706"
+      },
+      "teams": [
+        "Kondiční cvičení"
+      ]
+    },
+    {
+      "id": 26,
+      "fields": {
+        "first_name": "Olga",
+        "last_name": "Větrošilová",
+        "birth_date": "1952-03-04",
+        "phone": "+420000254893",
+        "email": "olga.v@dopis.example"
+      },
+      "teams": [
+        "Kondiční cvičení"
+      ]
+    },
+    {
+      "id": 27,
+      "fields": {
+        "first_name": "Drahomír",
+        "last_name": "Duboluh",
+        "birth_date": "1982-09-27",
+        "phone": "+420000394172",
+        "email": "draha.d@schranka.example"
+      },
+      "teams": [
+        "Kondiční cvičení",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 28,
+      "fields": {
+        "first_name": "Soňa",
+        "last_name": "Křídobílá",
+        "birth_date": "1973-02-11",
+        "phone": "+420000394062",
+        "email": "sona.k@dopis.example"
+      },
+      "teams": [
+        "Kondiční cvičení"
+      ]
+    },
+    {
+      "id": 29,
+      "fields": {
+        "first_name": "Jáchym",
+        "last_name": "Potočánek",
+        "birth_date": "2022-05-09",
+        "guardian_name": "Anna Potočánková",
+        "guardian_phone": "+420000465012"
+      },
+      "teams": [
+        "Rodiče a děti"
+      ]
+    },
+    {
+      "id": 30,
+      "fields": {
+        "first_name": "Magdaléna",
+        "last_name": "Ticholánová",
+        "birth_date": "2021-08-20",
+        "guardian_name": "Radim Ticholán",
+        "guardian_phone": "+420000889041"
+      },
+      "teams": [
+        "Rodiče a děti"
+      ]
+    },
+    {
+      "id": 31,
+      "fields": {
+        "first_name": "Mikuláš",
+        "last_name": "Orlovřes",
+        "birth_date": "2018-06-17",
+        "guardian_name": "Leona Orlovřesová",
+        "guardian_phone": "+420000228539"
+      },
+      "teams": [
+        "Přípravka"
+      ]
+    },
+    {
+      "id": 32,
+      "fields": {
+        "first_name": "Marika",
+        "last_name": "Bělolipská",
+        "birth_date": "2012-09-18",
+        "phone": "+420000649208",
+        "guardian_name": "Jan Bělolipský",
+        "guardian_phone": "+420000438704"
+      },
+      "teams": [
+        "Žactvo",
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 33,
+      "fields": {
+        "first_name": "Bohdan",
+        "last_name": "Jasnobuk",
+        "birth_date": "2008-11-26",
+        "phone": "+420000608924"
+      },
+      "teams": [
+        "Dorost"
+      ]
+    },
+    {
+      "id": 34,
+      "fields": {
+        "first_name": "Janína",
+        "last_name": "Jeřabinková",
+        "birth_date": "1993-07-20",
+        "phone": "+420000603972"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 35,
+      "fields": {
+        "first_name": "Štěpán",
+        "last_name": "Ostrolístek",
+        "birth_date": "2004-01-15",
+        "phone": "+420000874311"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 36,
+      "fields": {
+        "first_name": "Ivo",
+        "last_name": "Křemelík",
+        "birth_date": "1969-11-02",
+        "phone": "+420000157392"
+      },
+      "teams": [
+        "Orientační běh"
+      ]
+    },
+    {
+      "id": 37,
+      "fields": {
+        "first_name": "Amálie",
+        "last_name": "Rokytoluská",
+        "birth_date": "2022-02-01",
+        "guardian_name": "Fany Rokytoluská",
+        "guardian_phone": "+420000925174"
+      },
+      "teams": [
+        "Rodiče a děti"
+      ]
+    },
+    {
+      "id": 38,
+      "fields": {
+        "first_name": "Luděk",
+        "last_name": "Hvozdopal",
+        "birth_date": "1960-06-23",
+        "phone": "+420000682497",
+        "email": "l.hvozdopal@postak.example"
+      },
+      "teams": [
+        "Kondiční cvičení"
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "person": 1,
+      "paid_on": "2026-01-15",
+      "amount": 120000
+    },
+    {
+      "id": 2,
+      "person": 2,
+      "paid_on": "2026-01-19",
+      "amount": 120000
+    },
+    {
+      "id": 3,
+      "person": 8,
+      "paid_on": "2026-02-04",
+      "amount": 145000
+    },
+    {
+      "id": 4,
+      "person": 9,
+      "paid_on": "2026-02-16",
+      "amount": 115000
+    },
+    {
+      "id": 5,
+      "person": 10,
+      "paid_on": "2026-02-21",
+      "amount": 175000
+    },
+    {
+      "id": 6,
+      "person": 12,
+      "paid_on": "2026-03-05",
+      "amount": 145000
+    },
+    {
+      "id": 7,
+      "person": 15,
+      "paid_on": "2026-03-18",
+      "amount": 160000
+    },
+    {
+      "id": 8,
+      "person": 18,
+      "paid_on": "2026-03-23",
+      "amount": 190000
+    },
+    {
+      "id": 9,
+      "person": 19,
+      "paid_on": "2026-04-03",
+      "amount": 60000
+    },
+    {
+      "id": 10,
+      "person": 20,
+      "paid_on": "2026-04-14",
+      "amount": 120000
+    },
+    {
+      "id": 11,
+      "person": 21,
+      "paid_on": "2026-04-28",
+      "amount": 120000
+    },
+    {
+      "id": 12,
+      "person": 23,
+      "paid_on": "2026-05-06",
+      "amount": 120000
+    },
+    {
+      "id": 13,
+      "person": 24,
+      "paid_on": "2026-05-19",
+      "amount": 45000
+    },
+    {
+      "id": 14,
+      "person": 25,
+      "paid_on": "2026-05-26",
+      "amount": 45000
+    },
+    {
+      "id": 15,
+      "person": 27,
+      "paid_on": "2026-06-02",
+      "amount": 105000
+    },
+    {
+      "id": 16,
+      "person": 28,
+      "paid_on": "2026-06-17",
+      "amount": 75000
+    },
+    {
+      "id": 17,
+      "person": 29,
+      "paid_on": "2026-07-21",
+      "amount": 85000
+    },
+    {
+      "id": 18,
+      "person": 30,
+      "paid_on": "2026-08-03",
+      "amount": 85000
+    },
+    {
+      "id": 19,
+      "person": 19,
+      "paid_on": "2026-08-26",
+      "amount": 60000
+    },
+    {
+      "id": 20,
+      "person": 31,
+      "paid_on": "2026-09-02",
+      "amount": 60000
+    },
+    {
+      "id": 21,
+      "person": 32,
+      "paid_on": "2026-09-16",
+      "amount": 87500
+    },
+    {
+      "id": 22,
+      "person": 34,
+      "paid_on": "2026-09-23",
+      "amount": 60000
+    },
+    {
+      "id": 23,
+      "person": 37,
+      "paid_on": "2026-10-07",
+      "amount": 42500
+    },
+    {
+      "id": 24,
+      "person": 38,
+      "paid_on": "2026-10-20",
+      "amount": 37500
+    }
+  ],
+  "cells": [
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A5",
+      "raw": "Šerokvětová",
+      "field": "member.last_name",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B5",
+      "raw": "Kamila",
+      "field": "member.first_name",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C5",
+      "raw": "2016-05-21",
+      "field": "member.birth_date",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D5",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G5",
+      "raw": "Jitka Šerokvětová",
+      "field": "member.guardian_name",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H5",
+      "raw": "+420 000 384 617",
+      "field": "member.guardian_phone",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A6",
+      "raw": "Ryboklas",
+      "field": "member.last_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B6",
+      "raw": "Jonáš",
+      "field": "member.first_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C6",
+      "raw": "2017-12-06",
+      "field": "member.birth_date",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D6",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G6",
+      "raw": "Viola Ryboklasová",
+      "field": "member.guardian_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H6",
+      "raw": "+420 000 628 115",
+      "field": "member.guardian_phone",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A7",
+      "raw": "Mědil",
+      "field": "member.last_name",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B7",
+      "raw": "Řehoř",
+      "field": "member.first_name",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C7",
+      "raw": "2018-03-30",
+      "field": "member.birth_date",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D7",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G7",
+      "raw": "Miloš Mědil",
+      "field": "member.guardian_name",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H7",
+      "raw": "+420 000 731 942",
+      "field": "member.guardian_phone",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A8",
+      "raw": "Slunická",
+      "field": "member.last_name",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B8",
+      "raw": "Tea",
+      "field": "member.first_name",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C8",
+      "raw": "2015-11-07",
+      "field": "member.birth_date",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D8",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G8",
+      "raw": "Dita Slunická",
+      "field": "member.guardian_name",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H8",
+      "raw": "+420 000 309 815",
+      "field": "member.guardian_phone",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A9",
+      "raw": "Křivoháj",
+      "field": "member.last_name",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B9",
+      "raw": "Tobiáš",
+      "field": "member.first_name",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C9",
+      "raw": "2016-01-19",
+      "field": "member.birth_date",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D9",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G9",
+      "raw": "Pavel Křivoháj",
+      "field": "member.guardian_name",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H9",
+      "raw": "+420 000 590 442",
+      "field": "member.guardian_phone",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A10",
+      "raw": "Větrošilová",
+      "field": "member.last_name",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B10",
+      "raw": "Olga",
+      "field": "member.first_name",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C10",
+      "raw": "2019-08-25",
+      "field": "member.birth_date",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D10",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G10",
+      "raw": "Martin Větrošil",
+      "field": "member.guardian_name",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H10",
+      "raw": "+420 000 635 418",
+      "field": "member.guardian_phone",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A11",
+      "raw": "Hruškolán",
+      "field": "member.last_name",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B11",
+      "raw": "Vít",
+      "field": "member.first_name",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C11",
+      "raw": "2017-09-11",
+      "field": "member.birth_date",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D11",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G11",
+      "raw": "Zita Hruškolánová",
+      "field": "member.guardian_name",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H11",
+      "raw": "+420 000 127 403",
+      "field": "member.guardian_phone",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A12",
+      "raw": "Lískobrodská",
+      "field": "member.last_name",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B12",
+      "raw": "Sára",
+      "field": "member.first_name",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C12",
+      "raw": "2014-04-03",
+      "field": "member.birth_date",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D12",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G12",
+      "raw": "Igor Lískobrodský",
+      "field": "member.guardian_name",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H12",
+      "raw": "+420 000 843 259",
+      "field": "member.guardian_phone",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A13",
+      "raw": "Šerokvět",
+      "field": "member.last_name",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B13",
+      "raw": "Prokop",
+      "field": "member.first_name",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C13",
+      "raw": "2013-10-28",
+      "field": "member.birth_date",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D13",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G13",
+      "raw": "Jitka Šerokvětová",
+      "field": "member.guardian_name",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H13",
+      "raw": "+420 000 384 617",
+      "field": "member.guardian_phone",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A14",
+      "raw": "Soumrková",
+      "field": "member.last_name",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B14",
+      "raw": "Lada",
+      "field": "member.first_name",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C14",
+      "raw": "2012-07-14",
+      "field": "member.birth_date",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D14",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F14",
+      "raw": "+420 000 209 746",
+      "field": "member.phone",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G14",
+      "raw": "Eva Soumrková",
+      "field": "member.guardian_name",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H14",
+      "raw": "+420 000 487 931",
+      "field": "member.guardian_phone",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A15",
+      "raw": "Březomil",
+      "field": "member.last_name",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B15",
+      "raw": "Oskar",
+      "field": "member.first_name",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C15",
+      "raw": "2011-06-05",
+      "field": "member.birth_date",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D15",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F15",
+      "raw": "+420 000 713 683",
+      "field": "member.phone",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G15",
+      "raw": "Adam Březomil",
+      "field": "member.guardian_name",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H15",
+      "raw": "+420 000 481 257",
+      "field": "member.guardian_phone",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A16",
+      "raw": "Kamenorád",
+      "field": "member.last_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B16",
+      "raw": "Matěj",
+      "field": "member.first_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C16",
+      "raw": "2014-05-08",
+      "field": "member.birth_date",
+      "person": 12,
+      "payment": null,
+      "ok": false,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D16",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G16",
+      "raw": "Hana Kamenorádová",
+      "field": "member.guardian_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H16",
+      "raw": "+420 000 921 784",
+      "field": "member.guardian_phone",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A17",
+      "raw": "Prutíková",
+      "field": "member.last_name",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B17",
+      "raw": "Eliška",
+      "field": "member.first_name",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C17",
+      "raw": "2013-01-23",
+      "field": "member.birth_date",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D17",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F17",
+      "raw": "+420 000 385 627",
+      "field": "member.phone",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G17",
+      "raw": "Dan Prutík",
+      "field": "member.guardian_name",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H17",
+      "raw": "+420 000 278 346",
+      "field": "member.guardian_phone",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A18",
+      "raw": "Stříbroň",
+      "field": "member.last_name",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B18",
+      "raw": "Natan",
+      "field": "member.first_name",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C18",
+      "raw": "2012-02-29",
+      "field": "member.birth_date",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D18",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G18",
+      "raw": "Ema Stříbroňová",
+      "field": "member.guardian_name",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H18",
+      "raw": "+420 000 186 202",
+      "field": "member.guardian_phone",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A19",
+      "raw": "Krůpějová",
+      "field": "member.last_name",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B19",
+      "raw": "Ivona",
+      "field": "member.first_name",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C19",
+      "raw": "2009-11-13",
+      "field": "member.birth_date",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D19",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E19",
+      "raw": "IV.KR@PISMENKA.EXAMPLE",
+      "field": "member.email",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F19",
+      "raw": "+420 000 301 474",
+      "field": "member.phone",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G19",
+      "raw": "Jan Krůpěj",
+      "field": "member.guardian_name",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H19",
+      "raw": "+420 000 307 618",
+      "field": "member.guardian_phone",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A21",
+      "raw": "Zelenopruh",
+      "field": "member.last_name",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B21",
+      "raw": "Robin",
+      "field": "member.first_name",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C21",
+      "raw": "2009-10-09",
+      "field": "member.birth_date",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D21",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E21",
+      "raw": "robin.z@dopis.example",
+      "field": "member.email",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F21",
+      "raw": "+420 000 358 119",
+      "field": "member.phone",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G21",
+      "raw": "Ota Zelenopruh",
+      "field": "member.guardian_name",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H21",
+      "raw": "+420 000 584 817",
+      "field": "member.guardian_phone",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A22",
+      "raw": "Hájopísková",
+      "field": "member.last_name",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B22",
+      "raw": "Rozálie",
+      "field": "member.first_name",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C22",
+      "raw": "2010-03-15",
+      "field": "member.birth_date",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D22",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E22",
+      "raw": "ROZALIE.H@POSTAK.EXAMPLE",
+      "field": "member.email",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F22",
+      "raw": "+420 000 521 804",
+      "field": "member.phone",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G22",
+      "raw": "Ada Hájopísková",
+      "field": "member.guardian_name",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H22",
+      "raw": "+420 000 415 640",
+      "field": "member.guardian_phone",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A23",
+      "raw": "Chladobřeh",
+      "field": "member.last_name",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B23",
+      "raw": "Vilém",
+      "field": "member.first_name",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C23",
+      "raw": "2008-02-04",
+      "field": "member.birth_date",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D23",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E23",
+      "raw": "v.chladobreh@dopis.example",
+      "field": "member.email",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F23",
+      "raw": "+420 000 286 930",
+      "field": "member.phone",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A24",
+      "raw": "Vrboklasová",
+      "field": "member.last_name",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B24",
+      "raw": "Vanda",
+      "field": "member.first_name",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C24",
+      "raw": "1983-05-17",
+      "field": "member.birth_date",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D24",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E24",
+      "raw": "VRBA.V@SCHRANKA.EXAMPLE",
+      "field": "member.email",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F24",
+      "raw": "+420 000 478 317",
+      "field": "member.phone",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A25",
+      "raw": "Modřínský",
+      "field": "member.last_name",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B25",
+      "raw": "Radek",
+      "field": "member.first_name",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C25",
+      "raw": "1976-06-16",
+      "field": "member.birth_date",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D25",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E25",
+      "raw": "radek.m@pismenka.example",
+      "field": "member.email",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F25",
+      "raw": "+420 000 381 264",
+      "field": "member.phone",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A26",
+      "raw": "Šípkohorská",
+      "field": "member.last_name",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B26",
+      "raw": "Alžběta",
+      "field": "member.first_name",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C26",
+      "raw": "1998-12-24",
+      "field": "member.birth_date",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D26",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E26",
+      "raw": "BETKA.S@SCHRANKA.EXAMPLE",
+      "field": "member.email",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F26",
+      "raw": "+420 000 192 543",
+      "field": "member.phone",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A27",
+      "raw": "Stráňovec",
+      "field": "member.last_name",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B27",
+      "raw": "Čeněk",
+      "field": "member.first_name",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C27",
+      "raw": "2001-08-14",
+      "field": "member.birth_date",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D27",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E27",
+      "raw": "cenek.s@dopis.example",
+      "field": "member.email",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F27",
+      "raw": "+420 000 736 920",
+      "field": "member.phone",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A28",
+      "raw": "Smoloborská",
+      "field": "member.last_name",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B28",
+      "raw": "Květa",
+      "field": "member.first_name",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C28",
+      "raw": "1991-04-22",
+      "field": "member.birth_date",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D28",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E28",
+      "raw": "kvtea.s@postak.example",
+      "field": "member.email",
+      "person": 23,
+      "payment": null,
+      "ok": false,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F28",
+      "raw": "+420 000 325 781",
+      "field": "member.phone",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A29",
+      "raw": "Mlýnopád",
+      "field": "member.last_name",
+      "person": 24,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B29",
+      "raw": "Oldřich",
+      "field": "member.first_name",
+      "person": 24,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C29",
+      "raw": "1930-01-12",
+      "field": "member.birth_date",
+      "person": 24,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D29",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 24,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F29",
+      "raw": "+420 000 460 193",
+      "field": "member.phone",
+      "person": 24,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A30",
+      "raw": "Trnobílá",
+      "field": "member.last_name",
+      "person": 25,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B30",
+      "raw": "Zora",
+      "field": "member.first_name",
+      "person": 25,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C30",
+      "raw": "1944-10-17",
+      "field": "member.birth_date",
+      "person": 25,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D30",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 25,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F30",
+      "raw": "+420 000 529 706",
+      "field": "member.phone",
+      "person": 25,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A31",
+      "raw": "Větrošilová",
+      "field": "member.last_name",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B31",
+      "raw": "Olga",
+      "field": "member.first_name",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C31",
+      "raw": "1952-03-04",
+      "field": "member.birth_date",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D31",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E31",
+      "raw": "olga.v@dopis.example",
+      "field": "member.email",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F31",
+      "raw": "+420 000 254 893",
+      "field": "member.phone",
+      "person": 26,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A32",
+      "raw": "Duboluh",
+      "field": "member.last_name",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B32",
+      "raw": "Drahomír",
+      "field": "member.first_name",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C32",
+      "raw": "1982-09-27",
+      "field": "member.birth_date",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D32",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E32",
+      "raw": "DRAHA.D@SCHRANKA.EXAMPLE",
+      "field": "member.email",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F32",
+      "raw": "+420 000 394 172",
+      "field": "member.phone",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A33",
+      "raw": "Křídobílá",
+      "field": "member.last_name",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B33",
+      "raw": "Soňa",
+      "field": "member.first_name",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C33",
+      "raw": "1973-02-11",
+      "field": "member.birth_date",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D33",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "E33",
+      "raw": "sona.k@dopis.example",
+      "field": "member.email",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "F33",
+      "raw": "+420 000 394 062",
+      "field": "member.phone",
+      "person": 28,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A34",
+      "raw": "Potočánek",
+      "field": "member.last_name",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B34",
+      "raw": "Jáchym",
+      "field": "member.first_name",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C34",
+      "raw": "2022-05-09",
+      "field": "member.birth_date",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D34",
+      "raw": "Rodiče a děti",
+      "field": "enrolment.team",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G34",
+      "raw": "Anna Potočánková",
+      "field": "member.guardian_name",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H34",
+      "raw": "+420 000 465 012",
+      "field": "member.guardian_phone",
+      "person": 29,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "A35",
+      "raw": "Ticholánová",
+      "field": "member.last_name",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "B35",
+      "raw": "Magdaléna",
+      "field": "member.first_name",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "C35",
+      "raw": "2021-08-20",
+      "field": "member.birth_date",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "D35",
+      "raw": "Rodiče a děti",
+      "field": "enrolment.team",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "G35",
+      "raw": "Radim Ticholán",
+      "field": "member.guardian_name",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Evidence členů 2026.xlsx",
+      "table": "Členové",
+      "at": "H35",
+      "raw": "+420 000 889 041",
+      "field": "member.guardian_phone",
+      "person": 30,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L2:1",
+      "raw": "Bělolipská, Marika",
+      "field": "member.full_name_reversed",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L2:2",
+      "raw": "18.9.2012",
+      "field": "member.birth_date",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L2:3",
+      "raw": "+420 000 649 208",
+      "field": "member.phone",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L2:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L3:1",
+      "raw": "Chladobřeh, Vilém",
+      "field": "member.full_name_reversed",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L3:2",
+      "raw": "4.2.2008",
+      "field": "member.birth_date",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L3:3",
+      "raw": "000 286 930",
+      "field": "member.phone",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L3:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L4:1",
+      "raw": "Duboluh, Drahomír",
+      "field": "member.full_name_reversed",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L4:2",
+      "raw": "27.9.1982",
+      "field": "member.birth_date",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L4:3",
+      "raw": "+420 000 394 172",
+      "field": "member.phone",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L4:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 27,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L5:1",
+      "raw": "Ostrolístek, Štěpán",
+      "field": "member.full_name_reversed",
+      "person": 35,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L5:2",
+      "raw": "15.1.2004",
+      "field": "member.birth_date",
+      "person": 35,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L5:3",
+      "raw": "+420 000 874 311",
+      "field": "member.phone",
+      "person": 35,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L5:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 35,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L6:1",
+      "raw": "Křemelík, Ivo",
+      "field": "member.full_name_reversed",
+      "person": 36,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L6:2",
+      "raw": "2.11.1969",
+      "field": "member.birth_date",
+      "person": 36,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L6:3",
+      "raw": "000 157 392",
+      "field": "member.phone",
+      "person": 36,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L6:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 36,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L7:1",
+      "raw": "Modřínský, Radek",
+      "field": "member.full_name_reversed",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L7:2",
+      "raw": "16.6.1976",
+      "field": "member.birth_date",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L7:3",
+      "raw": "+420 000 381 264",
+      "field": "member.phone",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L7:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 20,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L8:1",
+      "raw": "Prutíková, Eliška",
+      "field": "member.full_name_reversed",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L8:2",
+      "raw": "23.1.2013",
+      "field": "member.birth_date",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L8:3",
+      "raw": "+420 000 385 627",
+      "field": "member.phone",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L8:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L9:1",
+      "raw": "Soumrková, Lada",
+      "field": "member.full_name_reversed",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L9:2",
+      "raw": "14.7.2012",
+      "field": "member.birth_date",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L9:3",
+      "raw": "000 209 764",
+      "field": "member.phone",
+      "person": 10,
+      "payment": null,
+      "ok": false,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L9:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L10:1",
+      "raw": "Stráňovec, Čeněk",
+      "field": "member.full_name_reversed",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L10:2",
+      "raw": "14.8.2001",
+      "field": "member.birth_date",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L10:3",
+      "raw": "+420 000 736 920",
+      "field": "member.phone",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L10:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 22,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L11:1",
+      "raw": "Smoloborská, Květa",
+      "field": "member.full_name_reversed",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L11:2",
+      "raw": "22.4.1991",
+      "field": "member.birth_date",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L11:3",
+      "raw": "+420 000 325 781",
+      "field": "member.phone",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L11:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L12:1",
+      "raw": "Šípkohorská, Alžběta",
+      "field": "member.full_name_reversed",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L12:2",
+      "raw": "24.12.1998",
+      "field": "member.birth_date",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L12:3",
+      "raw": "000 192 543",
+      "field": "member.phone",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L12:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 21,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L13:1",
+      "raw": "Vrboklasová, Vanda",
+      "field": "member.full_name_reversed",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L13:2",
+      "raw": "17.5.1983",
+      "field": "member.birth_date",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L13:3",
+      "raw": "+420 000 478 317",
+      "field": "member.phone",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L13:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 19,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L14:1",
+      "raw": "Jeřabinková, Janína",
+      "field": "member.full_name_reversed",
+      "person": 34,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L14:2",
+      "raw": "20.7.1993",
+      "field": "member.birth_date",
+      "person": 34,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L14:3",
+      "raw": "+420 000 603 972",
+      "field": "member.phone",
+      "person": 34,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L14:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 34,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L15:1",
+      "raw": "Zelenopruh, Robin",
+      "field": "member.full_name_reversed",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L15:2",
+      "raw": "9.10.2009",
+      "field": "member.birth_date",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L15:3",
+      "raw": "000 358 119",
+      "field": "member.phone",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "orientak_kontakty.csv",
+      "table": "csv",
+      "at": "L15:4",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A3",
+      "raw": "Tea",
+      "field": "member.first_name",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B3",
+      "raw": "Slunická",
+      "field": "member.last_name",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C3",
+      "raw": "07.11.2015",
+      "field": "member.birth_date",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E3",
+      "raw": "000 309 815",
+      "field": "member.guardian_phone",
+      "person": 4,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A4",
+      "raw": "Vít",
+      "field": "member.first_name",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B4",
+      "raw": "Hruškolán",
+      "field": "member.last_name",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C4",
+      "raw": "11.09.2017",
+      "field": "member.birth_date",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E4",
+      "raw": "000 127 403",
+      "field": "member.guardian_phone",
+      "person": 7,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A5",
+      "raw": "Tobiáš",
+      "field": "member.first_name",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B5",
+      "raw": "Křivoháj",
+      "field": "member.last_name",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C5",
+      "raw": "19.01.2016",
+      "field": "member.birth_date",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E5",
+      "raw": "000 590 442",
+      "field": "member.guardian_phone",
+      "person": 5,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A6",
+      "raw": "Řehoř",
+      "field": "member.first_name",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B6",
+      "raw": "Mědil",
+      "field": "member.last_name",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C6",
+      "raw": "30.03.2018",
+      "field": "member.birth_date",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E6",
+      "raw": "000 731 942",
+      "field": "member.guardian_phone",
+      "person": 3,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A7",
+      "raw": "Mikuláš",
+      "field": "member.first_name",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B7",
+      "raw": "Orlovřes",
+      "field": "member.last_name",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C7",
+      "raw": "17.06.2018",
+      "field": "member.birth_date",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E7",
+      "raw": "000 228 539",
+      "field": "member.guardian_phone",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A8",
+      "raw": "Jonáš",
+      "field": "member.first_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B8",
+      "raw": "Ryboklas",
+      "field": "member.last_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C8",
+      "raw": "06.12.2017",
+      "field": "member.birth_date",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E8",
+      "raw": "000 628 115",
+      "field": "member.guardian_phone",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A9",
+      "raw": "Kamila",
+      "field": "member.first_name",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B9",
+      "raw": "Šerokvětová",
+      "field": "member.last_name",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C9",
+      "raw": "21.05.2016",
+      "field": "member.birth_date",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E9",
+      "raw": "000 384 617",
+      "field": "member.guardian_phone",
+      "person": 1,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "sheet name",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "A10",
+      "raw": "Olga",
+      "field": "member.first_name",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "B10",
+      "raw": "Větrošilová",
+      "field": "member.last_name",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "C10",
+      "raw": "25.08.2019",
+      "field": "member.birth_date",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Přípravka",
+      "at": "E10",
+      "raw": "000 635 418",
+      "field": "member.guardian_phone",
+      "person": 6,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A3",
+      "raw": "Sára",
+      "field": "member.first_name",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B3",
+      "raw": "Lískobrodská",
+      "field": "member.last_name",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C3",
+      "raw": "03.04.2014",
+      "field": "member.birth_date",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E3",
+      "raw": "000 843 259",
+      "field": "member.guardian_phone",
+      "person": 8,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A4",
+      "raw": "Oskar",
+      "field": "member.first_name",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B4",
+      "raw": "Březomil",
+      "field": "member.last_name",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C4",
+      "raw": "05.06.2011",
+      "field": "member.birth_date",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "D4",
+      "raw": "000 713 683",
+      "field": "member.phone",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E4",
+      "raw": "000 481 257",
+      "field": "member.guardian_phone",
+      "person": 11,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A5",
+      "raw": "Matěj",
+      "field": "member.first_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B5",
+      "raw": "Kamenorád",
+      "field": "member.last_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C5",
+      "raw": "18.05.2014",
+      "field": "member.birth_date",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E5",
+      "raw": "000 921 784",
+      "field": "member.guardian_phone",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A6",
+      "raw": "Natan",
+      "field": "member.first_name",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B6",
+      "raw": "Stříbroň",
+      "field": "member.last_name",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C6",
+      "raw": "29.02.2012",
+      "field": "member.birth_date",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E6",
+      "raw": "000 186 202",
+      "field": "member.guardian_phone",
+      "person": 14,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A7",
+      "raw": "Eliška",
+      "field": "member.first_name",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B7",
+      "raw": "Prutíková",
+      "field": "member.last_name",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C7",
+      "raw": "23.01.2013",
+      "field": "member.birth_date",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "D7",
+      "raw": "000 385 627",
+      "field": "member.phone",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E7",
+      "raw": "000 278 346",
+      "field": "member.guardian_phone",
+      "person": 13,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A8",
+      "raw": "Prokop",
+      "field": "member.first_name",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B8",
+      "raw": "Šerokvět",
+      "field": "member.last_name",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C8",
+      "raw": "28.10.2013",
+      "field": "member.birth_date",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E8",
+      "raw": "000 384 617",
+      "field": "member.guardian_phone",
+      "person": 9,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A9",
+      "raw": "Lada",
+      "field": "member.first_name",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B9",
+      "raw": "Soumrková",
+      "field": "member.last_name",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C9",
+      "raw": "14.07.2012",
+      "field": "member.birth_date",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "D9",
+      "raw": "000 209 746",
+      "field": "member.phone",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E9",
+      "raw": "000 487 931",
+      "field": "member.guardian_phone",
+      "person": 10,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "sheet name",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "A10",
+      "raw": "Marika",
+      "field": "member.first_name",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "B10",
+      "raw": "Bělolipská",
+      "field": "member.last_name",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "C10",
+      "raw": "18.09.2012",
+      "field": "member.birth_date",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "D10",
+      "raw": "000 649 208",
+      "field": "member.phone",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Žactvo",
+      "at": "E10",
+      "raw": "000 438 704",
+      "field": "member.guardian_phone",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "sheet name",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "A3",
+      "raw": "Vilém",
+      "field": "member.first_name",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "B3",
+      "raw": "Chladobřeh",
+      "field": "member.last_name",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "C3",
+      "raw": "04.02.2008",
+      "field": "member.birth_date",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "D3",
+      "raw": "000 286 930",
+      "field": "member.phone",
+      "person": 18,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "sheet name",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 33,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "A4",
+      "raw": "Bohdan",
+      "field": "member.first_name",
+      "person": 33,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "B4",
+      "raw": "Jasnobuk",
+      "field": "member.last_name",
+      "person": 33,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "C4",
+      "raw": "26.11.2008",
+      "field": "member.birth_date",
+      "person": 33,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "D4",
+      "raw": "000 608 924",
+      "field": "member.phone",
+      "person": 33,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "sheet name",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "A5",
+      "raw": "Rozálie",
+      "field": "member.first_name",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "B5",
+      "raw": "Hájopískov",
+      "field": "member.last_name",
+      "person": 17,
+      "payment": null,
+      "ok": false,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "C5",
+      "raw": "15.03.2010",
+      "field": "member.birth_date",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "D5",
+      "raw": "000 521 804",
+      "field": "member.phone",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "E5",
+      "raw": "000 415 640",
+      "field": "member.guardian_phone",
+      "person": 17,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "sheet name",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "A6",
+      "raw": "Ivona",
+      "field": "member.first_name",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "B6",
+      "raw": "Krůpějová",
+      "field": "member.last_name",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "C6",
+      "raw": "13.11.2009",
+      "field": "member.birth_date",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "D6",
+      "raw": "000 301 474",
+      "field": "member.phone",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "E6",
+      "raw": "000 307 618",
+      "field": "member.guardian_phone",
+      "person": 15,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "sheet name",
+      "raw": "Dorost",
+      "field": "enrolment.team",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "A7",
+      "raw": "Robin",
+      "field": "member.first_name",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "B7",
+      "raw": "Zelenopruh",
+      "field": "member.last_name",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "C7",
+      "raw": "09.10.2009",
+      "field": "member.birth_date",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "D7",
+      "raw": "000 358 119",
+      "field": "member.phone",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Atletika - docházka září.xlsx",
+      "table": "Dorost",
+      "at": "E7",
+      "raw": "000 584 817",
+      "field": "member.guardian_phone",
+      "person": 16,
+      "payment": null,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A4",
+      "raw": "Kamila Šerokvětová",
+      "field": "member.full_name",
+      "person": 1,
+      "payment": 1,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B4",
+      "raw": "15/01/2026",
+      "field": "payment.paid_on",
+      "person": 1,
+      "payment": 1,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C4",
+      "raw": "1200",
+      "field": "payment.amount",
+      "person": 1,
+      "payment": 1,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A5",
+      "raw": "Viola Ryboklasová",
+      "field": "member.full_name",
+      "person": 2,
+      "payment": 2,
+      "ok": false,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B5",
+      "raw": "19/01/2026",
+      "field": "payment.paid_on",
+      "person": 2,
+      "payment": 2,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C5",
+      "raw": "1200",
+      "field": "payment.amount",
+      "person": 2,
+      "payment": 2,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A6",
+      "raw": "Sára Lískobrodská",
+      "field": "member.full_name",
+      "person": 8,
+      "payment": 3,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B6",
+      "raw": "04/02/2026",
+      "field": "payment.paid_on",
+      "person": 8,
+      "payment": 3,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C6",
+      "raw": "1450",
+      "field": "payment.amount",
+      "person": 8,
+      "payment": 3,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A7",
+      "raw": "Prokop Šerokvět",
+      "field": "member.full_name",
+      "person": 9,
+      "payment": 4,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B7",
+      "raw": "16/02/2026",
+      "field": "payment.paid_on",
+      "person": 9,
+      "payment": 4,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C7",
+      "raw": "1150",
+      "field": "payment.amount",
+      "person": 9,
+      "payment": 4,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A8",
+      "raw": "Lada Soumrková",
+      "field": "member.full_name",
+      "person": 10,
+      "payment": 5,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B8",
+      "raw": "21/02/2026",
+      "field": "payment.paid_on",
+      "person": 10,
+      "payment": 5,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C8",
+      "raw": "1750",
+      "field": "payment.amount",
+      "person": 10,
+      "payment": 5,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A9",
+      "raw": "Matěj Kamenorád",
+      "field": "member.full_name",
+      "person": 12,
+      "payment": 6,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B9",
+      "raw": "05/03/2026",
+      "field": "payment.paid_on",
+      "person": 12,
+      "payment": 6,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C9",
+      "raw": "1450",
+      "field": "payment.amount",
+      "person": 12,
+      "payment": 6,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A10",
+      "raw": "Ivona Krůpějová",
+      "field": "member.full_name",
+      "person": 15,
+      "payment": 7,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B10",
+      "raw": "18/03/2026",
+      "field": "payment.paid_on",
+      "person": 15,
+      "payment": 7,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C10",
+      "raw": "1600",
+      "field": "payment.amount",
+      "person": 15,
+      "payment": 7,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A11",
+      "raw": "Vilém Chladobřeh",
+      "field": "member.full_name",
+      "person": 18,
+      "payment": 8,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B11",
+      "raw": "23/03/2026",
+      "field": "payment.paid_on",
+      "person": 18,
+      "payment": 8,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C11",
+      "raw": "1900",
+      "field": "payment.amount",
+      "person": 18,
+      "payment": 8,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A12",
+      "raw": "Vanda Vrboklasová",
+      "field": "member.full_name",
+      "person": 19,
+      "payment": 9,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B12",
+      "raw": "03/04/2026",
+      "field": "payment.paid_on",
+      "person": 19,
+      "payment": 9,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C12",
+      "raw": "600",
+      "field": "payment.amount",
+      "person": 19,
+      "payment": 9,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A13",
+      "raw": "Radek Modřínský",
+      "field": "member.full_name",
+      "person": 20,
+      "payment": 10,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B13",
+      "raw": "14/04/2026",
+      "field": "payment.paid_on",
+      "person": 20,
+      "payment": 10,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C13",
+      "raw": "1200",
+      "field": "payment.amount",
+      "person": 20,
+      "payment": 10,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A14",
+      "raw": "Alžběta Šípkohorská",
+      "field": "member.full_name",
+      "person": 21,
+      "payment": 11,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B14",
+      "raw": "28/04/2026",
+      "field": "payment.paid_on",
+      "person": 21,
+      "payment": 11,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C14",
+      "raw": "1200",
+      "field": "payment.amount",
+      "person": 21,
+      "payment": 11,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A15",
+      "raw": "Květa Smoloborská",
+      "field": "member.full_name",
+      "person": 23,
+      "payment": 12,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B15",
+      "raw": "06/05/2026",
+      "field": "payment.paid_on",
+      "person": 23,
+      "payment": 12,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C15",
+      "raw": "1200",
+      "field": "payment.amount",
+      "person": 23,
+      "payment": 12,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A16",
+      "raw": "Oldřich Mlýnopád",
+      "field": "member.full_name",
+      "person": 24,
+      "payment": 13,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B16",
+      "raw": "05/19/2026",
+      "field": "payment.paid_on",
+      "person": 24,
+      "payment": 13,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C16",
+      "raw": "450",
+      "field": "payment.amount",
+      "person": 24,
+      "payment": 13,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A17",
+      "raw": "Zora Trnobílá",
+      "field": "member.full_name",
+      "person": 25,
+      "payment": 14,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B17",
+      "raw": "05/26/2026",
+      "field": "payment.paid_on",
+      "person": 25,
+      "payment": 14,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C17",
+      "raw": "450",
+      "field": "payment.amount",
+      "person": 25,
+      "payment": 14,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A18",
+      "raw": "Drahomír Duboluh",
+      "field": "member.full_name",
+      "person": 27,
+      "payment": 15,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B18",
+      "raw": "06/02/2026",
+      "field": "payment.paid_on",
+      "person": 27,
+      "payment": 15,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C18",
+      "raw": "1050",
+      "field": "payment.amount",
+      "person": 27,
+      "payment": 15,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A19",
+      "raw": "Soňa Křídobílá",
+      "field": "member.full_name",
+      "person": 28,
+      "payment": 16,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B19",
+      "raw": "06/17/2026",
+      "field": "payment.paid_on",
+      "person": 28,
+      "payment": 16,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C19",
+      "raw": "750",
+      "field": "payment.amount",
+      "person": 28,
+      "payment": 16,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A20",
+      "raw": "Jáchym Potočánek",
+      "field": "member.full_name",
+      "person": 29,
+      "payment": 17,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B20",
+      "raw": "07/21/2026",
+      "field": "payment.paid_on",
+      "person": 29,
+      "payment": 17,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C20",
+      "raw": "850",
+      "field": "payment.amount",
+      "person": 29,
+      "payment": 17,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A21",
+      "raw": "Magdaléna Ticholánová",
+      "field": "member.full_name",
+      "person": 30,
+      "payment": 18,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B21",
+      "raw": "08/03/2026",
+      "field": "payment.paid_on",
+      "person": 30,
+      "payment": 18,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C21",
+      "raw": "850",
+      "field": "payment.amount",
+      "person": 30,
+      "payment": 18,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A22",
+      "raw": "Vanda Vrboklasová",
+      "field": "member.full_name",
+      "person": 19,
+      "payment": 19,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B22",
+      "raw": "08/26/2026",
+      "field": "payment.paid_on",
+      "person": 19,
+      "payment": 19,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C22",
+      "raw": "600",
+      "field": "payment.amount",
+      "person": 19,
+      "payment": 19,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A23",
+      "raw": "Mikuláš Orlovřes",
+      "field": "member.full_name",
+      "person": 31,
+      "payment": 20,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B23",
+      "raw": "09/02/2026",
+      "field": "payment.paid_on",
+      "person": 31,
+      "payment": 20,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C23",
+      "raw": "600",
+      "field": "payment.amount",
+      "person": 31,
+      "payment": 20,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A24",
+      "raw": "Marika Bělolipská",
+      "field": "member.full_name",
+      "person": 32,
+      "payment": 21,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B24",
+      "raw": "09/16/2026",
+      "field": "payment.paid_on",
+      "person": 32,
+      "payment": 21,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C24",
+      "raw": "875",
+      "field": "payment.amount",
+      "person": 32,
+      "payment": 21,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A25",
+      "raw": "Janína Jeřabinková",
+      "field": "member.full_name",
+      "person": 34,
+      "payment": 22,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B25",
+      "raw": "09/23/2026",
+      "field": "payment.paid_on",
+      "person": 34,
+      "payment": 22,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C25",
+      "raw": "600",
+      "field": "payment.amount",
+      "person": 34,
+      "payment": 22,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A26",
+      "raw": "Amálie Rokytoluská",
+      "field": "member.full_name",
+      "person": 37,
+      "payment": 23,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B26",
+      "raw": "10/07/2026",
+      "field": "payment.paid_on",
+      "person": 37,
+      "payment": 23,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C26",
+      "raw": "425",
+      "field": "payment.amount",
+      "person": 37,
+      "payment": 23,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "A27",
+      "raw": "Luděk Hvozdopal",
+      "field": "member.full_name",
+      "person": 38,
+      "payment": 24,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "B27",
+      "raw": "10/20/2026",
+      "field": "payment.paid_on",
+      "person": 38,
+      "payment": 24,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Uhrazené příspěvky.xlsx",
+      "table": "Příjmy",
+      "at": "C27",
+      "raw": "375",
+      "field": "payment.amount",
+      "person": 38,
+      "payment": 24,
+      "ok": true,
+      "label": null
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 1",
+      "at": "p1:L5",
+      "raw": "Jonáš Ryboklas",
+      "field": "member.full_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 1",
+      "at": "p1:L6",
+      "raw": "06. 12. 2017",
+      "field": "member.birth_date",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 1",
+      "at": "p1:L7",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 1",
+      "at": "p1:L11",
+      "raw": "Viola Ryboklasová",
+      "field": "member.guardian_name",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 1",
+      "at": "p1:L12",
+      "raw": "+420 000 628 115",
+      "field": "member.guardian_phone",
+      "person": 2,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 2",
+      "at": "p2:L5",
+      "raw": "Matěj Kamenorád",
+      "field": "member.full_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 2",
+      "at": "p2:L6",
+      "raw": "18. 05. 2014",
+      "field": "member.birth_date",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 2",
+      "at": "p2:L7",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 2",
+      "at": "p2:L11",
+      "raw": "Hana Kamenorádová",
+      "field": "member.guardian_name",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 2",
+      "at": "p2:L12",
+      "raw": "+420 000 921 784",
+      "field": "member.guardian_phone",
+      "person": 12,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 3",
+      "at": "p3:L5",
+      "raw": "Květa Smoloborská",
+      "field": "member.full_name",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 3",
+      "at": "p3:L6",
+      "raw": "22. 04. 1991",
+      "field": "member.birth_date",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 3",
+      "at": "p3:L7",
+      "raw": "Orientační běh",
+      "field": "enrolment.team",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 3",
+      "at": "p3:L8",
+      "raw": "kveta.s@postak.example",
+      "field": "member.email",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": "E-mail člena"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 3",
+      "at": "p3:L9",
+      "raw": "+420 000 325 781",
+      "field": "member.phone",
+      "person": 23,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon člena"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 4",
+      "at": "p4:L5",
+      "raw": "Mikuláš Orlovřes",
+      "field": "member.full_name",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 4",
+      "at": "p4:L6",
+      "raw": "17. 06. 2018",
+      "field": "member.birth_date",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 4",
+      "at": "p4:L7",
+      "raw": "Přípravka",
+      "field": "enrolment.team",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 4",
+      "at": "p4:L11",
+      "raw": "Leona Orlovřesová",
+      "field": "member.guardian_name",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 4",
+      "at": "p4:L12",
+      "raw": "+420 000 228 539",
+      "field": "member.guardian_phone",
+      "person": 31,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L5",
+      "raw": "Marika Bělolipská",
+      "field": "member.full_name",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L6",
+      "raw": "18. 09. 2012",
+      "field": "member.birth_date",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L7",
+      "raw": "Žactvo",
+      "field": "enrolment.team",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L9",
+      "raw": "+420 000 649 208",
+      "field": "member.phone",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon člena"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L11",
+      "raw": "Jan Bělolipský",
+      "field": "member.guardian_name",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 5",
+      "at": "p5:L12",
+      "raw": "+420 000 438 704",
+      "field": "member.guardian_phone",
+      "person": 32,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 6",
+      "at": "p6:L5",
+      "raw": "Amálie Rokytoluská",
+      "field": "member.full_name",
+      "person": 37,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 6",
+      "at": "p6:L6",
+      "raw": "01. 02. 2022",
+      "field": "member.birth_date",
+      "person": 37,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 6",
+      "at": "p6:L7",
+      "raw": "Rodiče a děti",
+      "field": "enrolment.team",
+      "person": 37,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 6",
+      "at": "p6:L11",
+      "raw": "Fany Rokytoluská",
+      "field": "member.guardian_name",
+      "person": 37,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 6",
+      "at": "p6:L12",
+      "raw": "+420 000 925 174",
+      "field": "member.guardian_phone",
+      "person": 37,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon zástupce"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 7",
+      "at": "p7:L5",
+      "raw": "Luděk Hvozdopal",
+      "field": "member.full_name",
+      "person": 38,
+      "payment": null,
+      "ok": true,
+      "label": "Jméno a příjmení"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 7",
+      "at": "p7:L6",
+      "raw": "23. 06. 1960",
+      "field": "member.birth_date",
+      "person": 38,
+      "payment": null,
+      "ok": true,
+      "label": "Datum narození"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 7",
+      "at": "p7:L7",
+      "raw": "Kondiční cvičení",
+      "field": "enrolment.team",
+      "person": 38,
+      "payment": null,
+      "ok": true,
+      "label": "Oddíl nebo skupina"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 7",
+      "at": "p7:L8",
+      "raw": "l.hvozdopal@postak.example",
+      "field": "member.email",
+      "person": 38,
+      "payment": null,
+      "ok": true,
+      "label": "E-mail člena"
+    },
+    {
+      "file": "Přihlášky do oddílů.pdf",
+      "table": "page 7",
+      "at": "p7:L9",
+      "raw": "+420 000 682 497",
+      "field": "member.phone",
+      "person": 38,
+      "payment": null,
+      "ok": true,
+      "label": "Telefon člena"
+    }
+  ],
+  "headers": {
+    "Evidence členů 2026.xlsx|Členové": [
+      "4"
+    ],
+    "orientak_kontakty.csv|csv": [
+      "1"
+    ],
+    "Atletika - docházka září.xlsx|Přípravka": [
+      "2"
+    ],
+    "Atletika - docházka září.xlsx|Žactvo": [
+      "2"
+    ],
+    "Atletika - docházka září.xlsx|Dorost": [
+      "2"
+    ],
+    "Uhrazené příspěvky.xlsx|Příjmy": [
+      "3"
+    ]
+  },
+  "cases": [
+    {
+      "id": "druha-strana",
+      "kind": "rows",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|20"
+      ],
+      "field": null,
+      "right": "not_data"
+    },
+    {
+      "id": "kontakt",
+      "kind": "columns",
+      "rows": [
+        "orientak_kontakty.csv|csv|1",
+        "orientak_kontakty.csv|csv|2",
+        "orientak_kontakty.csv|csv|3",
+        "orientak_kontakty.csv|csv|4",
+        "orientak_kontakty.csv|csv|5",
+        "orientak_kontakty.csv|csv|6",
+        "orientak_kontakty.csv|csv|7",
+        "orientak_kontakty.csv|csv|8",
+        "orientak_kontakty.csv|csv|9",
+        "orientak_kontakty.csv|csv|10",
+        "orientak_kontakty.csv|csv|11",
+        "orientak_kontakty.csv|csv|12",
+        "orientak_kontakty.csv|csv|13",
+        "orientak_kontakty.csv|csv|14",
+        "orientak_kontakty.csv|csv|15"
+      ],
+      "field": null,
+      "right": "member.phone"
+    },
+    {
+      "id": "prijato-1",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|4"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-2",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|5"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-3",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|6"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-4",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|7"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-5",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|8"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-6",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|9"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-7",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|10"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-8",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|11"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-9",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|12"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-10",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|13"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-11",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|14"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-12",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|15"
+      ],
+      "field": null,
+      "right": "DMY"
+    },
+    {
+      "id": "prijato-13",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|16"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-14",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|17"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-15",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|18"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-16",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|19"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-17",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|20"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-18",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|21"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-19",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|22"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-20",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|23"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-21",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|24"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-22",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|25"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-23",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|26"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "prijato-24",
+      "kind": "date_order",
+      "rows": [
+        "Uhrazené příspěvky.xlsx|Příjmy|27"
+      ],
+      "field": null,
+      "right": "MDY"
+    },
+    {
+      "id": "sourozenci",
+      "kind": "person",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|5",
+        "Evidence členů 2026.xlsx|Členové|13",
+        "Atletika - docházka září.xlsx|Přípravka|9",
+        "Atletika - docházka září.xlsx|Žactvo|8",
+        "Uhrazené příspěvky.xlsx|Příjmy|4",
+        "Uhrazené příspěvky.xlsx|Příjmy|7"
+      ],
+      "field": null,
+      "right": "two"
+    },
+    {
+      "id": "jmenovkyne",
+      "kind": "person",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|10",
+        "Evidence členů 2026.xlsx|Členové|31",
+        "Atletika - docházka září.xlsx|Přípravka|10"
+      ],
+      "field": null,
+      "right": "two"
+    },
+    {
+      "id": "platba-matky",
+      "kind": "person",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|6",
+        "Atletika - docházka září.xlsx|Přípravka|8",
+        "Uhrazené příspěvky.xlsx|Příjmy|5",
+        "Přihlášky do oddílů.pdf|page 1|p1"
+      ],
+      "field": null,
+      "right": "2"
+    },
+    {
+      "id": "useknute-prijmeni",
+      "kind": "person",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|22",
+        "Atletika - docházka září.xlsx|Dorost|5"
+      ],
+      "field": null,
+      "right": "17"
+    },
+    {
+      "id": "oprava-10",
+      "kind": "conflict",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|14",
+        "orientak_kontakty.csv|csv|9",
+        "Atletika - docházka září.xlsx|Žactvo|9"
+      ],
+      "field": "phone",
+      "right": "+420000209746"
+    },
+    {
+      "id": "oprava-12",
+      "kind": "conflict",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|16",
+        "Atletika - docházka září.xlsx|Žactvo|5",
+        "Přihlášky do oddílů.pdf|page 2|p2"
+      ],
+      "field": "birth_date",
+      "right": "2014-05-18"
+    },
+    {
+      "id": "oprava-17",
+      "kind": "conflict",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|22",
+        "Atletika - docházka září.xlsx|Dorost|5"
+      ],
+      "field": "last_name",
+      "right": "Hájopísková"
+    },
+    {
+      "id": "oprava-23",
+      "kind": "conflict",
+      "rows": [
+        "Evidence členů 2026.xlsx|Členové|28",
+        "Přihlášky do oddílů.pdf|page 3|p3"
+      ],
+      "field": "email",
+      "right": "kveta.s@postak.example"
+    }
+  ]
+}
