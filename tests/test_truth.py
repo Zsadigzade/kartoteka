@@ -350,3 +350,10 @@ def test_check_pack_wrong_key(tmp_path, name):
     assert sorted(problems) == sorted(expected)
     for cell in truth["cells"]:  # addresses and rule names only, never what a cell holds
         assert not any(cell["raw"] in line for line in problems if len(cell["raw"]) > 3)
+
+
+def test_commas_in_title_rows(tmp_path):
+    path = tmp_path / "a.csv"
+    path.write_text("SK Vrba, z. s.\nOddíl, sezona\nA;B;C;D\n" + "Nová, Jana;1;2;3\n" * 5,
+                    encoding="utf-8", newline="\n")
+    assert _open(path)["csv"]["L8:4"] == "3"

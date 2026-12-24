@@ -4,6 +4,7 @@ import csv
 import io
 from collections import Counter
 from datetime import date, datetime, time
+from math import prod
 from pathlib import Path
 
 import openpyxl
@@ -121,6 +122,10 @@ def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
 
     layouts = {delimiter: evenness(delimiter) for delimiter in ";,\t"}
     delimiter = max(layouts, key=layouts.get)
+    if delimiter == ",":  # commas in titles and names make many narrow rows: a wider table of more cells wins
+        rows, width = layouts[","]
+        delimiter = max((d for d in ";\t" if layouts[d][1] > width and prod(layouts[d]) > rows * width),
+                        key=layouts.get, default=",")
     if layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
         raise Refused("cannot tell which sign separates the columns")
     found = {(line, column): value for line, row in records(delimiter, strict=True)  # strict: a broken quote refuses

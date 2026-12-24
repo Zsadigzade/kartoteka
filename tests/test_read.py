@@ -131,3 +131,13 @@ def test_delimiter_tie():
     with pytest.raises(Refused, match="a.csv: cannot tell which sign separates the columns"):
         read("a.csv", b"a;b,c\nd;e,f\n")
     assert [c.text for c in read("a.csv", b"name\nJan\n")[0][0].rows[1]] == ["Jan"]
+
+
+@pytest.mark.parametrize("sign", ["\t", ";"])
+def test_commas_in_title_rows(sign):
+    """Titles and "Last, First" give the comma more rows of one width than the real sign has."""
+    header = sign.join(["Jméno a příjmení", "Nar.", "Telefon", "Tým"])
+    rows = [sign.join([f"Nováková, {name}", "3. 4. 2014", "777", "Žáci"]) for name in ("Jana", "Eva", "Ema", "Iva", "Ola")]
+    data = "\n".join(["SK Vrba, z. s.", "Oddíl, sezona 2026", header, *rows]) + "\n"
+    tables, _ = read("a.csv", data.encode())
+    assert [c.text for c in tables[0].rows[-1]] == ["Nováková, Ola", "3. 4. 2014", "777", "Žáci"]

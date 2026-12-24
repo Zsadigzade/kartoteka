@@ -11,6 +11,7 @@ import unicodedata
 from collections import Counter
 from datetime import date, datetime, time, timedelta
 from functools import cache
+from math import prod
 from pathlib import Path
 from typing import get_args
 
@@ -111,6 +112,10 @@ def _open(path: Path) -> dict[str, dict[str, str]]:
 
     layouts = {delimiter: evenness(delimiter) for delimiter in ";,\t"}
     delimiter = max(layouts, key=layouts.get)
+    if delimiter == ",":  # commas in titles and names make many narrow rows: a wider table of more cells wins
+        rows, width = layouts[","]
+        delimiter = max((d for d in ";\t" if layouts[d][1] > width and prod(layouts[d]) > rows * width),
+                        key=layouts.get, default=",")
     if layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
         raise ValueError("cannot tell which sign separates the columns")
     return {"csv": {f"L{line}:{column}": value for line, row in records(delimiter)
