@@ -165,3 +165,20 @@ def test_no_line_breaks():
     data["form"]["labels"][0]["label"] = "Jméno\u2028dítěte"
     assert layout_problems(Layout.model_validate(data)) == ["files.0.title_rows.0: a line break in a text",
                                                             "form.labels.0.label: a line break in a text"]
+
+
+def test_no_field_twice():
+    """A second phone column makes a columns question even in a clean club."""
+    data = layout().model_dump()
+    office = next(f for f in data["files"] if f["role"] == "office")
+    phone = next(c for c in office["columns"] if c["holds"] == "phone")
+    name = next(c for c in office["columns"] if c["holds"] == "first_name")
+    office["columns"] += [phone, {**name, "holds": "full_name"}]
+    data["form"]["labels"].append(data["form"]["labels"][0])
+    first = data["form"]["labels"][0]["holds"]
+    problems = layout_problems(Layout.model_validate(data))
+    assert problems[:3] == ["office: first_name held twice", "office: last_name held twice", "office: phone held twice"]
+    assert f"form: {first} held twice" in problems[3:]
+    office["columns"][-2:] = [{**phone, "holds": "note"}, {**phone, "holds": "note"}]
+    data["form"]["labels"].pop()
+    assert layout_problems(Layout.model_validate(data)) == []

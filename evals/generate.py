@@ -10,6 +10,7 @@ import random
 import re
 import sys
 import zipfile
+from collections import Counter
 from datetime import date, datetime, timezone
 from itertools import count, zip_longest
 from pathlib import Path
@@ -153,6 +154,13 @@ def layout_problems(layout: Layout) -> list[str]:
         elif role == "section" and ("/" in file.date_style) == layout.clean:
             problems.append("section: a clean club has no slash dates" if layout.clean
                             else "section: a messy club needs slash dates")
+    tables = [(role, [column.holds for column in file.columns]) for role, file in files.items()]
+    for where, holds in [*tables, ("form", [label.holds for label in layout.form.labels])]:
+        count = Counter(holds)
+        if "full_name" in count:  # it holds both names too
+            count.update(["first_name", "last_name"])
+        problems += [f"{where}: {held} held twice" for held in sorted(count)
+                     if count[held] > 1 and held not in ("note", "row_number")]
     form = {label.holds for label in layout.form.labels}
     if not ("full_name" in form or {"first_name", "last_name"} <= form):
         problems.append("form: no name label")
