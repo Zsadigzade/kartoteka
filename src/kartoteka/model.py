@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Protocol, TypeVar
@@ -66,11 +67,23 @@ class ClaudeCli:
             raise ModelError(f"claude gave no usable answer (exit {done.returncode}): {done.stderr[:300]}") from error
 
 
-class Recorded:
-    """Replays saved answers; with a live model, a missing one is asked and saved."""
+def data_dir() -> Path:
+    """This user's own folder for the history and the live answers: never inside the repository."""
+    if sys.platform == "win32":
+        base = os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share"
+    return Path(base) / "kartoteka"
 
-    def __init__(self, folder: Path, live: Model | None = None):
+
+class Recorded:
+    """Replays saved answers; with a live model, a missing one is asked and saved in `save`, else in `folder`."""
+
+    def __init__(self, folder: Path, live: Model | None = None, save: Path | None = None):
         self.folder = Path(folder)
+        self.save = Path(save or folder)
         self.live = live
 
     @property
@@ -79,13 +92,15 @@ class Recorded:
 
     def ask(self, task: str, text: str, answer: type[T]) -> T:
         key = json.dumps([MODEL, SYSTEM, task, text, _schema(answer)], ensure_ascii=False)
-        path = self.folder / f"{hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]}.json"
-        if path.exists():
-            return answer.model_validate(json.loads(path.read_text(encoding="utf-8"))["answer"])
+        name = f"{hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]}.json"
+        for path in (self.folder / name, self.save / name):
+            if path.exists():
+                return answer.model_validate(json.loads(path.read_text(encoding="utf-8"))["answer"])
+        path = self.save / name
         if self.live is None:
             raise MissingRecording(f"No saved answer {path.name}. Run with --live to ask the model and save it.")
         result = self.live.ask(task, text, answer)
         saved = {"model": MODEL, "task": task, "text": text, "answer": result.model_dump(mode="json")}
-        self.folder.mkdir(parents=True, exist_ok=True)
+        self.save.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         return result

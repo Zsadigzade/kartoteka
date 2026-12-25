@@ -8,7 +8,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-from kartoteka.model import ClaudeCli, Model, Recorded
+from kartoteka.model import ClaudeCli, Model, Recorded, data_dir
 from kartoteka.models import ColumnPlan, FormAnswer, Import, NotRead, Table, TablePlan
 from kartoteka.read import read
 
@@ -119,7 +119,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("folder", type=Path)
     parser.add_argument("--live", action="store_true", help="ask the model when no answer is saved")
     args = parser.parse_args(argv)
-    model = Recorded(RECORDINGS, ClaudeCli() if args.live else None)
+    model = Recorded(RECORDINGS, ClaudeCli() if args.live else None, data_dir() / "recordings")
     for path in sorted(args.folder.iterdir()):
         if path.suffix.lower() not in (".xlsx", ".csv", ".pdf"):
             continue

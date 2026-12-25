@@ -105,7 +105,7 @@ def test_missing_recording_is_an_error(tmp_path):
 def test_main_prints_addresses_and_counts_only(tmp_path, monkeypatch, capsys):
     (tmp_path / "a.xlsx").write_bytes(workbook())
     (tmp_path / "truth.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setattr(plan, "Recorded", lambda folder, live=None: Fake(nothing()))
+    monkeypatch.setattr(plan, "Recorded", lambda folder, live=None, save=None: Fake(nothing()))
     plan.main([str(tmp_path)])
     out = capsys.readouterr().out
     assert "a.xlsx" in out and "Members" in out and "live calls: 0" in out

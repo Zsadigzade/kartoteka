@@ -115,7 +115,7 @@ SQLite holds a growing list of events: `import`, `answer`, `undo`. `build` is a 
 
 ## Interfaces
 
-**Model.** `ClaudeCli` runs `claude -p` without tools, personal settings or memory. `Recorded` replays saved answers; a missing one is a clear error, or with `--live` is asked and saved.
+**Model.** `ClaudeCli` runs `claude -p` without tools, personal settings or memory. `Recorded` replays saved answers; a missing one is a clear error, or with `--live` is asked and saved. The program never writes beside the answers that come with it: `kartoteka` keeps its history (by default) and its live answers in the user's own data folder (`%LOCALAPPDATA%\kartoteka`, `~/Library/Application Support/kartoteka` or `~/.local/share/kartoteka`), outside the repository. Only `evals.run --live` records into `recordings/`. **Undo removes nothing from disk**: the history keeps every imported file and answer, and the saved model answers keep the text that was sent.
 
 **Web API**, only on 127.0.0.1. GET: `/api/state`, `/api/files/{sha}/tables/{name}`, `/api/files/{sha}/pages/{n}.png`, `/api/accuracy`, `/api/export/{table}.csv`. POST: `/api/files`, `/api/sample`, `/api/answers`, `/api/files/{sha}/undo`.
 

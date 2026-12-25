@@ -3,7 +3,7 @@ import subprocess
 
 import pytest
 
-from kartoteka import model
+from kartoteka import cli, model
 from kartoteka.models import Strict
 
 
@@ -74,3 +74,27 @@ def test_claude_cli_failure(monkeypatch, code, out):
     monkeypatch.setattr(subprocess, "run", lambda command, **kwargs: subprocess.CompletedProcess(command, code, out, ""))
     with pytest.raises(model.ModelError):
         model.ClaudeCli().ask("t", "x", Reply)
+
+
+def test_the_program_keeps_live_answers_and_the_history_out_of_the_repository(tmp_path, monkeypatch):
+    bundled, home = tmp_path / "bundled", tmp_path / "home"
+    for name in ("LOCALAPPDATA", "XDG_DATA_HOME", "HOME", "USERPROFILE"):
+        monkeypatch.setenv(name, str(home))
+    monkeypatch.chdir(tmp_path)
+    made = {}
+    monkeypatch.setattr(cli, "RECORDINGS", bundled)
+    monkeypatch.setattr(cli, "ClaudeCli", Fake)
+    monkeypatch.setattr(cli, "create_app", lambda store, asked, *rest: made.update(store=store, model=asked))
+    monkeypatch.setattr(cli.uvicorn, "run", lambda app, **kwargs: None)
+    model.Recorded(bundled, live=Fake()).ask("plan", "sample", Reply)  # the answers that come with the program
+    before = sorted(bundled.iterdir())
+
+    cli.main(["--live"])
+    assert made["model"].ask("plan", "a real list", Reply) == Reply(word="Vrba")
+    assert sorted(bundled.iterdir()) == before
+    [saved] = home.rglob("*.json")
+    assert made["store"].path.is_relative_to(home) and saved.is_relative_to(made["store"].path.parent)
+
+    cli.main([])  # without --live: the bundled answers and the saved ones are both replayed
+    assert made["model"].ask("plan", "sample", Reply) == made["model"].ask("plan", "a real list", Reply)
+    assert made["model"].live_calls == 0
