@@ -102,6 +102,8 @@ tables, not off the disk. Delete that folder to remove everything.
 - Two people with the same name and the same birth date stay one person.
 - A parent who is a member, but is not listed as a guardian, gets the child's payment.
 - A person who is only on a scanned page is unknown. Scans are listed, not read.
+- The word "Euro" in a title above a table counts as the currency, also in "Euro 2026". The payments below it are listed, not
+  exported.
 - If one column mixes two date orders and one order fits by chance, nobody is asked.
 - `Jana Nováková Svobodová` in one cell becomes the first name `Jana Nováková`: without capitals or a comma, the last word
   is taken as the last name.
