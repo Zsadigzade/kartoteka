@@ -20,6 +20,12 @@ from kartoteka.fields import (HEADERS, fitting, is_name, known_field, label_scor
     ("payment.amount", "1.200", "DMY", None),
     ("payment.amount", "-500", "DMY", None),
     ("payment.amount", "20 EUR", "DMY", None),
+    ("payment.amount", "1 200,- Kč", "DMY", 120000),
+    ("payment.amount", "1200 Kc", "DMY", 120000),
+    ("member.first_name", "Ing. Petr", "DMY", "Petr"),
+    ("member.guardian_name", "Dvořák, Petr", "DMY", "Petr Dvořák"),
+    ("member.guardian_name", "Petr Dvořák, Eva", "DMY", None),  # two parents, not a name written the other way round
+    ("member.guardian_name", "Petr Dvořák, Eva Dvořáková", "DMY", None),
     ("member.phone", "777 123 456", "DMY", "+420777123456"),
     ("member.phone", "00420777123456", "DMY", "+420777123456"),
     ("member.phone", "7.77E+08", "DMY", None),
@@ -46,6 +52,22 @@ def test_split_name():
     assert split_name("Novák Jan", "member.full_name") == ("Novák", "Jan")
 
 
+@pytest.mark.parametrize("text, field, name", [
+    ("Ing. Petr Dvořák", "member.full_name", ("Petr", "Dvořák")),
+    ("Jan Novák, Ph.D.", "member.full_name", ("Jan", "Novák")),
+    ("Dvořák Petr, Ing.", "member.full_name_reversed", ("Petr", "Dvořák")),
+    ("Jan Novák ml.", "member.full_name", ("Jan", "Novák ml.")),
+    ("Novák Jan st.", "member.full_name_reversed", ("Jan", "Novák st.")),
+    ("Novák ml., Jan", "member.full_name", ("Jan", "Novák ml.")),
+    ("NOVÁKOVÁ SVOBODOVÁ Jana", "member.full_name", ("Jana", "Nováková Svobodová")),
+    ("Jana NOVÁKOVÁ SVOBODOVÁ", "member.full_name_reversed", ("Jana", "Nováková Svobodová")),
+    ("Novák ml.", "member.full_name", None),
+    ("Ing. Dvořák", "member.full_name", None),
+])
+def test_titles_and_several_last_names(text, field, name):
+    assert split_name(text, field) == name
+
+
 @pytest.mark.parametrize("parts, field", [
     (["Datum narození"], "member.birth_date"),
     (["Kontakt", "E-mail"], "member.email"),
@@ -53,6 +75,9 @@ def test_split_name():
     (["E-mail rodiče"], None),
     (["Nachname"], None),
     (["Příjmení a jméno"], "member.full_name_reversed"),
+    (["Částka platby"], "payment.amount"),
+    (["Mobilní telefon"], "member.phone"),
+    (["Telefon na rodiče"], "member.guardian_phone"),
     (["Jméno", "Příjmení"], None),  # a tie: both rows together and the lower one alone score 100
 ])
 def test_known_field(parts, field):
@@ -63,6 +88,7 @@ def test_flags():
     """The helpers the PLAN names no test for."""
     assert proves("member.email", "a@b.example") and proves("payment.paid_on", "3. 4. 2026")
     assert proves("member.full_name", "NOVÁK Jan") and proves("member.full_name_reversed", "Nováková, Jana")
+    assert proves("member.full_name", "NOVÁKOVÁ SVOBODOVÁ Jana") and not proves("member.full_name", "Jan Novák ML.")
     assert not proves("member.full_name", "Jan Novák") and not proves("member.phone", "777 123 456")
     assert not proves("member.birth_date", "3. 4. 2026")
     assert is_name("Novák, Jan") and not is_name("Celkem 48") and not is_name("a b c d e") and not is_name("-")

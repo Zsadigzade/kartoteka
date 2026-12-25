@@ -13,16 +13,20 @@ HEADERS: dict[Field, list[str]] = {
     "member.first_name": ["jméno", "křestní jméno", "first name", "given name"],
     "member.last_name": ["příjmení", "last name", "surname", "family name"],
     "member.full_name": ["jméno a příjmení", "jméno příjmení", "celé jméno", "full name", "name",
-                         "plátce", "jméno plátce", "payer"],
-    "member.full_name_reversed": ["příjmení a jméno", "příjmení jméno", "surname and name", "last name first name"],
+                         "plátce", "jméno plátce", "payer", "člen", "jméno a příjmení člena", "hráč",
+                         "member", "member name", "player"],
+    "member.full_name_reversed": ["příjmení a jméno", "příjmení jméno", "příjmení a jméno člena", "surname and name",
+                                  "last name first name"],
     "member.birth_date": ["datum narození", "datum nar.", "narození", "narozen", "nar.", "date of birth", "birth date",
                           "birthday", "born", "dob"],
     "member.email": ["e-mail", "email", "mail", "e-mailová adresa", "kontaktní e-mail", "email address"],
-    "member.phone": ["telefon", "tel.", "mobil", "telefonní číslo", "phone", "phone number", "mobile"],
-    "enrolment.team": ["tým", "družstvo", "oddíl", "skupina", "team", "squad", "group"],
+    "member.phone": ["telefon", "tel.", "mobil", "telefonní číslo", "mobilní telefon", "kontaktní telefon",
+                     "číslo telefonu", "tel. číslo", "telefon člena", "phone", "phone number", "mobile", "mobile phone"],
+    "enrolment.team": ["tým", "družstvo", "oddíl", "skupina", "tréninková skupina", "sekce", "název týmu", "název oddílu", "team", "squad", "group"],
     "payment.paid_on": ["datum platby", "datum úhrady", "datum zaplacení", "zaplaceno dne", "uhrazeno dne",
                         "payment date", "date of payment", "date paid", "paid on"],
-    "payment.amount": ["částka", "částka Kč", "výše platby", "zaplaceno", "uhrazeno", "amount", "amount CZK", "paid"],
+    "payment.amount": ["částka", "částka Kč", "výše platby", "zaplaceno", "uhrazeno", "zaplacená částka", "uhrazená částka",
+                       "částka platby", "platba", "amount", "amount CZK", "paid"],
 }
 PARENT_WORDS: set[str] = {
     "rodic", "rodice", "rodicu", "matka", "matky", "otec", "otce", "maminka", "tatinek",
@@ -36,8 +40,11 @@ _BIRTH_YEARS = (1930, 2022)
 _PAYMENT_YEARS = (2025, 2027)
 _EMAIL = re.compile(r"[^@\s,;]+@[^@\s,;]+\.[^\W\d_]{2,}")
 _PHONE = re.compile(r"\+420[1-9]\d{8}|\+(?!420)\d{8,15}")
-_AMOUNT = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)(?:[.,](\d{1,2}))?(?: ?(?:Kč|CZK))?", re.IGNORECASE)
-_WHOLE_NAMES = ("member.full_name", "member.full_name_reversed")
+_AMOUNT = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)(?:[.,](\d{1,2})|,[-–—]{1,2})?(?: ?(?:K[čc]|CZK))?", re.IGNORECASE)
+WHOLE_NAMES = ("member.full_name", "member.full_name_reversed")
+_TITLES = re.compile(r"(?<!\w)(?:ing|mgr|mga|bca?|mudr|mvdr|mddr|judr|phdr|rndr|paeddr|dr|prof|doc|ph\. ?d|csc|dis)\.",
+                     re.IGNORECASE)
+_YOUNGER_OLDER = {"ml", "st", "jr", "sr", "mladsi", "starsi"}  # kept with the last name: it tells father and son apart
 
 
 def fold(text: str) -> str:
@@ -46,9 +53,13 @@ def fold(text: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in plain.lower()).split())
 
 
+def _bare(text: str) -> str:
+    return _TITLES.sub(" ", unicodedata.normalize("NFC", text)).strip(" ,")
+
+
 def _words(text: str) -> list[str] | None:
-    """The words of a name (the comma of "Novák, Jan" dropped), or None if the text is not a name."""
-    text = unicodedata.normalize("NFC", text).strip()
+    """The words of a name (titles and the comma of "Novák, Jan" dropped), or None if the text is not a name."""
+    text = _bare(text)
     words = text.replace(",", " ", 1).split()
     if not 1 <= len(words) <= 4 or len(text) > 40:
         return None
@@ -62,6 +73,15 @@ def _in_capitals(word: str) -> bool:
     return word.isupper() and sum(c.isalpha() for c in word) > 1
 
 
+def _last_in_capitals(words: list[str]) -> bool:
+    """Some words in capitals, but not all: they are the last name."""
+    return 0 < sum(map(_in_capitals, words)) < len(words)
+
+
+def _without_suffix(words: list[str]) -> list[str]:
+    return [word for word in words if fold(word) not in _YOUNGER_OLDER]
+
+
 def _cased(words: list[str]) -> str:
     return " ".join(word.title() if _in_capitals(word) else word for word in words)
 
@@ -72,23 +92,24 @@ def is_name(text: str) -> bool:
 
 def split_name(text: str, field: Field) -> tuple[str, str] | None:
     """(first, last) of a whole name; None for one word or for text that is not a name."""
-    words = _words(text)
-    if words is None or len(words) < 2:
+    found = _words(text)
+    if found is None:
         return None
-    before, comma, _ = text.strip().partition(",")
-    capitals = [i for i, word in enumerate(words) if _in_capitals(word)]
+    words = _without_suffix(found)
+    before, comma, _ = _bare(text).partition(",")
     if comma:
-        cut = len(before.split())
+        cut = len(_without_suffix(before.split()))
         first, last = words[cut:], words[:cut]
-    elif len(capitals) == 1:
-        first, last = words[:capitals[0]] + words[capitals[0] + 1:], [words[capitals[0]]]
+    elif _last_in_capitals(words):
+        first = [word for word in words if not _in_capitals(word)]
+        last = [word for word in words if _in_capitals(word)]
     elif field == "member.full_name_reversed":
         first, last = words[1:], words[:1]
     else:
         first, last = words[:-1], words[-1:]
     if not first or not last:
         return None
-    return _cased(first), _cased(last)
+    return _cased(first), _cased(last + [word for word in found if word not in words])
 
 
 def read_date(text: str, field: Field) -> dict[Order, str]:
@@ -155,6 +176,9 @@ def parse(field: Field, text: str, order: Order = "DMY") -> str | int | None:
             parts = split_name(text, field)
             return " ".join(parts) if parts else None
         case "member.guardian_name":
+            before, comma, _ = _bare(text).partition(",")
+            if comma and len(before.split()) > 1:  # "Petr Dvořák, Eva" is two parents, not one name turned round
+                return None
             parts, words = split_name(text, "member.full_name"), _words(text)
             return " ".join(parts) if parts else _cased(words) if words else None
         case "enrolment.team":
@@ -165,8 +189,8 @@ def proves(field: Field, text: str) -> bool:
     """Column rule 4: the value can only be this field. Never true for phones."""
     if field in ("member.birth_date", "payment.paid_on", "member.email"):
         return any(parse(field, text, order) is not None for order in ("DMY", "MDY"))
-    if field in _WHOLE_NAMES and split_name(text, field):
-        return "," in text or sum(map(_in_capitals, _words(text))) == 1
+    if field in WHOLE_NAMES and split_name(text, field):
+        return "," in _bare(text) or _last_in_capitals(_without_suffix(_words(text)))
     return False
 
 
@@ -184,10 +208,10 @@ def label_scores(parts: list[str]) -> dict[Field, float]:
         return {}
     if names_parent(" ".join(parts)):
         words = fold(" ".join(parts).replace("'s", "").replace("’s", "")).split()
-        rest = " ".join(word for word in words if word not in PARENT_WORDS)
+        rest = " ".join(word for word in words if word not in PARENT_WORDS and word != "na")
         if not rest:
             return {"member.guardian_name": 100.0}
-        names = ("member.first_name", "member.last_name", *_WHOLE_NAMES)
+        names = ("member.first_name", "member.last_name", *WHOLE_NAMES)
         for field, score in (("member.guardian_phone", _best(rest, "member.phone")),
                              ("member.guardian_name", max(_best(rest, name) for name in names))):
             if score >= HEADER_LIMIT:
