@@ -387,8 +387,7 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
             return found, "The date of birth does not match.", False
         if _same(found[0].name) != row.key:
             return found, "No member is written exactly like this.", False
-        if not row.data.payment and any((other.data.sha, other.data.table) == (row.data.sha, row.data.table)
-                                        for other in found[0].rows):
+        if not row.data.payment and any(_list(other) == _list(row) for other in found[0].rows):
             return found, "Another row of this list has the same name.", False
         return found, "Something has changed since your answer.", True
     score = {m: max(name_score(row.key, other) for other in m.names) for m in members}
@@ -400,10 +399,18 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
     return [], "no member has this name", False
 
 
+def _list(row: _Row) -> tuple[str, str]:
+    """One sheet or CSV; all the form pages of a PDF are one list."""
+    form = any(proof.at.startswith("p") for proof in row.data.cells.values())  # "p3:L7"; a cell address is "C7"
+    return row.data.sha, row.data.group if form else row.data.table
+
+
 def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict, guards: list,
-          asking: set[str]) -> tuple[_Member | None, Question | None, str | None]:
+          asking: set[str], crowded: set[_Row] = frozenset()) -> tuple[_Member | None, Question | None, str | None]:
     """(member, question, why it waits); no member and no reason means a person left it out."""
     found, why, sure = _who(row, members, names, guards)
+    if row in crowded:
+        why, sure = "Another row of this list has the same name.", False
     if not found:
         return None, None, why
     if sure and _at(row) not in cards.decided:
@@ -444,15 +451,20 @@ def _find(cards: _Cards, rows: list[_Row], members: list[_Member]) -> None:
     looking = [row for row in rows if not (row.wait or row.skipped or row.member)]
     others = [row for row in looking if not row.data.payment]
     asking: set[str] = set()  # names of rows that start to wait here: code takes nobody of that name alone
+    crowded: set[_Row] = set()  # rows of one list that would all be the same member: code takes none of them
     while True:  # a row that starts to wait holds its name and guardian, whatever the order of the rows
-        found = {row: _look(cards, row, members, names, guards, asking) for row in others}
+        found = {row: _look(cards, row, members, names, guards, asking, crowded) for row in others}
+        lists = Counter((member, _list(row)) for row, (member, _, _) in found.items() if member)
+        twice = {row for row, (member, question, _) in found.items()
+                 if member and not question and lists[member, _list(row)] > 1}
         waiting = [row for row, (_, _, wait) in found.items() if wait]
         more = [(words, row) for row in waiting for words in _guardians(row.data) if (words, row) not in guards]
         keys = {key for row in waiting for key in _name_keys(row.data)} - asking
-        if not (more or keys):
+        if not (more or keys or twice):
             break
         guards += more
         asking |= keys
+        crowded |= twice
     for row in others:
         _take(cards, row, *found[row])
     for row in looking:  # payments last: the guardians of the rows above count

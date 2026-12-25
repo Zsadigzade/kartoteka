@@ -93,7 +93,7 @@ Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 
 3. A payment, or another row without a readable birth date, looks for its person; a payment's birth date only narrows the candidates. First match:
    - a payment whose name is a member's guardian (also from a guardian column still in question): ask, even when the row has a birth date or a member has that name. Options: members with that name and that guardian's children;
    - somebody with that name, or with a guardian of that name, still waits, also because a date, column or row question holds that row back: the row waits;
-   - exactly one member has that name: accepted; several: ask. Also ask when the same list already has a row of that member, or when only "ml." or "st." tells the names apart;
+   - exactly one member has that name: accepted; several: ask. Also ask when the same list already has a row of that member, when two rows of one list without a birth date would both be that member (a list is one sheet or CSV, or all form pages of a PDF), or when only "ml." or "st." tells the names apart;
    - only similar names: ask, best first, then the children of guardians with a similar name; a similar name is never accepted alone;
    - nobody: the row waits.
 

@@ -588,7 +588,7 @@ def test_doubtful_team_or_payment_cell_keeps_the_row_waiting():
 def test_teams():
     club = file("a.csv", row(1, name="Jan Novák", born=BORN, team="Žáci"))
     coach = file("t.xlsx", row(2, table="Dorost", name="NOVÁK Jan", team="Dorost"),
-                 row(3, table="Dorost", name="NOVÁK Jan", team="žáci"))
+                 row(3, table="Žáci", name="NOVÁK Jan", team="žáci"))  # two rows of one list would be asked
     clean = assemble([club, coach], {})
     teams = {e.fields["team"].value: e for e in clean.enrolments}
     assert sorted(teams) == ["Dorost", "Žáci"] and len(teams["Žáci"].fields["team"].proofs) == 2
@@ -709,3 +709,44 @@ def test_a_suffix_after_the_payers_name_never_hides_that_they_are_a_parent():
         assert clean.payments == [], (own, held, paying)
         [question] = asked(clean)
         assert any("Dvořáková" in option.label for option in question.choices[0].options), (own, held, paying)
+
+
+def test_two_undated_rows_of_one_list_are_never_both_taken():
+    # random lists of one or two undated rows each: a member's row is taken alone only if its list has no second one
+    pick = random.Random(6)
+    spellings = ["Jan Novák", "Novák Jan", "Jan Novak", "Jan Novák st."]
+    for _ in range(60):
+        lists = [(f"{kind}{i}", pick.randint(1, 2), kind) for i, kind in enumerate(pick.choices(["T", "p"], k=3))]
+        rows = [row(f"{n}", table=table, team=f"Tým {table} {n}",
+                    name=pick.choice(spellings[:3]) if kind == "T" else "Jan Novák")
+                for table, count, kind in lists for n in range(count)]
+        random.Random(_).shuffle(rows)
+        clean = assemble([file("a.csv", row(9, name="Jan Novák", born=BORN)), file("b.csv", *rows)], {})
+        teams = {e.fields["team"].value for e in clean.enrolments}
+        twice = any(count == 2 for _, count, _ in lists)  # then the name waits everywhere until somebody answers
+        assert teams == (set() if twice else {r["cells"]["team"] for r in rows}), (lists, teams)
+
+
+def test_two_undated_rows_ask_and_follow_the_answers():
+    club = file("a.csv", row(1, name="Jan Novák", born=BORN))
+    coach = file("b.csv", row(1, name="Jan Novák", team="Žáci"), row(2, name="Jan Novák", team="Dospělí"))
+    clean = assemble([club, coach], {})
+    first, second = asked(clean)
+    assert clean.enrolments == [] and offered(first) == offered(second) == [pid("Jan Novák"), "nobody"]
+    assert "same name" in first.text
+    clean = assemble([club, coach], say(first, pid("Jan Novák")))
+    assert [e.fields["team"].value for e in clean.enrolments] == ["Žáci"] and kinds(clean, "b.csv")["2"] == "waiting"
+    clean = assemble([club, coach], say(second, "nobody", say(first, pid("Jan Novák"))))
+    assert [e.fields["team"].value for e in clean.enrolments] == ["Žáci"] and kinds(clean, "b.csv")["2"] == "skipped"
+
+
+def test_two_undated_forms_of_one_pdf_are_a_list_too():
+    club = file("a.csv", row(1, name="Jan Novák", born=BORN))
+    forms = file("f.pdf", row("p1", table="page 1", name="Jan Novák", team="Žáci"),
+                 row("p2", table="page 2", name="Jan Novák", team="Dospělí"))
+    for data in forms.rows:  # a form line's address, and one group for all pages
+        data.group = "page 1"
+        for proof in data.cells.values():
+            proof.at = f"{data.row}:L1"
+    clean = assemble([club, forms], {})
+    assert len(asked(clean)) == 2 and clean.enrolments == []
