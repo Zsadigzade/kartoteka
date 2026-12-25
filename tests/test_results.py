@@ -168,6 +168,16 @@ def test_goals(case, missed):
     assert all(line.startswith(("- met: ", "- missed: ")) for line in lines)
 
 
+def test_goals_say_na_where_nothing_was_exported():
+    nothing = shares(silent_errors=None)
+    lines = goals(five=shares(silent_errors=[0, 100]), one=nothing, four=nothing)
+    assert lines[2].endswith("(n/a, 0/100)") and lines[2].startswith("- met: ")
+    assert lines[3].endswith("(n/a, 0/100, system 1: n/a, system 2: 1/100)")
+    assert "wrong payment owners n/a" in lines[1] and "0/1," not in "".join(lines)
+    none = goals(five=nothing, four=nothing)
+    assert [line.endswith("(not measured)") for line in none[2:4]] == [True, True]
+
+
 def test_readme_parts():
     text = run.table([{"club": club, "group": group, "system": 4, "shares": {"right": [1, 2], "reachable": [2, 2]},
                        "counts": {}} for club, group in (("dev-1", "development"), ("independent", "independent"))])

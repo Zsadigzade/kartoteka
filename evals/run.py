@@ -175,17 +175,21 @@ def goals(of: dict[int, dict]) -> list[str]:
     right, all_right = _rate(five, "right")
     lines = [line(right * 100 >= 95 * all_right, "at least 95% of eligible fields right after true answers",
                   f"{right}/{all_right}", done)]
-    mistakes = {name: _rate(five, name)[0] for name in MISTAKES}
-    lines.append(line(not any(mistakes.values()), "no wrong merge, split, payment owner or proof after true answers",
-                      ", ".join(f"{name} {count}" for name, count in mistakes.items()), done))
+    mistakes = {name: five["shares"].get(name) for name in MISTAKES}
+    lines.append(line(not any(_rate(five, name)[0] for name in MISTAKES),
+                      "no wrong merge, split, payment owner or proof after true answers",
+                      ", ".join(f"{name} {found[0] if found else 'n/a'}" for name, found in mistakes.items()),
+                      done and any(mistakes.values())))
     tool = [_rate(entry, "silent errors") for entry in (four, five)]
-    said = ", ".join(f"{part}/{whole}" for part, whole in tool)
+    exported = [entry["shares"].get("silent errors") for entry in (four, five)]
+    said = ", ".join(map(_said, exported))  # n/a: nothing exported, so nothing was measured
+    measured = both and any(exported)
     lines.append(line(all(part * 100 <= whole for part, whole in tool),
-                      "silent errors at most 1%, before and after answers", said, both))
+                      "silent errors at most 1%, before and after answers", said, measured))
     others = {n: _rate(of[n], "silent errors") for n in (1, 2) if of[n]["shares"] and "note" not in of[n]}
-    said = ", ".join([said, *(f"system {n}: {_said(others.get(n))}" for n in (1, 2))])
+    theirs = (f"system {n}: {_said(of[n]['shares'].get('silent errors') if n in others else None)}" for n in (1, 2))
     lines.append(line(all(a * d <= c * b for a, b in tool for c, d in others.values()),
-                      "silent errors never more than systems 1 and 2", said, both))
+                      "silent errors never more than systems 1 and 2", ", ".join([said, *theirs]), measured))
     cards, decisions = five["counts"].get("question cards"), five["counts"].get("single decisions")
     said = f"{cards} cards, {decisions} decisions"
     planted = five["shares"].get("planted cases asked")
