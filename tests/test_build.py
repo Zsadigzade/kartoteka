@@ -369,6 +369,16 @@ def test_one_side_of_a_pair_is_gone():
     assert names(assemble(clubs, say(again, "nobody", answers))) == [B]  # the old answer is back
 
 
+def test_an_open_side_of_a_pair_outweighs_nobody_on_the_other():
+    clubs = similar_three()
+    answers = pair_answers(assemble(clubs, {}), {(A, B): A, (A, C): A})
+    one, two = asked(assemble(clubs[:1], answers))
+    answers = say(one, "nobody", answers)
+    clean = assemble(clubs[:1], answers)
+    assert kinds(clean, "a.csv") == {"1": "waiting"} and two.key in [q.key for q in asked(clean)]
+    assert kinds(assemble(clubs[:1], say(two, pid(A), answers)), "a.csv") == {"1": "skipped"}
+
+
 def test_a_row_a_person_decided_that_now_has_a_birth_date():
     club = file("a.csv", row(1, name=A, born=BORN))
     before = file("b.csv", row(1, name=B))

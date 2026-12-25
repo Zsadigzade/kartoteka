@@ -306,11 +306,11 @@ def _people(cards: _Cards, rows: list[_Row]) -> list[_Member]:
         found = [row for mine in ids for row in people[mine]]
         inside = {pair: chosen for pair, (_, chosen) in pairs.items() if set(pair) <= set(ids)}
         winners = [p for p in ids if all(chosen == p for pair, chosen in inside.items() if p in pair)]
-        if any("nobody" in stale.get(mine, ()) for mine in ids):
+        if unsure & set(ids):  # an open question outweighs "nobody" on another one
+            _wait(found, ANSWER)
+        elif any("nobody" in stale.get(mine, ()) for mine in ids):
             for row in found:
                 row.skipped = True
-        elif unsure & set(ids):
-            _wait(found, ANSWER)
         elif len(ids) > 1 and (len(winners) != 1 or "two" in inside.values()
                                or any(files[a] & files[b] for a, b in combinations(ids, 2))):
             cards.problem(f"{names[ids[0]]}: your answers contradict each other, or one file lists two people, "
