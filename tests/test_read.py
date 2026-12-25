@@ -282,3 +282,27 @@ def test_a_cell_formatted_as_another_currency_is_marked():
     [table], _ = read("a.xlsx", out.getvalue())
     assert [row[0].foreign for row in table.rows] == [True] * 6 + [False] * 8
     assert [row[0].text for row in table.rows] == ["800"] * len(formats)  # what the model reads does not change
+
+
+def test_one_budget_for_the_whole_workbook_counted_as_the_grids_would_be():
+    # 3 sheets of 101 cells each: every one is small, the three padded grids together are not
+    sheets = {name: {f"A{i}": "x" for i in range(1, 101)} | {"ALL1": "y"} for name in "ABC"}  # ALL: column 1000
+    with pytest.raises(Refused, match="too many cells"):
+        read("a.xlsx", xlsx(**sheets))
+    tables, _ = read("a.xlsx", xlsx(A=sheets["A"]))
+    assert len(tables[0].rows) * len(tables[0].rows[0]) == 100_000
+
+
+def test_a_csv_with_too_many_cells_is_refused_while_it_is_read():
+    with pytest.raises(Refused, match="too many cells"):
+        read("a.csv", b"a;b;c;d;e;f;g;h;i;j\n" * 30_000)
+
+
+def test_the_ranges_of_array_formulas_are_counted():
+    book = openpyxl.Workbook()
+    book.active["A1"] = "x"
+    book.active["B1"] = ArrayFormula("B1:XFD1048576", "=1")
+    out = io.BytesIO()
+    book.save(out)
+    with pytest.raises(Refused, match="too many cells"):
+        read("a.xlsx", out.getvalue())

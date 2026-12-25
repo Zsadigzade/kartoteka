@@ -21,7 +21,8 @@ from kartoteka.models import Cell, NotRead, Table
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
-MAX_CELLS = 1_000_000  # rows x width of a sheet: one value far to the right must not fill the memory
+# rows x width, all sheets together: every one becomes an object, blank or not, about 1 KB each with its JSON
+MAX_CELLS = 200_000
 # checked before the work, because a small file can grow into gigabytes (there is no process limit behind them)
 MAX_UNPACKED = 50 * 1024 * 1024  # all parts of a workbook
 MAX_BOOK_CELLS = 500_000  # cells openpyxl would make, in all sheets
@@ -84,15 +85,20 @@ def _grid(name: str, found: dict[tuple[int, int], str], address, computed=frozen
     """found: (row, column) -> non-blank text. Keeps the filled rows and pads them to one width."""
     rows = sorted({row for row, _ in found})
     width = max(column for _, column in found)
-    if len(rows) > MAX_ROWS:
-        raise Refused("over 5,000 rows")
-    if len(rows) * width > MAX_CELLS:
-        raise Refused("too many columns")
     return Table(name=name, kind="grid", rows=[
         [Cell(at=address(row, column), text=found.get((row, column), ""), formula=(row, column) in computed,
               foreign=(row, column) in foreign)
          for column in range(1, width + 1)]
         for row in rows])
+
+
+def _check_size(sheets: list[dict]) -> None:
+    """One budget for all sheets, counted on the grids as they will be padded, before any is made."""
+    rows = [len({row for row, _ in found}) for found in sheets]
+    if sum(rows) > MAX_ROWS:
+        raise Refused("over 5,000 rows")
+    if sum(count * max(column for _, column in found) for count, found in zip(rows, sheets)) > MAX_CELLS:
+        raise Refused("too many cells")
 
 
 def _stored(value) -> str:
@@ -117,7 +123,9 @@ def _check_book(data: bytes) -> None:
                         tag = element.tag.rpartition("}")[2]
                         if tag == "c":
                             cells += 1
-                        elif tag in ("mergeCell", "hyperlink") and element.get("ref"):  # openpyxl fills the range
+                        # openpyxl fills a merged or linked range; _xlsx walks the range of an array formula
+                        elif element.get("ref") and (tag in ("mergeCell", "hyperlink")
+                                                     or tag == "f" and element.get("t") in ("array", "dataTable")):
                             left, top, right, bottom = range_boundaries(element.get("ref"))
                             cells += (right - left + 1) * (bottom - top + 1)
                         element.clear()
@@ -131,7 +139,7 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
     _check_book(data)
     values = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     formulas = openpyxl.load_workbook(io.BytesIO(data))
-    tables, not_read = [], []
+    grids, not_read = [], []  # (the arguments of _grid)
     for sheet in formulas.worksheets:
         name = sheet.title
         if sheet.sheet_state != "visible":
@@ -156,14 +164,14 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
                 if _foreign(cell.number_format):
                     foreign.add((row, column))
         if found:
-            computed |= {(row, column) for row, column in found for left, top, right, bottom in arrays
-                         if top <= row <= bottom and left <= column <= right}
-            tables.append(_grid(name, found, lambda row, column: f"{get_column_letter(column)}{row}",
-                                computed, foreign))
+            computed |= {(row, column) for left, top, right, bottom in arrays for row in range(top, bottom + 1)
+                         for column in range(left, right + 1) if (row, column) in found}
+            grids.append((name, found, lambda row, column: f"{get_column_letter(column)}{row}", computed, foreign))
             not_read += unstored
         else:
             not_read.append(NotRead(table=name, at="", reason="empty sheet"))
-    return tables, not_read
+    _check_size([found for _, found, *_ in grids])
+    return [_grid(*grid) for grid in grids], not_read
 
 
 def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
@@ -204,10 +212,14 @@ def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
         delimiter = max(real, key=layouts.get)
     elif layouts[delimiter] > (0, 0) and list(layouts.values()).count(layouts[delimiter]) > 1:
         raise Refused("cannot tell which sign separates the columns")
-    found = {(line, column): value for line, row in records(delimiter, strict=True)  # strict: a broken quote refuses
-             for column, value in enumerate(row, start=1) if value.strip()}
+    found = {}
+    for line, row in records(delimiter, strict=True):  # strict: a broken quote refuses
+        found.update({(line, column): value for column, value in enumerate(row, start=1) if value.strip()})
+        if len(found) > MAX_CELLS:  # 10 MB hold millions of values
+            raise Refused("too many cells")
     if not found:
         return [], [NotRead(table="csv", at="", reason="empty file")]
+    _check_size([found])
     return [_grid("csv", found, lambda line, column: f"L{line}:{column}")], []
 
 
