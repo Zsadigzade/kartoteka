@@ -396,3 +396,32 @@ def test_sheets_without_labels_are_not_one_group():
     checked = check(imp(tables, [table_plan([NAME, BORN], ()), table_plan([MAIL, NAME], ())]), {})
     assert [row.group for row in checked.rows] == ["A", "B"]
     assert [q.subject for q in checked.questions] == ["s|A", "s|B"]
+
+
+def test_names_that_show_their_order_need_no_question():
+    """"Plátce" over "Nováková, Jana": the header does not say the order, every value does."""
+    def payers(header, names, field):
+        rows = [[header, "Datum platby", "Částka"]] + [[n, "2026-03-04", "500"] for n in names]
+        return one(rows, [field, PAID, AMOUNT])
+
+    reverse = "member.full_name_reversed"
+    assert asked(payers("Plátce", ["Nováková, Jana", "MALÁ Eva", "Kos, Petr"], reverse)) == []
+    assert asked(payers("Plátce", ["Nováková, Jana", "Malá Eva", "Kos, Petr"], reverse)) == ["0"]
+    assert asked(payers("Plátce", ["Novák Jan", "Malá Eva", "Kos Petr"], reverse)) == ["0"]
+
+
+def test_part_of_a_phone_number_is_not_used():
+    for text, value in (("Telefon: +421 905 123 456", "905 123 456"), ("Telefon: +421 905 123 456", "+421 905 123")):
+        table = Table(name="page 1", kind="form", rows=[[Cell(at="p1:L1", text=text, page=1)]])
+        for field in (PHONE, "member.guardian_phone"):
+            checked = check(imp([table], [FormAnswer(items=[FormItem(field=field, label="Telefon", value=value,
+                                                                     line=0)])], "f.pdf"), {})
+            assert checked.rows == [] and [p.cells[0].at for p in checked.problems] == ["p1:L1"]
+
+
+def test_title_above_a_single_column():
+    """In a one-column table every title is as wide as the header; only one that reads as a name is in doubt."""
+    names = [["Jméno a příjmení"], ["Jan Novák"], ["Eva Malá"]]
+    assert one([["Trénink 2026"], *names], [NAME], header_rows=[1]).questions == []
+    [question] = one([["Petr Kos"], *names], [NAME], header_rows=[1]).questions
+    assert question.kind == "rows"

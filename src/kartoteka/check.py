@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import get_args
 
-from kartoteka.fields import fold, is_name, known_field, looks_like_data, names_parent, parse, proves
+from kartoteka.fields import WHOLE_NAMES, fold, is_name, known_field, looks_like_data, names_parent, parse, proves
 from kartoteka.models import (Answer, Checked, Choice, DataRow, Field, FormAnswer, Import, Option, Problem, Proof,
                               Question, RowClass, Table, TablePlan, make_question, row_of)
 
@@ -21,6 +21,7 @@ WORDS: dict[Field, str] = {
 NAME_FIELDS = ("member.first_name", "member.last_name", "member.full_name", "member.full_name_reversed",
                "member.birth_date")
 GUARDIAN_FIELDS = ("member.guardian_name", "member.guardian_phone")
+PHONES = ("member.phone", "member.guardian_phone")
 CONTACT_FIELDS = ("member.email", "member.phone", *GUARDIAN_FIELDS)
 PAYMENT_TABLE_FIELDS = (*NAME_FIELDS, "enrolment.team", "payment.paid_on", "payment.amount")
 TOTAL_WORDS = {"celkem", "soucet", "mezisoucet", "total", "subtotal"}
@@ -140,7 +141,8 @@ def _disputed(table: Table, headers: list[int]) -> list[int]:
     width = max(len(filled[h]) for h in headers)
     return [i for i, texts in enumerate(filled)
             if i in headers and any(looks_like_data(t, amounts=True) for t in texts)
-            or i < headers[0] and (len(texts) >= width or any(looks_like_data(t, amounts=False) for t in texts))]
+            or i < headers[0] and (len(texts) >= width > 1 or width == 1 and is_name(texts[0])
+                                   or any(looks_like_data(t, amounts=False) for t in texts))]
 
 
 def _grid_sheet(imp: Import, table: Table, plan: TablePlan, where: str, answers: dict[str, Answer]) -> _Sheet:
@@ -210,6 +212,11 @@ def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: l
                 problems.append(Problem(reason="A value and its label do not stand on this line, so it is not used.",
                                         cells=[proof(cell, cell.text)]))
                 continue
+            phone = TWO_OF_A_KIND["phone numbers"].search(cell.text) if item.field in PHONES else None
+            if phone and parse(item.field, phone.group()) != parse(item.field, item.value):
+                problems.append(Problem(reason="Only a part of the phone number was found, so it is not used.",
+                                        cells=[proof(cell, cell.text)]))
+                continue
             # "Telefon matky: ..." with the label "Telefon": the words before the value say whose it is
             source = cell.text if _stands(label, cell.text, flags=re.IGNORECASE) else above
             head = " ".join(source.split()).partition(" ".join(item.value.split()))[0] or source
@@ -241,6 +248,8 @@ def _columns(imp: Import, sheets: list[_Sheet], data: list, where: str, answers:
     trusted = set()
     for key, name in fields.items():
         known, texts = known_field(parts[key]), [proof.raw for proof in cells[key]]
+        # "Plátce" over "Nováková, Jana": the header is known for the other order, but every name shows its own
+        shown = {known, name} == set(WHOLE_NAMES) and all(proves(name, t) for t in texts if _readable(name, t))
         if len(set(plans[key])) > 1:
             asked[key] = name
         elif name is None:
@@ -253,7 +262,7 @@ def _columns(imp: Import, sheets: list[_Sheet], data: list, where: str, answers:
         elif (claims[name] > 1
               or len(texts) >= 10 and sum(not _readable(name, t) for t in texts) * 10 > len(texts)
               or names_parent(" ".join(parts[key])) and name not in GUARDIAN_FIELDS
-              or known and known != name):
+              or known and known != name and not shown):
             asked[key] = name
         elif len(texts) >= 3 and sum(proves(name, t) for t in texts) * 10 >= len(texts) * 9 or known == name:
             trusted.add(name)
@@ -343,7 +352,7 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
             name = sheet.table.name
             open_rows = None in sheet.decided.values()
             reason = ("waits for your answer about some rows of this table" if open_rows else
-                      "waits until you say what the name columns hold" if blocked else None)
+                      "waits until you say what some columns hold" if blocked else None)
             found = sheet.data(fields)
             team_column = any(known_field(parts[key]) == "enrolment.team"
                               or key in open_keys and asked[key] == "enrolment.team"
