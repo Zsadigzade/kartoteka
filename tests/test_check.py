@@ -480,7 +480,7 @@ def payments(header="Částka", value="800", title=None, note="", foreign=False)
 @pytest.mark.parametrize("given", [
     *(dict(header=f"Částka ({mark})") for mark in ("€", "EUR", "$", "USD", "PLN", "zł", "£", "GBP")),
     dict(title="Platby v EUR"), dict(foreign=True),
-    *(dict(note=note) for note in ("vráceno", "vratka", "Storno", "platba vrácena", "STORNOVÁNO")),
+    *(dict(note=note) for note in ("vráceno", "vratka", "Storno", "platba vrácena", "STORNOVÁNO", "vracíme")),
     dict(header="Vratka"),
 ])
 def test_an_amount_that_is_not_crowns_received_is_not_paid(given):
@@ -491,7 +491,7 @@ def test_an_amount_that_is_not_crowns_received_in_its_own_cell():
     for value in ("- 800", "800-", "800 -", "(800)", "€ 800", "800 EUR", "800 Kč vráceno"):
         assert payments(value=value) == [], value
     for given in (dict(), dict(header="Částka (Kč)"), dict(header="Částka CZK"), dict(note="za září"),
-                  dict(title="Příspěvky 2026"), dict(value="800,- Kč")):
+                  dict(title="Příspěvky 2026"), dict(value="800,- Kč"), dict(note="Vratimov"), dict(note="Vracov")):
         assert payments(**given) == [80000], given
 
 

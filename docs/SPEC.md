@@ -44,7 +44,7 @@ A club's files are read in one order on every system (by name, without case), an
 - Listed as not read: hidden or empty sheets, pages without text, formulas without a stored value.
 - A formula with a stored value is read as that value, which may be old: every such cell whose value is in a table is listed under the problems.
 - Refused, nothing saved: other file types, broken files, over 10 MB, over 5,000 rows (all sheets together), a file that is already active.
-- Also refused, before the work is done: a workbook over 50 MB unpacked or with over 500,000 stored cells (merged, linked and array ranges count), a table file whose grids (rows times widest row, all sheets together) hold over 200,000 cells, a PDF over 300 pages, with a page longer than 1,700 points or with a picture over 40 million pixels. There is no process sandbox.
+- Also refused, before the work is done: a workbook over 50 MB unpacked or with over 500,000 stored cells (merged, linked and array ranges count), a table file whose grids (rows times widest row, all sheets together) hold over 200,000 cells or over 10 million characters, a PDF over 300 pages, with a page longer than 1,700 points or with a picture over 40 million pixels. There is no process sandbox.
 - A form value must stand on its line as whole words, with its label on that line or the one above, a phone number must be the whole number of the line, and an amount the whole amount, with its sign and currency. A line with two values of one kind (two phones, dates or e-mails) is not read but listed with its address.
 
 ## Every row gets one class and a reason

@@ -36,7 +36,7 @@ PARENT_WORDS: set[str] = {
 }
 # money that is not crowns, and money given back: neither is an amount received
 FOREIGN = re.compile(r"[€$£]|(?<![^\W\d_])(?:eur(?:o|a|u|os|ech|ům)?|usd|gbp|pln|chf|huf|zł)(?![^\W\d_])", re.IGNORECASE)
-_GIVEN_BACK = re.compile(r"\b(?:vrac|vratk|vratit|vratil|vratim|storn|refund)")  # in a folded text
+_GIVEN_BACK = re.compile(r"\b(?:vrac(?:en|i\b|im)|vratk|vratit|vratil|vratim(?!ov)|storn|refund)")  # folded; not the towns Vracov, Vratimov
 HEADER_LIMIT = 90
 NAME_LIMIT = 85
 

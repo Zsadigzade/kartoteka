@@ -23,6 +23,7 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
 # rows x width, all sheets together: every one becomes an object, blank or not, about 1 KB each with its JSON
 MAX_CELLS = 200_000
+MAX_TEXT = 10_000_000  # characters, in all sheets
 # checked before the work, because a small file can grow into gigabytes (there is no process limit behind them)
 MAX_UNPACKED = 50 * 1024 * 1024  # all parts of a workbook
 MAX_BOOK_CELLS = 500_000  # cells openpyxl would make, in all sheets
@@ -100,6 +101,8 @@ def _check_size(sheets: list[dict]) -> None:
         raise Refused("over 5,000 rows")
     if sum(count * max(column for _, column in found) for count, found in zip(rows, sheets)) > MAX_CELLS:
         raise Refused("too many cells")
+    if sum(len(text) for found in sheets for text in found.values()) > MAX_TEXT:  # one shared text can fill every cell
+        raise Refused("too much text")
 
 
 def _stored(value) -> str:

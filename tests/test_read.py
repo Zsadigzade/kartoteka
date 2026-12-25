@@ -293,6 +293,11 @@ def test_one_budget_for_the_whole_workbook_counted_as_the_grids_would_be():
     assert len(tables[0].rows) * len(tables[0].rows[0]) == 100_000
 
 
+def test_a_small_file_with_one_long_text_in_every_cell_is_refused():
+    with pytest.raises(Refused, match="too much text"):
+        read("a.xlsx", xlsx(A={f"A{i}": "x" * 32_000 for i in range(1, 400)}))
+
+
 def test_a_csv_with_too_many_cells_is_refused_while_it_is_read():
     with pytest.raises(Refused, match="too many cells"):
         read("a.csv", b"a;b;c;d;e;f;g;h;i;j\n" * 30_000)
