@@ -296,8 +296,9 @@ def _people(cards: _Cards, rows: list[_Row]) -> list[_Member]:
     for subject in sorted(cards.decided):
         if subject.startswith("pair|"):
             here = [mine for mine in subject.split("|")[1:] if mine in people]
-            if len(here) == 1:
-                stale.setdefault(here[0], []).append(cards.again(subject, options[here[0]], people[here[0]]))
+            if len(here) == 1:  # the answer decides for every row joined to the one side that is left
+                joined = [row for mine in sorted(group[here[0]]) for row in people[mine]]
+                stale.setdefault(here[0], []).append(cards.again(subject, options[here[0]], joined))
 
     unsure = {mine for pair, (_, chosen) in pairs.items() if chosen is None for mine in pair}
     unsure |= {mine for mine, found in stale.items() if None in found}

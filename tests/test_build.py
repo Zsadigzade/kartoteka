@@ -379,6 +379,16 @@ def test_an_open_side_of_a_pair_outweighs_nobody_on_the_other():
     assert kinds(assemble(clubs[:1], say(two, pid(A), answers)), "a.csv") == {"1": "skipped"}
 
 
+def test_an_answer_about_a_gone_side_marks_every_row_of_the_group():
+    clubs = similar_three()
+    clubs[1] = file("b.csv", row(1, name=B, born=BORN, email="b@x.example"))
+    answers = pair_answers(assemble(clubs, {}), {(A, B): A, (A, C): A})
+    [again] = [q for q in asked(assemble(clubs[:2], answers)) if q.answer is None]
+    assert again.rows == 2  # both rows wait for it
+    [found] = assemble(clubs[:2], say(again, pid(A), answers)).members
+    assert again.key in found.fields["email"].answers
+
+
 def test_a_row_a_person_decided_that_now_has_a_birth_date():
     club = file("a.csv", row(1, name=A, born=BORN))
     before = file("b.csv", row(1, name=B))
