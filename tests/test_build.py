@@ -232,6 +232,26 @@ def test_birth_date_of_a_payment_narrows():
     assert offered(asked(clean)[0]) == [pid("Jan Novák"), "nobody"] and clean.payments == []
 
 
+def test_a_name_that_starts_to_ask_holds_back_what_code_would_take_alone():
+    father = row(1, name="Jan Novák", born="1. 2. 1980")
+    both = file("a.csv", father, row(2, name="Jan Novák", born=BORN))
+    section = file("c.csv", row(1, name="Jan Novák", team="A"))
+    [who] = asked(assemble([both, section], {}))
+    answers = say(who, pid("Jan Novák"))  # the son
+    later = [file("a.csv", father), section, file("d.csv", row(1, name="Jan Novák", team="B")),
+             file("p.csv", pay(1, "Jan Novák"))]
+    clean = assemble(later, answers)
+    assert clean.payments == [] and clean.enrolments == []
+    assert kinds(clean, "p.csv") == kinds(clean, "d.csv") == {"1": "waiting"}
+    [again] = asked(clean)  # only the row a person decided asks
+    clean = assemble(later, say(again, pid("Jan Novák", "1980-02-01"), answers))
+    assert len(clean.payments) == 1 and len(clean.enrolments) == 2
+
+    # a payment's birth date narrows, but does not pass a row that still asks
+    clean = assemble([both, section, file("p.csv", pay(1, "Jan Novák", born=BORN))], {})
+    assert clean.payments == [] and kinds(clean, "p.csv") == {"1": "waiting"}
+
+
 def test_similar_name_asked():
     club = file("a.csv", row(1, name="Jana Nováková", born=BORN))
     clean = assemble([club, file("p.csv", pay(1, "Jana Novkova"))], {})

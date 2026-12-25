@@ -384,13 +384,15 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
     return [], "no member has this name", False
 
 
-def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict,
-          guards: list) -> tuple[_Member | None, Question | None, str | None]:
+def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict, guards: list,
+          asking: set[str]) -> tuple[_Member | None, Question | None, str | None]:
     """(member, question, why it waits); no member and no reason means a person left it out."""
     found, why, sure = _who(row, members, names, guards)
     if not found:
         return None, None, why
     if sure and _at(row) not in cards.decided:
+        if row.key in asking:
+            return None, None, "somebody with this name is not settled yet"
         return found[0], None, None
     what = "payment" if row.data.payment else "row"
     question, chosen = cards.person(_at(row), f"Whose {what} is this? {why}", " ".join(row.name),
@@ -423,18 +425,21 @@ def _find(cards: _Cards, rows: list[_Row], members: list[_Member]) -> None:
             guards += [(words, row) for words in _guardians(row.data)]
     looking = [row for row in rows if not (row.wait or row.skipped or row.member)]
     others = [row for row in looking if not row.data.payment]
-    while True:  # a row that starts to wait holds its guardian, whatever the order of the rows
-        found = {row: _look(cards, row, members, names, guards) for row in others}
-        more = [(words, row) for row, (_, _, wait) in found.items() if wait
-                for words in _guardians(row.data) if (words, row) not in guards]
-        if not more:
+    asking: set[str] = set()  # names of rows that start to wait here: code takes nobody of that name alone
+    while True:  # a row that starts to wait holds its name and guardian, whatever the order of the rows
+        found = {row: _look(cards, row, members, names, guards, asking) for row in others}
+        waiting = [row for row, (_, _, wait) in found.items() if wait]
+        more = [(words, row) for row in waiting for words in _guardians(row.data) if (words, row) not in guards]
+        keys = {key for row in waiting for key in _name_keys(row.data)} - asking
+        if not (more or keys):
             break
         guards += more
+        asking |= keys
     for row in others:
         _take(cards, row, *found[row])
     for row in looking:  # payments last: the guardians of the rows above count
         if row.data.payment:
-            _take(cards, row, *_look(cards, row, members, names, guards))
+            _take(cards, row, *_look(cards, row, members, names, guards, asking))
 
 
 def _value(value: str | int, sources: list[tuple[_Row, str]], extra=()) -> Value:
