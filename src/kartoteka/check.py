@@ -50,6 +50,19 @@ def _pruned(given: dict, payment: bool) -> dict:
     return {key: name if name and _keeps(name, payment) else None for key, name in given.items()}
 
 
+def _could_hold(sheet) -> set:
+    """What the plan or a header says the columns hold."""
+    return {*sheet.given.values(), *map(known_field, sheet.parts.values())}
+
+
+def _judged(sheet) -> dict:
+    """The plan's fields that the column rules look at. No answer may bring another one into use."""
+    payment = _is_payment(sheet.given.values())
+    if not payment and {"payment.amount", "payment.paid_on"} <= _could_hold(sheet):
+        return sheet.given  # an answer about the date can still make it a payment table: look at every column
+    return _pruned(sheet.given, payment)
+
+
 @dataclass
 class _Sheet:
     """One table: a sheet, a CSV or a form page."""
@@ -204,7 +217,7 @@ def _columns(imp: Import, sheets: list[_Sheet], data: list, where: str, answers:
     keys = list(dict.fromkeys(key for sheet in sheets for key in sheet.given))
     cells = {key: [values[key] for rows in data for _, values in rows if key in values] for key in keys}
     parts = {key: next(s.parts[key] for s in sheets if key in s.parts) for key in keys}
-    plans = {key: [_pruned(s.given, _is_payment(s.given.values())).get(key)
+    plans = {key: [_judged(s).get(key)
                    for s, rows in zip(sheets, data) if any(key in values for _, values in rows)]
              for key in keys if cells[key]}
     fields = {key: next((name for name, _ in Counter(filter(None, found)).most_common(1)), None)
@@ -219,7 +232,7 @@ def _columns(imp: Import, sheets: list[_Sheet], data: list, where: str, answers:
         elif name is None:
             askable = known and not claims[known] and all(
                 _keeps(known, True) if _is_payment(s.given.values()) else
-                known != "payment.amount" or "payment.paid_on" in s.given.values()
+                known != "payment.amount" or "payment.paid_on" in _could_hold(s)
                 or not set(s.given.values()) & set(CONTACT_FIELDS) for s in sheets)
             if askable:
                 asked[key] = known
@@ -290,7 +303,7 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
         group = members[0].table.name
         where = _where(imp, members[0].table.kind, [s.table.name for s in members])
         # the question comes from the plan alone, so its own answer never changes it
-        data = [s.data(_pruned(s.given, _is_payment(s.given.values()))) for s in members]
+        data = [s.data(_judged(s)) for s in members]
         question, asked, names = _columns(imp, members, data, where, answers)
         chosen: dict[Key, Field | None] = {}
         if question:
@@ -305,8 +318,10 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
         unused: dict[Key, list[Proof]] = {}
         parts = {key: found for s in members for key, found in s.parts.items()}
         for sheet in members:
-            payment = _is_payment(chosen.get(key, name) for key, name in sheet.given.items())
-            plan = _pruned(sheet.given, payment)
+            # a contact column that was left out is still a contact column of the table
+            payment = _is_payment([chosen.get(key, name) for key, name in sheet.given.items()]
+                                  + [name for name in sheet.given.values() if name in CONTACT_FIELDS])
+            plan = _pruned(_judged(sheet), payment)
             fields = {key: chosen.get(key, name) for key, name in plan.items()}
             name = sheet.table.name
             open_rows = None in sheet.decided.values()
