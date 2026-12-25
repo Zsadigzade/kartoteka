@@ -285,6 +285,31 @@ def test_similar_name_asked():
     assert offered(question) == [pid("Jana Nováková"), "nobody"] and clean.payments == []
 
 
+def test_junior_and_senior_are_never_told_apart_by_code_alone():
+    both = file("office.xlsx", row(2, name="Jan Novák", born="1. 2. 1978"), row(3, name="Jan Novák ml.", born=BORN))
+    for name in ("Jan Novák", "Novák Jan st."):
+        [question] = asked(assemble([both, file("pay.xlsx", pay(2, name))], {}))
+        assert len(offered(question)) == 3 and question.choices[0].options[-1].id == "nobody"
+    assert question.rows == 1
+    assert paid_for(assemble([both, file("pay.xlsx", pay(2, "Jan Novák ml."))], {})) == ["Jan Novák ml."]
+    # the son's row waits for a date answer: the father is not taken for him
+    late = file("section.csv", row(2, name="Jan Novák ml.", born="03/04/2014"))
+    father = file("office.xlsx", row(2, name="Jan Novák", born="1. 2. 1978"))
+    clean = assemble([father, late, file("pay.xlsx", pay(2, "Jan Novák"))], {})
+    assert clean.payments == [] and asked(clean) == []
+
+
+def test_two_rows_of_one_list_are_not_joined_by_name_alone():
+    """The second Jan Novák of the list has a birth date nobody can read: he may be the father."""
+    clean = assemble([file("office.xlsx", row(2, name="Jan Novák", born=BORN),
+                           row(3, name="Jan Novák", born="12. 13. 1980", phone="777 000 001"))], {})
+    [question] = asked(clean)
+    assert "phone" not in member(clean, "Jan Novák").fields and len(offered(question)) == 2
+    other = assemble([file("office.xlsx", row(2, name="Jan Novák", born=BORN)),
+                      file("coach.xlsx", row(2, name="Jan Novák", phone="777 000 001"))], {})
+    assert asked(other) == [] and member(other, "Jan Novák").fields["phone"].value == "+420777000001"
+
+
 def test_no_name_or_nobody_waits():
     club = file("a.csv", row(1, born=BORN), row(2, name="Karel Čech", team="A"), row(3, name="Novák", born=BORN))
     clean = assemble([club], {})

@@ -8,7 +8,8 @@ from itertools import combinations
 from typing import get_args
 
 from kartoteka.check import WORDS, check
-from kartoteka.fields import NAME_LIMIT, WHOLE_NAMES, fitting, fold, name_score, parse, read_date, split_name
+from kartoteka.fields import (NAME_LIMIT, WHOLE_NAMES, YOUNGER_OLDER, fitting, fold, name_score, parse, read_date,
+                              split_name)
 from kartoteka.models import (Answer, Checked, Choice, Clean, DataRow, Import, Kind, Option, Problem, Proof, Question,
                               Record, Value, make_question)
 
@@ -58,6 +59,11 @@ def _hex(text: str) -> str:
 def _same(name: str) -> str:
     """Equal for two names exactly when they are the same: accents, case and word order do not count."""
     return " ".join(sorted(fold(name).split()))
+
+
+def _plain(key: str) -> str:
+    """Without "ml." and "st.": other files often leave them out, so they never decide alone who is meant."""
+    return " ".join(word for word in key.split() if word not in YOUNGER_OLDER)
 
 
 def person_id(name: str, birth_date: str) -> str:
@@ -117,7 +123,7 @@ def _name_keys(data: DataRow) -> set[str]:
     for cells in (data.cells, data.doubtful, {**data.doubtful, **data.cells}):
         texts = [cells[name].raw for name in NAMES if name in cells]
         found |= {_same(text) for text in texts} | {_same(" ".join(texts))}
-    return found - {""}
+    return {_plain(name) for name in found} - {""}
 
 
 def _guardians(data: DataRow) -> list[set[str]]:
@@ -363,11 +369,13 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
     """Whom the row may mean, why that is a question (or why it waits), and if code may take the only one."""
     words = set(row.key.split())
     exact = [m for m in members if row.key in m.names]
+    if not exact or row.key == _plain(row.key):
+        exact += [m for m in members if m not in exact and _plain(row.key) in map(_plain, m.names)]
     if row.data.payment:
         children = [m for m in members if any(words <= guardian for guardian in m.guardians)]
         if children:
             return list(dict.fromkeys(exact + children)), f"{' '.join(row.name)} is named as a parent.", False
-    if names.get(row.key, set()) - {row} or any(words <= held and other is not row for held, other in guards):
+    if names.get(_plain(row.key), set()) - {row} or any(words <= held and other is not row for held, other in guards):
         return [], HELD, False
     if exact:
         born = [m for m in exact if m.born == row.born]  # a birth date only narrows
@@ -378,6 +386,9 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
             return found, "The date of birth does not match.", False
         if _same(found[0].name) != row.key:
             return found, "No member is written exactly like this.", False
+        if not row.data.payment and any((other.data.sha, other.data.table) == (row.data.sha, row.data.table)
+                                        for other in found[0].rows):
+            return found, "Another row of this list has the same name.", False
         return found, "Something has changed since your answer.", True
     score = {m: max(name_score(row.key, other) for other in m.names) for m in members}
     close = sorted((m for m in members if score[m] >= NAME_LIMIT), key=lambda m: -score[m])
@@ -395,7 +406,7 @@ def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict, guards:
     if not found:
         return None, None, why
     if sure and _at(row) not in cards.decided:
-        if row.key in asking:
+        if _plain(row.key) in asking:
             return None, None, HELD
         return found[0], None, None
     what = "payment" if row.data.payment else "row"

@@ -22,7 +22,8 @@ HEADERS: dict[Field, list[str]] = {
     "member.email": ["e-mail", "email", "mail", "e-mailová adresa", "kontaktní e-mail", "email address"],
     "member.phone": ["telefon", "tel.", "mobil", "telefonní číslo", "mobilní telefon", "kontaktní telefon",
                      "číslo telefonu", "tel. číslo", "telefon člena", "phone", "phone number", "mobile", "mobile phone"],
-    "enrolment.team": ["tým", "družstvo", "oddíl", "skupina", "tréninková skupina", "sekce", "název týmu", "název oddílu", "team", "squad", "group"],
+    "enrolment.team": ["tým", "družstvo", "oddíl", "skupina", "tréninková skupina", "sekce", "název týmu",
+                       "název oddílu", "team", "squad", "group"],
     "payment.paid_on": ["datum platby", "datum úhrady", "datum zaplacení", "zaplaceno dne", "uhrazeno dne",
                         "payment date", "date of payment", "date paid", "paid on"],
     "payment.amount": ["částka", "částka Kč", "výše platby", "zaplaceno", "uhrazeno", "zaplacená částka", "uhrazená částka",
@@ -44,7 +45,7 @@ _AMOUNT = re.compile(r"(\d{1,3}(?: \d{3})+|\d+)(?:[.,](\d{1,2})|,[-–—]{1,2})
 WHOLE_NAMES = ("member.full_name", "member.full_name_reversed")
 _TITLES = re.compile(r"(?<!\w)(?:ing|mgr|mga|bca?|mudr|mvdr|mddr|judr|phdr|rndr|paeddr|dr|prof|doc|ph\. ?d|csc|dis)\.",
                      re.IGNORECASE)
-_YOUNGER_OLDER = {"ml", "st", "jr", "sr", "mladsi", "starsi"}  # kept with the last name: it tells father and son apart
+YOUNGER_OLDER = {"ml", "st", "jr", "sr", "mladsi", "starsi"}  # kept with the last name: it tells father and son apart
 
 
 def fold(text: str) -> str:
@@ -79,7 +80,7 @@ def _last_in_capitals(words: list[str]) -> bool:
 
 
 def _without_suffix(words: list[str]) -> list[str]:
-    return [word for word in words if fold(word) not in _YOUNGER_OLDER]
+    return [word for word in words if fold(word) not in YOUNGER_OLDER]
 
 
 def _cased(words: list[str]) -> str:
