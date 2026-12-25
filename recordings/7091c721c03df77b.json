@@ -1,0 +1,39 @@
+{
+  "model": "claude-sonnet-5-6",
+  "task": "You get one page of a form filled in for a sports or hobby club: the file name, the page name, then every line of text on the page, written as \"line number: text\", counted from 0.\n\nThe form may be in Czech, English or any other European language.\n\nAnswer with items: one for every filled-in value on the page that is one of the fields below. For each item:\n- field\n- label: the words of the form that name this value, copied exactly from the line of the value or the line above it, without the value\n- value: the value copied exactly as it is written on its line, without its label\n- line: the number of the line on which the value stands\n\nThe fields:\n- member.first_name: the given name alone\n- member.last_name: the family name alone\n- member.full_name: the whole name in one piece, given name first\n- member.full_name_reversed: the whole name in one piece, family name first (often with a comma after the family name, or with the family name in capitals)\n- member.birth_date: the date of birth\n- member.email\n- member.phone\n- member.guardian_name: the name of a parent or legal guardian\n- member.guardian_phone: the phone of a parent or legal guardian\n- enrolment.team: the team, squad, section or training group\n- payment.paid_on: the day a payment was made\n- payment.amount: a sum of money paid or to be paid\n\nHow to choose:\n- Choose by what the value is and whom it belongs to. A name or phone that belongs to a parent or legal guardian is always a guardian field, never a member field.\n- Never join, split, translate or correct a value: it must stand on one line exactly as you give it.\n- Leave out empty fields, signatures, consents, addresses, the club's own contact details and everything that is none of the fields.",
+  "text": "File: Přihlášky do oddílů.pdf\nTable: page 6\n0: TJ Větroluhy nad Rosnicí\n1: Přihláška do oddílu\n2: Sportovní rok 2026 / stejnopis pro evidenci\n3: 01 ÚDAJE ČLENA\n4: Jméno a příjmení Amálie Rokytoluská\n5: Datum narození 01. 02. 2022\n6: Oddíl nebo skupina Rodiče a děti\n7: E-mail člena\n8: Telefon člena\n9: 02 ZÁKONNÝ ZÁSTUPCE\n10: Jméno zástupce Fany Rokytoluská\n11: Telefon zástupce +420 000 925 174\n12: 03 PROHLÁŠENÍ\n13: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\n14: a zavazuji se oznámit výboru případné změny.\n15: Podpis člena nebo zákonného zástupce\n16: Podpis se doplňuje na výtisku při první návštěvě.",
+  "answer": {
+    "items": [
+      {
+        "field": "member.full_name",
+        "label": "Jméno a příjmení",
+        "value": "Amálie Rokytoluská",
+        "line": 4
+      },
+      {
+        "field": "member.birth_date",
+        "label": "Datum narození",
+        "value": "01. 02. 2022",
+        "line": 5
+      },
+      {
+        "field": "enrolment.team",
+        "label": "Oddíl nebo skupina",
+        "value": "Rodiče a děti",
+        "line": 6
+      },
+      {
+        "field": "member.guardian_name",
+        "label": "Jméno zástupce",
+        "value": "Fany Rokytoluská",
+        "line": 10
+      },
+      {
+        "field": "member.guardian_phone",
+        "label": "Telefon zástupce",
+        "value": "+420 000 925 174",
+        "line": 11
+      }
+    ]
+  }
+}

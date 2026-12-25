@@ -1,0 +1,49 @@
+{
+  "model": "claude-sonnet-5-6",
+  "task": "You get one table from a file of a sports or hobby club, to be imported into its list of members: the file name, the name of the table (sheet), then the first rows of the table, one per line, written as \"row number: cell | cell | cell\". Rows and columns are counted from 0: the first cell of a line is column 0. An empty cell is empty between the bars.\n\nThe club may write in Czech, English or any other European language. Headers may be shortened, misspelt, vague or missing. There may be no header row, one, or several on top of each other, and title rows or notes may stand above them or between the data.\n\nAnswer with:\n- header_rows: the numbers of all rows that hold column headers, also an upper row that groups several columns. A title, a note, a sum or a row with the data of a person or a payment is not a header row. Empty if the table has no header.\n- columns: one entry for every column of the table, with its number and its field, or null.\n- team_from_name: true when the table name is the name of one team or training group and no column holds the team, so that everyone listed in the table belongs to the group the table is named after. Clubs often name a group by its age, level or section: such a name is a group name. False for a default sheet name, a year or date, or a name that says what kind of list this is.\n\nThe fields:\n- member.first_name: the given name alone\n- member.last_name: the family name alone\n- member.full_name: the whole name in one piece, given name first\n- member.full_name_reversed: the whole name in one piece, family name first (often with a comma after the family name, or with the family name in capitals)\n- member.birth_date: the date of birth\n- member.email\n- member.phone\n- member.guardian_name: the name of a parent or legal guardian\n- member.guardian_phone: the phone of a parent or legal guardian\n- enrolment.team: the team, squad, section or training group\n- payment.paid_on: the day a payment was made\n- payment.amount: a sum of money paid or to be paid\n\nHow to choose:\n- Choose by what the cells hold, not only by the header. A header can be wrong, vague or cut short.\n- The person a row is about is the member, also in a list of payments: the name of a payer goes into a member name field.\n- A name or phone that belongs to a parent or legal guardian is always a guardian field, never a member field.\n- An e-mail column is member.email. When a table has both the member's own e-mail and a parent's, only the member's own one is.\n- null for every other column: running numbers, member numbers, payment symbols, addresses, notes, remarks, consents and anything else.",
+  "text": "File: Atletika - docházka září.xlsx\nTable: Přípravka\n0: Středeční tréninky / září 2026 |  |  |  |  |  |  |  | \n1: Křestní | Příjmení | Datum nar. | Mobil závodníka | Mobil rodiče | 2. 9. | 9. 9. | 16. 9. | 23. 9.\n2: Tea | Slunická | 07.11.2015 |  | 000 309 815 |  |  |  | \n3: Vít | Hruškolán | 11.09.2017 |  | 000 127 403 |  |  |  | \n4: Tobiáš | Křivoháj | 19.01.2016 |  | 000 590 442 |  |  |  | \n5: Řehoř | Mědil | 30.03.2018 |  | 000 731 942 |  |  |  | \n6: Mikuláš | Orlovřes | 17.06.2018 |  | 000 228 539 |  |  |  | \n7: Jonáš | Ryboklas | 06.12.2017 |  | 000 628 115 |  |  |  | \n8: Kamila | Šerokvětová | 21.05.2016 |  | 000 384 617 |  |  |  | \n9: Olga | Větrošilová | 25.08.2019 |  | 000 635 418 |  |  |  | ",
+  "answer": {
+    "header_rows": [
+      1
+    ],
+    "columns": [
+      {
+        "column": 0,
+        "field": "member.first_name"
+      },
+      {
+        "column": 1,
+        "field": "member.last_name"
+      },
+      {
+        "column": 2,
+        "field": "member.birth_date"
+      },
+      {
+        "column": 3,
+        "field": "member.phone"
+      },
+      {
+        "column": 4,
+        "field": "member.guardian_phone"
+      },
+      {
+        "column": 5,
+        "field": null
+      },
+      {
+        "column": 6,
+        "field": null
+      },
+      {
+        "column": 7,
+        "field": null
+      },
+      {
+        "column": 8,
+        "field": null
+      }
+    ],
+    "team_from_name": true
+  }
+}

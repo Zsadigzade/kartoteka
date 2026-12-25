@@ -44,3 +44,111 @@ dev-2,2,wrong payment owner: payment 8,
 dev-2,3,"silent error: person 6, birth_date = '1981-10-20'",applications.pdf|page 2|p2:L5
 dev-2,3,"silent error: person 7, phone = '+420600715145'",applications.pdf|page 1|p1:L7
 dev-2,3,wrong payment owner: payment 8,payments.xlsx|List1|B9
+heldout-1,1,wrong column: Evidence členů.xlsx|List1|A as member.phone,Evidence členů.xlsx|List1|A4
+heldout-1,1,wrong column: Soupisky tréninkových skupin.xlsx|Mladší žactvo|A as member.phone,Soupisky tréninkových skupin.xlsx|Mladší žactvo|A4
+heldout-1,1,wrong column: Soupisky tréninkových skupin.xlsx|Přípravka|A as member.phone,Soupisky tréninkových skupin.xlsx|Přípravka|A4
+heldout-1,1,wrong column: Soupisky tréninkových skupin.xlsx|Starší žactvo|A as member.phone,Soupisky tréninkových skupin.xlsx|Starší žactvo|A4
+heldout-2,1,wrong column: Aufnahmeantraege.pdf|form|Vorname as member.full_name,Aufnahmeantraege.pdf|page 1|p1:L5
+heldout-2,1,wrong column: Mitgliederverwaltung.xlsx|List1|B as member.full_name,Mitgliederverwaltung.xlsx|List1|B6
+heldout-2,1,wrong column: Mitgliederverwaltung.xlsx|List1|G as member.full_name_reversed,Mitgliederverwaltung.xlsx|List1|G9
+heldout-2,2,"wrong merge: persons 3, 4",
+heldout-2,2,wrong payment owner: payment 13,
+heldout-2,2,wrong payment owner: payment 3,
+heldout-2,3,"silent error: person 6, birth_date = '1979-09-27'",Aufnahmeantraege.pdf|page 5|p5:L7
+heldout-2,3,wrong payment owner: payment 13,Beitragseingaenge_2026.xlsx|List1|B16
+heldout-2,3,wrong payment owner: payment 3,Beitragseingaenge_2026.xlsx|List1|B6
+heldout-3,1,"silent error: person 19, first_name = 'Daniela'",Clenove_evid_26.xlsx|List1|G25
+heldout-3,1,"silent error: person 19, last_name = 'Holubová'",Clenove_evid_26.xlsx|List1|B25; Clenove_evid_26.xlsx|List1|G25
+heldout-3,1,"silent error: person 20, first_name = 'Eliška'",Clenove_evid_26.xlsx|List1|G17
+heldout-3,1,"silent error: person 23, first_name = 'Markéta'",Clenove_evid_26.xlsx|List1|G19
+heldout-3,1,"silent error: person 26, first_name = 'Adéla'",Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,"silent error: person 26, last_name = 'Sýkorová'",Clenove_evid_26.xlsx|List1|B16; Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,"silent error: person 4, first_name = 'Petr'",Clenove_evid_26.xlsx|List1|G23; Prispevky_II_pol_26.xlsx|List1|B8
+heldout-3,1,"silent error: person 4, last_name = 'Dvořák'",Clenove_evid_26.xlsx|List1|B23; Clenove_evid_26.xlsx|List1|G23; Prispevky_II_pol_26.xlsx|List1|B8
+heldout-3,1,wrong column: Clenove_evid_26.xlsx|List1|G as member.full_name,Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,wrong column: Soup_tren_ml.xlsx|Minižactvo|D as member.full_name,Soup_tren_ml.xlsx|Minižactvo|D3
+heldout-3,1,wrong column: Soup_tren_ml.xlsx|Ml. žactvo|D as member.full_name,Soup_tren_ml.xlsx|Ml. žactvo|D3
+heldout-3,1,wrong column: Soup_tren_ml.xlsx|St. žactvo|D as member.full_name,Soup_tren_ml.xlsx|St. žactvo|D3
+heldout-3,1,"wrong proof: 42ebc7bd7f3c, member",Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,"wrong proof: 75df978a37b9, member",Clenove_evid_26.xlsx|List1|G19
+heldout-3,1,"wrong proof: 94830f090ae8, first_name",Clenove_evid_26.xlsx|List1|G23
+heldout-3,1,"wrong proof: 94830f090ae8, last_name",Clenove_evid_26.xlsx|List1|G23
+heldout-3,1,"wrong proof: 955469bf7307, member",Clenove_evid_26.xlsx|List1|G23
+heldout-3,1,"wrong proof: 96fc96e005b6, first_name",Clenove_evid_26.xlsx|List1|G25
+heldout-3,1,"wrong proof: 96fc96e005b6, last_name",Clenove_evid_26.xlsx|List1|G25
+heldout-3,1,"wrong proof: b3bd87bdfb08, first_name",Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,"wrong proof: b3bd87bdfb08, last_name",Clenove_evid_26.xlsx|List1|G16
+heldout-3,1,"wrong proof: bf0fb18df21e, first_name",Clenove_evid_26.xlsx|List1|G19
+heldout-3,1,"wrong proof: bf0fb18df21e, last_name",Clenove_evid_26.xlsx|List1|G19
+heldout-3,1,"wrong proof: c33984d5d66a, member",Clenove_evid_26.xlsx|List1|G25
+heldout-3,1,"wrong proof: f0095ac8f4f9, member",Clenove_evid_26.xlsx|List1|G17
+heldout-3,1,"wrong proof: f5da409ebc8a, first_name",Clenove_evid_26.xlsx|List1|G17
+heldout-3,1,"wrong proof: f5da409ebc8a, last_name",Clenove_evid_26.xlsx|List1|G17
+heldout-3,2,"wrong merge: persons 3, 4",
+heldout-3,2,wrong payment owner: payment 11,
+heldout-3,2,wrong payment owner: payment 5,
+heldout-3,3,"silent error: person 6, birth_date = '2002-03-15'",Prihl_ml_26.pdf|page 1|p1:L4
+heldout-3,3,"silent error: person 7, phone = '+420748791650'",Prihl_ml_26.pdf|page 2|p2:L5
+heldout-3,3,wrong payment owner: payment 5,Prispevky_II_pol_26.xlsx|List1|B8
+independent,1,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|18, paid_on = '2026-02-06'",Uhrazené příspěvky.xlsx|Příjmy|B18
+independent,1,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|21, paid_on = '2026-03-08'",Uhrazené příspěvky.xlsx|Příjmy|B21
+independent,1,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|23, paid_on = '2026-02-09'",Uhrazené příspěvky.xlsx|Příjmy|B23
+independent,1,"silent error: person 1, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 10, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 12, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 15, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 18, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 19, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 2, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 20, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 21, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 23, email = 'kvtea.s@postak.example'",Evidence členů 2026.xlsx|Členové|E28
+independent,1,"silent error: person 23, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 24, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 25, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 27, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 28, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 29, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 30, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 31, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 32, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 34, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 8, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"silent error: person 9, team = 'Příjmy'",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,wrong column: Přihlášky do oddílů.pdf|form|Datum narození as member.full_name,Přihlášky do oddílů.pdf|page 1|p1:L6
+independent,1,wrong column: Přihlášky do oddílů.pdf|form|Telefon člena as member.email,Přihlášky do oddílů.pdf|page 5|p5:L9
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 1|member.email as member.email,Přihlášky do oddílů.pdf|page 1|p1:L9
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 2|member.email as member.email,Přihlášky do oddílů.pdf|page 2|p2:L9
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 3|member.guardian_name as member.guardian_name,Přihlášky do oddílů.pdf|page 3|p3:L12
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 3|member.phone as member.phone,Přihlášky do oddílů.pdf|page 3|p3:L10
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 4|member.email as member.email,Přihlášky do oddílů.pdf|page 4|p4:L9
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 6|member.email as member.email,Přihlášky do oddílů.pdf|page 6|p6:L9
+independent,1,wrong column: Přihlášky do oddílů.pdf|page 7|member.guardian_name as member.guardian_name,Přihlášky do oddílů.pdf|page 7|p7:L12
+independent,1,wrong column: Uhrazené příspěvky.xlsx|Příjmy|sheet name as enrolment.team,Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,wrong column: orientak_kontakty.csv|csv|1 as member.full_name,orientak_kontakty.csv|csv|L2:1
+independent,1,wrong column: orientak_kontakty.csv|csv|3 as member.email,orientak_kontakty.csv|csv|L2:3
+independent,1,"wrong proof: 2f25a83a9bc1, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 31a6b32455d4, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 3766ccba1403, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 47d5108e3fd4, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 600080fdedc1, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 633a33feb581, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 64666801fe5a, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 6a8d669517c8, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 7c6045363de1, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: 909aef2881ac, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: b6eb6859ae23, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: bc1a9a3ab252, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: be05c855e5f4, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: be1bda8548b5, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: c021dbb1b67e, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: cc4d08ba0d43, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: cca344c7e6dd, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: d20e09094dca, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: f76801821d79, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: fb80373fae64, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,1,"wrong proof: fd5dc6778e9c, team",Uhrazené příspěvky.xlsx|Příjmy|sheet name
+independent,3,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|18, paid_on = '2026-02-06'",Uhrazené příspěvky.xlsx|Příjmy|B18
+independent,3,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|21, paid_on = '2026-03-08'",Uhrazené příspěvky.xlsx|Příjmy|B21
+independent,3,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|23, paid_on = '2026-02-09'",Uhrazené příspěvky.xlsx|Příjmy|B23
+independent,3,"silent error: payment row Uhrazené příspěvky.xlsx|Příjmy|26, paid_on = '2026-07-10'",Uhrazené příspěvky.xlsx|Příjmy|B26

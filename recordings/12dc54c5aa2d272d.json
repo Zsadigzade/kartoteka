@@ -1,0 +1,701 @@
+{
+  "model": "claude-sonnet-5-6",
+  "task": "These are all rows of a sports club's files, one per line as \"file|table|row: cell | cell\".\nReturn the final tables.\nmembers: every person once. id: any unique text. fields, only those you know: first_name, last_name,\nbirth_date (2014-04-03), email (lower case), phone (+420777123456), guardian_name, guardian_phone.\nteams: the person's teams. rows: the \"file|table|row\" of every line about this person.\npayments: one per payment line. member: the id of the member it is for, not the payer. paid_on (2014-04-03).\namount: whole haléře. row: the line's \"file|table|row\".",
+  "text": "Evidence členů.xlsx|List1|1: Badmintonový klub Modrá pírka |  |  |  |  |  |  |  | \nEvidence členů.xlsx|List1|2: Evidence členů |  |  |  |  |  |  |  | \nEvidence členů.xlsx|List1|3: Pořadové číslo | Příjmení | Jméno | Datum narození | E-mail | Telefon | Jméno a příjmení zákonného zástupce | Telefon zákonného zástupce | Tréninková skupina\nEvidence členů.xlsx|List1|4: 1 | Čermáková | Julie | 1991-12-26 | julie.cermakova2@posta.example | 644 162 664 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|5: 2 | Marek | Roman | 1976-01-08 | roman.marek35@posta.example | 729 095 292 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|6: 3 | Matoušek | Martin | 2000-02-23 | martin.matousek33@posta.example | 683 842 816 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|7: 4 | Blažková | Renata | 1993-12-03 | renata.blazkova34@posta.example | 663 023 172 |  |  | Přípravka\nEvidence členů.xlsx|List1|8: 5 | Sýkora | Jiří | 1982-08-02 | jiri.sykora1@posta.example | 680 804 821 |  |  | Přípravka\nEvidence členů.xlsx|List1|9: 6 | Hrušková | Ivana | 2002-11-27 | ivana.hruskova26@posta.example | 768 875 076 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|10: 7 | Jandová | Lenka | 1976-04-14 | lenka.jandova28@posta.example | 661 055 866 |  |  | Přípravka\nEvidence členů.xlsx|List1|11: 8 | Hájek | Kamil | 1989-09-18 | kamil.hajek27@posta.example | 740 293 088 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|12: 9 | Zemanová | Daniela | 2006-04-21 | daniela.zemanova36@posta.example | 623 087 396 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|13: 10 | Jandová | Barbora | 1974-09-03 | barbora.jandova24@posta.example | 619 881 154 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|14: 11 | Horáková | Blanka | 1995-09-23 | blanka.horakova16@posta.example | 762 144 827 |  |  | Přípravka\nEvidence členů.xlsx|List1|15: 12 | Šindelář | Zdeněk | 2017-06-08 | zdenek.sindelar19@posta.example | 637 660 830 | Anežka Šindelářová | 669 330 847 | Přípravka\nEvidence členů.xlsx|List1|16: 13 | Hrubý | Michal | 1962-04-02 | michal.hruby29@posta.example | 799 311 965 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|17: 14 | Němec | Štěpán | 1976-04-06 | stepan.nemec3@posta.example | 659 755 309 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|18: 15 | Jelínek | František | 1981-02-12 | frantisek.jelinek25@posta.example | 660 046 787 |  |  | Přípravka\nEvidence členů.xlsx|List1|19: 16 | Němec | Kamil | 1987-08-10 | kamil.nemec5@posta.example | 614 871 209 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|20: 17 | Šindelář | Antonín | 1981-04-26 | antonin.sindelar21@posta.example | 763 250 912 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|21: 18 | Jelínková | Klára | 1976-08-07 | klara.jelinkova18@posta.example | 715 058 241 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|22: 19 | Hájek | Štěpán | 1965-03-10 | stepan.hajek15@posta.example | 750 334 079 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|23: 20 | Kučerová | Irena | 1960-11-13 | irena.kucerova20@posta.example | 788 038 785 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|24: 21 | Fiala | Bohumil | 1977-11-27 | bohumil.fiala17@posta.example | 712 164 021 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|25: 22 | Čermák | Hynek | 1982-11-12 | hynek.cermak23@posta.example | 753 794 027 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|26: 23 | Kadlecová | Renata | 2002-01-09 | renata.kadlecova30@posta.example | 604 521 815 |  |  | Starší žactvo\nEvidence členů.xlsx|List1|27: 24 | Bláha | Tomáš | 2013-01-01 | tomas.blaha31@posta.example | 760 676 140 | Veronika Bláhová | 614 094 691 | Přípravka\nEvidence členů.xlsx|List1|28: 25 | Tichá | Ivana | 1997-09-11 | ivana.ticha22@posta.example | 702 485 920 |  |  | Přípravka\nEvidence členů.xlsx|List1|29: 26 | Lišková | Simona | 2000-03-22 | simona.liskova14@posta.example | 626 959 116 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|30: 27 | Machová | Klára | 1999-03-16 | klara.machova32@posta.example | 604 778 849 |  |  | Mladší žactvo\nEvidence členů.xlsx|List1|31: 28 | Fialová | Markéta | 1990-06-08 | marketa.fialova4@posta.example | 756 680 422 |  |  | Přípravka\nPřehled úhrad členských příspěvků.xlsx|List1|1: Badmintonový klub Modrá pírka |  |  |  | \nPřehled úhrad členských příspěvků.xlsx|List1|2: Přehled úhrad členských příspěvků |  |  |  | \nPřehled úhrad členských příspěvků.xlsx|List1|3: Pořadové číslo | Jméno a příjmení člena | Datum úhrady | Uhrazená částka (Kč) | Poznámka\nPřehled úhrad členských příspěvků.xlsx|List1|4: 1 | Simona Sedláčková | 2026-11-24 | 2 400,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|5: 2 | Lucie Burešová | 2026-11-01 | 800,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|6: 3 | Martin Matoušek | 2026-08-28 | 350,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|7: 4 | Kamil Němec | 2026-01-15 | 2 400,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|8: 5 | Blanka Horáková | 2026-04-09 | 350,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|9: 6 | Štěpán Hájek | 2026-07-02 | 800,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|10: 7 | Tomáš Bláha | 2026-03-09 | 1 500,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|11: 8 | Roman Marek | 2026-05-03 | 500,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|12: 9 | Stanislav Němec | 2026-11-20 | 800,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|13: 10 | Irena Kučerová | 2026-04-11 | 350,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|14: 11 | Renata Blažková | 2026-01-08 | 350,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|15: 12 | František Jelínek | 2026-04-10 | 1 500,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|16: 13 | Daniela Zemanová | 2026-05-02 | 1 200,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|17: 14 | Simona Lišková | 2026-08-20 | 800,00 | \nPřehled úhrad členských příspěvků.xlsx|List1|18: Celkem |  |  | 14 100,00 | \nPřihlášky do klubu.pdf|page 1|p1: Přihláška do Badmintonového klubu Modrá pírka\nPřihlášky do klubu.pdf|page 1|p1: Jméno: Kamil\nPřihlášky do klubu.pdf|page 1|p1: Příjmení: Němec\nPřihlášky do klubu.pdf|page 1|p1: Datum narození: 10. 8. 1987\nPřihlášky do klubu.pdf|page 1|p1: E-mail: kamil.nemec5@posta.example\nPřihlášky do klubu.pdf|page 1|p1: Telefon: 614 871 209\nPřihlášky do klubu.pdf|page 1|p1: Tréninková skupina: Mladší žactvo\nPřihlášky do klubu.pdf|page 2|p2: Přihláška do Badmintonového klubu Modrá pírka\nPřihlášky do klubu.pdf|page 2|p2: Jméno: Roman\nPřihlášky do klubu.pdf|page 2|p2: Příjmení: Marek\nPřihlášky do klubu.pdf|page 2|p2: Datum narození: 8. 1. 1976\nPřihlášky do klubu.pdf|page 2|p2: E-mail: roman.marek35@posta.example\nPřihlášky do klubu.pdf|page 2|p2: Telefon: 729 095 292\nPřihlášky do klubu.pdf|page 2|p2: Tréninková skupina: Mladší žactvo\nPřihlášky do klubu.pdf|page 3|p3: Přihláška do Badmintonového klubu Modrá pírka\nPřihlášky do klubu.pdf|page 3|p3: Jméno: Barbora\nPřihlášky do klubu.pdf|page 3|p3: Příjmení: Jandová\nPřihlášky do klubu.pdf|page 3|p3: Datum narození: 3. 9. 1974\nPřihlášky do klubu.pdf|page 3|p3: E-mail: barbora.jandova24@posta.example\nPřihlášky do klubu.pdf|page 3|p3: Telefon: 619 881 154\nPřihlášky do klubu.pdf|page 3|p3: Tréninková skupina: Starší žactvo\nPřihlášky do klubu.pdf|page 4|p4: Přihláška do Badmintonového klubu Modrá pírka\nPřihlášky do klubu.pdf|page 4|p4: Jméno: Antonín\nPřihlášky do klubu.pdf|page 4|p4: Příjmení: Šindelář\nPřihlášky do klubu.pdf|page 4|p4: Datum narození: 26. 4. 1981\nPřihlášky do klubu.pdf|page 4|p4: E-mail: antonin.sindelar21@posta.example\nPřihlášky do klubu.pdf|page 4|p4: Telefon: 763 250 912\nPřihlášky do klubu.pdf|page 4|p4: Tréninková skupina: Starší žactvo\nSeznam členů oddílu mládeže.csv|csv|1: Příjmení | Jméno | Datum narození | Telefon | Tréninková skupina\nSeznam členů oddílu mládeže.csv|csv|2: Fialová | Markéta | 8. 6. 1990 | 756 680 422 | Přípravka\nSeznam členů oddílu mládeže.csv|csv|3: Čermáková | Julie | 26. 12. 1991 | 644 162 664 | Mladší žactvo\nSeznam členů oddílu mládeže.csv|csv|4: Ševčík | Radek | 6. 8. 1996 | 768 509 595 | Mladší žactvo\nSeznam členů oddílu mládeže.csv|csv|5: Němec | Stanislav | 22. 12. 1985 | 700 874 911 | Přípravka\nSeznam členů oddílu mládeže.csv|csv|6: Kučera | Radek | 27. 10. 1976 | 604 641 555 | Starší žactvo\nSeznam členů oddílu mládeže.csv|csv|7: Němec | Štěpán | 6. 4. 1976 | 659 755 309 | Starší žactvo\nSeznam členů oddílu mládeže.csv|csv|8: Burešová | Lucie | 13. 5. 2014 | 730 751 628 | Starší žactvo\nSeznam členů oddílu mládeže.csv|csv|9: Benešová | Pavlína | 25. 2. 1977 | 654 314 515 | Přípravka\nSeznam členů oddílu mládeže.csv|csv|10: Němec | Kamil | 10. 8. 1987 | 614 871 209 | Mladší žactvo\nSeznam členů oddílu mládeže.csv|csv|11: Sedláčková | Simona | 12. 2. 1994 | 649 781 950 | Mladší žactvo\nSeznam členů oddílu mládeže.csv|csv|12: Sýkora | Jiří | 2. 8. 1982 | 680 804 821 | Přípravka\nSeznam členů oddílu mládeže.csv|csv|13: Veselý | David | 18. 6. 1996 | 715 954 738 | Přípravka\nSeznam členů oddílu mládeže.csv|csv|14: Benešová | Lenka | 22. 9. 2004 | 611 282 522 | Starší žactvo\nSoupisky tréninkových skupin.xlsx|Přípravka|1: Badmintonový klub Modrá pírka |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Přípravka|2: Soupiska tréninkové skupiny |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Přípravka|3: Pořadové číslo | Jméno a příjmení | Datum narození | Telefon | Telefon zákonného zástupce | Poznámka trenéra\nSoupisky tréninkových skupin.xlsx|Přípravka|4: 1 | Lenka Jandová | 1976-04-14 | 661 055 866 |  | \nSoupisky tréninkových skupin.xlsx|Přípravka|5: 2 | František Jelínek | 1981-02-12 | 660 046 787 |  | \nSoupisky tréninkových skupin.xlsx|Přípravka|6: 3 | Jiří Sýkora | 1982-08-02 | 680 804 821 |  | \nSoupisky tréninkových skupin.xlsx|Přípravka|7: 4 | Blanka Horáková | 1995-09-23 | 762 144 827 |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|1: Badmintonový klub Modrá pírka |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|2: Soupiska tréninkové skupiny |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|3: Pořadové číslo | Jméno a příjmení | Datum narození | Telefon | Telefon zákonného zástupce | Poznámka trenéra\nSoupisky tréninkových skupin.xlsx|Mladší žactvo|4: 1 | Hynek Čermák | 1982-11-12 | 753 794 027 |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|5: 2 | Michal Hrubý | 1962-04-02 | 799 311 965 |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|6: 3 | Klára Machová | 1999-03-16 | 604 778 849 |  | \nSoupisky tréninkových skupin.xlsx|Mladší žactvo|7: 4 | Kamil Němec | 1987-08-10 | 614 871 209 |  | \nSoupisky tréninkových skupin.xlsx|Starší žactvo|1: Badmintonový klub Modrá pírka |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Starší žactvo|2: Soupiska tréninkové skupiny |  |  |  |  | \nSoupisky tréninkových skupin.xlsx|Starší žactvo|3: Pořadové číslo | Jméno a příjmení | Datum narození | Telefon | Telefon zákonného zástupce | Poznámka trenéra\nSoupisky tréninkových skupin.xlsx|Starší žactvo|4: 1 | Štěpán Hájek | 1965-03-10 | 750 334 079 |  | \nSoupisky tréninkových skupin.xlsx|Starší žactvo|5: 2 | Daniela Zemanová | 2006-04-21 | 623 087 396 |  | \nSoupisky tréninkových skupin.xlsx|Starší žactvo|6: 3 | Lenka Benešová | 2004-09-22 | 611 282 522 |  | ",
+  "answer": {
+    "members": [
+      {
+        "id": "m1",
+        "fields": {
+          "first_name": "Julie",
+          "last_name": "Čermáková",
+          "birth_date": "1991-12-26",
+          "email": "julie.cermakova2@posta.example",
+          "phone": "+420644162664"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|4",
+          "Seznam členů oddílu mládeže.csv|csv|3"
+        ]
+      },
+      {
+        "id": "m2",
+        "fields": {
+          "first_name": "Roman",
+          "last_name": "Marek",
+          "birth_date": "1976-01-08",
+          "email": "roman.marek35@posta.example",
+          "phone": "+420729095292"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|5",
+          "Přehled úhrad členských příspěvků.xlsx|List1|11",
+          "Přihlášky do klubu.pdf|page 2|p2"
+        ]
+      },
+      {
+        "id": "m3",
+        "fields": {
+          "first_name": "Martin",
+          "last_name": "Matoušek",
+          "birth_date": "2000-02-23",
+          "email": "martin.matousek33@posta.example",
+          "phone": "+420683842816"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|6",
+          "Přehled úhrad členských příspěvků.xlsx|List1|6"
+        ]
+      },
+      {
+        "id": "m4",
+        "fields": {
+          "first_name": "Renata",
+          "last_name": "Blažková",
+          "birth_date": "1993-12-03",
+          "email": "renata.blazkova34@posta.example",
+          "phone": "+420663023172"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|7",
+          "Přehled úhrad členských příspěvků.xlsx|List1|14"
+        ]
+      },
+      {
+        "id": "m5",
+        "fields": {
+          "first_name": "Jiří",
+          "last_name": "Sýkora",
+          "birth_date": "1982-08-02",
+          "email": "jiri.sykora1@posta.example",
+          "phone": "+420680804821"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|8",
+          "Seznam členů oddílu mládeže.csv|csv|12",
+          "Soupisky tréninkových skupin.xlsx|Přípravka|6"
+        ]
+      },
+      {
+        "id": "m6",
+        "fields": {
+          "first_name": "Ivana",
+          "last_name": "Hrušková",
+          "birth_date": "2002-11-27",
+          "email": "ivana.hruskova26@posta.example",
+          "phone": "+420768875076"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|9"
+        ]
+      },
+      {
+        "id": "m7",
+        "fields": {
+          "first_name": "Lenka",
+          "last_name": "Jandová",
+          "birth_date": "1976-04-14",
+          "email": "lenka.jandova28@posta.example",
+          "phone": "+420661055866"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|10",
+          "Soupisky tréninkových skupin.xlsx|Přípravka|4"
+        ]
+      },
+      {
+        "id": "m8",
+        "fields": {
+          "first_name": "Kamil",
+          "last_name": "Hájek",
+          "birth_date": "1989-09-18",
+          "email": "kamil.hajek27@posta.example",
+          "phone": "+420740293088"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|11"
+        ]
+      },
+      {
+        "id": "m9",
+        "fields": {
+          "first_name": "Daniela",
+          "last_name": "Zemanová",
+          "birth_date": "2006-04-21",
+          "email": "daniela.zemanova36@posta.example",
+          "phone": "+420623087396"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|12",
+          "Přehled úhrad členských příspěvků.xlsx|List1|16",
+          "Soupisky tréninkových skupin.xlsx|Starší žactvo|5"
+        ]
+      },
+      {
+        "id": "m10",
+        "fields": {
+          "first_name": "Barbora",
+          "last_name": "Jandová",
+          "birth_date": "1974-09-03",
+          "email": "barbora.jandova24@posta.example",
+          "phone": "+420619881154"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|13",
+          "Přihlášky do klubu.pdf|page 3|p3"
+        ]
+      },
+      {
+        "id": "m11",
+        "fields": {
+          "first_name": "Blanka",
+          "last_name": "Horáková",
+          "birth_date": "1995-09-23",
+          "email": "blanka.horakova16@posta.example",
+          "phone": "+420762144827"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|14",
+          "Přehled úhrad členských příspěvků.xlsx|List1|8",
+          "Soupisky tréninkových skupin.xlsx|Přípravka|7"
+        ]
+      },
+      {
+        "id": "m12",
+        "fields": {
+          "first_name": "Zdeněk",
+          "last_name": "Šindelář",
+          "birth_date": "2017-06-08",
+          "email": "zdenek.sindelar19@posta.example",
+          "phone": "+420637660830",
+          "guardian_name": "Anežka Šindelářová",
+          "guardian_phone": "+420669330847"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|15"
+        ]
+      },
+      {
+        "id": "m13",
+        "fields": {
+          "first_name": "Michal",
+          "last_name": "Hrubý",
+          "birth_date": "1962-04-02",
+          "email": "michal.hruby29@posta.example",
+          "phone": "+420799311965"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|16",
+          "Soupisky tréninkových skupin.xlsx|Mladší žactvo|5"
+        ]
+      },
+      {
+        "id": "m14",
+        "fields": {
+          "first_name": "Štěpán",
+          "last_name": "Němec",
+          "birth_date": "1976-04-06",
+          "email": "stepan.nemec3@posta.example",
+          "phone": "+420659755309"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|17",
+          "Seznam členů oddílu mládeže.csv|csv|7"
+        ]
+      },
+      {
+        "id": "m15",
+        "fields": {
+          "first_name": "František",
+          "last_name": "Jelínek",
+          "birth_date": "1981-02-12",
+          "email": "frantisek.jelinek25@posta.example",
+          "phone": "+420660046787"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|18",
+          "Přehled úhrad členských příspěvků.xlsx|List1|15",
+          "Soupisky tréninkových skupin.xlsx|Přípravka|5"
+        ]
+      },
+      {
+        "id": "m16",
+        "fields": {
+          "first_name": "Kamil",
+          "last_name": "Němec",
+          "birth_date": "1987-08-10",
+          "email": "kamil.nemec5@posta.example",
+          "phone": "+420614871209"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|19",
+          "Přehled úhrad členských příspěvků.xlsx|List1|7",
+          "Přihlášky do klubu.pdf|page 1|p1",
+          "Seznam členů oddílu mládeže.csv|csv|10",
+          "Soupisky tréninkových skupin.xlsx|Mladší žactvo|7"
+        ]
+      },
+      {
+        "id": "m17",
+        "fields": {
+          "first_name": "Antonín",
+          "last_name": "Šindelář",
+          "birth_date": "1981-04-26",
+          "email": "antonin.sindelar21@posta.example",
+          "phone": "+420763250912"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|20",
+          "Přihlášky do klubu.pdf|page 4|p4"
+        ]
+      },
+      {
+        "id": "m18",
+        "fields": {
+          "first_name": "Klára",
+          "last_name": "Jelínková",
+          "birth_date": "1976-08-07",
+          "email": "klara.jelinkova18@posta.example",
+          "phone": "+420715058241"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|21"
+        ]
+      },
+      {
+        "id": "m19",
+        "fields": {
+          "first_name": "Štěpán",
+          "last_name": "Hájek",
+          "birth_date": "1965-03-10",
+          "email": "stepan.hajek15@posta.example",
+          "phone": "+420750334079"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|22",
+          "Přehled úhrad členských příspěvků.xlsx|List1|9",
+          "Soupisky tréninkových skupin.xlsx|Starší žactvo|4"
+        ]
+      },
+      {
+        "id": "m20",
+        "fields": {
+          "first_name": "Irena",
+          "last_name": "Kučerová",
+          "birth_date": "1960-11-13",
+          "email": "irena.kucerova20@posta.example",
+          "phone": "+420788038785"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|23",
+          "Přehled úhrad členských příspěvků.xlsx|List1|13"
+        ]
+      },
+      {
+        "id": "m21",
+        "fields": {
+          "first_name": "Bohumil",
+          "last_name": "Fiala",
+          "birth_date": "1977-11-27",
+          "email": "bohumil.fiala17@posta.example",
+          "phone": "+420712164021"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|24"
+        ]
+      },
+      {
+        "id": "m22",
+        "fields": {
+          "first_name": "Hynek",
+          "last_name": "Čermák",
+          "birth_date": "1982-11-12",
+          "email": "hynek.cermak23@posta.example",
+          "phone": "+420753794027"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|25",
+          "Soupisky tréninkových skupin.xlsx|Mladší žactvo|4"
+        ]
+      },
+      {
+        "id": "m23",
+        "fields": {
+          "first_name": "Renata",
+          "last_name": "Kadlecová",
+          "birth_date": "2002-01-09",
+          "email": "renata.kadlecova30@posta.example",
+          "phone": "+420604521815"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|26"
+        ]
+      },
+      {
+        "id": "m24",
+        "fields": {
+          "first_name": "Tomáš",
+          "last_name": "Bláha",
+          "birth_date": "2013-01-01",
+          "email": "tomas.blaha31@posta.example",
+          "phone": "+420760676140",
+          "guardian_name": "Veronika Bláhová",
+          "guardian_phone": "+420614094691"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|27",
+          "Přehled úhrad členských příspěvků.xlsx|List1|10"
+        ]
+      },
+      {
+        "id": "m25",
+        "fields": {
+          "first_name": "Ivana",
+          "last_name": "Tichá",
+          "birth_date": "1997-09-11",
+          "email": "ivana.ticha22@posta.example",
+          "phone": "+420702485920"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|28"
+        ]
+      },
+      {
+        "id": "m26",
+        "fields": {
+          "first_name": "Simona",
+          "last_name": "Lišková",
+          "birth_date": "2000-03-22",
+          "email": "simona.liskova14@posta.example",
+          "phone": "+420626959116"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|29",
+          "Přehled úhrad členských příspěvků.xlsx|List1|17"
+        ]
+      },
+      {
+        "id": "m27",
+        "fields": {
+          "first_name": "Klára",
+          "last_name": "Machová",
+          "birth_date": "1999-03-16",
+          "email": "klara.machova32@posta.example",
+          "phone": "+420604778849"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|30",
+          "Soupisky tréninkových skupin.xlsx|Mladší žactvo|6"
+        ]
+      },
+      {
+        "id": "m28",
+        "fields": {
+          "first_name": "Markéta",
+          "last_name": "Fialová",
+          "birth_date": "1990-06-08",
+          "email": "marketa.fialova4@posta.example",
+          "phone": "+420756680422"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Evidence členů.xlsx|List1|31",
+          "Seznam členů oddílu mládeže.csv|csv|2"
+        ]
+      },
+      {
+        "id": "m29",
+        "fields": {
+          "first_name": "Radek",
+          "last_name": "Ševčík",
+          "birth_date": "1996-08-06",
+          "phone": "+420768509595"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|4"
+        ]
+      },
+      {
+        "id": "m30",
+        "fields": {
+          "first_name": "Stanislav",
+          "last_name": "Němec",
+          "birth_date": "1985-12-22",
+          "phone": "+420700874911"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|5",
+          "Přehled úhrad členských příspěvků.xlsx|List1|12"
+        ]
+      },
+      {
+        "id": "m31",
+        "fields": {
+          "first_name": "Radek",
+          "last_name": "Kučera",
+          "birth_date": "1976-10-27",
+          "phone": "+420604641555"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|6"
+        ]
+      },
+      {
+        "id": "m32",
+        "fields": {
+          "first_name": "Lucie",
+          "last_name": "Burešová",
+          "birth_date": "2014-05-13",
+          "phone": "+420730751628"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|8",
+          "Přehled úhrad členských příspěvků.xlsx|List1|5"
+        ]
+      },
+      {
+        "id": "m33",
+        "fields": {
+          "first_name": "Pavlína",
+          "last_name": "Benešová",
+          "birth_date": "1977-02-25",
+          "phone": "+420654314515"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|9"
+        ]
+      },
+      {
+        "id": "m34",
+        "fields": {
+          "first_name": "Simona",
+          "last_name": "Sedláčková",
+          "birth_date": "1994-02-12",
+          "phone": "+420649781950"
+        },
+        "teams": [
+          "Mladší žactvo"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|11",
+          "Přehled úhrad členských příspěvků.xlsx|List1|4"
+        ]
+      },
+      {
+        "id": "m35",
+        "fields": {
+          "first_name": "David",
+          "last_name": "Veselý",
+          "birth_date": "1996-06-18",
+          "phone": "+420715954738"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|13"
+        ]
+      },
+      {
+        "id": "m36",
+        "fields": {
+          "first_name": "Lenka",
+          "last_name": "Benešová",
+          "birth_date": "2004-09-22",
+          "phone": "+420611282522"
+        },
+        "teams": [
+          "Starší žactvo"
+        ],
+        "rows": [
+          "Seznam členů oddílu mládeže.csv|csv|14",
+          "Soupisky tréninkových skupin.xlsx|Starší žactvo|6"
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "member": "m34",
+        "paid_on": "2026-11-24",
+        "amount": 240000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|4"
+      },
+      {
+        "member": "m32",
+        "paid_on": "2026-11-01",
+        "amount": 80000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|5"
+      },
+      {
+        "member": "m3",
+        "paid_on": "2026-08-28",
+        "amount": 35000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|6"
+      },
+      {
+        "member": "m16",
+        "paid_on": "2026-01-15",
+        "amount": 240000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|7"
+      },
+      {
+        "member": "m11",
+        "paid_on": "2026-04-09",
+        "amount": 35000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|8"
+      },
+      {
+        "member": "m19",
+        "paid_on": "2026-07-02",
+        "amount": 80000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|9"
+      },
+      {
+        "member": "m24",
+        "paid_on": "2026-03-09",
+        "amount": 150000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|10"
+      },
+      {
+        "member": "m2",
+        "paid_on": "2026-05-03",
+        "amount": 50000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|11"
+      },
+      {
+        "member": "m30",
+        "paid_on": "2026-11-20",
+        "amount": 80000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|12"
+      },
+      {
+        "member": "m20",
+        "paid_on": "2026-04-11",
+        "amount": 35000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|13"
+      },
+      {
+        "member": "m4",
+        "paid_on": "2026-01-08",
+        "amount": 35000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|14"
+      },
+      {
+        "member": "m15",
+        "paid_on": "2026-04-10",
+        "amount": 150000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|15"
+      },
+      {
+        "member": "m9",
+        "paid_on": "2026-05-02",
+        "amount": 120000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|16"
+      },
+      {
+        "member": "m26",
+        "paid_on": "2026-08-20",
+        "amount": 80000,
+        "row": "Přehled úhrad členských příspěvků.xlsx|List1|17"
+      }
+    ]
+  }
+}

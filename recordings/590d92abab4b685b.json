@@ -1,0 +1,49 @@
+{
+  "model": "claude-sonnet-5-6",
+  "task": "You get one table from a file of a sports or hobby club, to be imported into its list of members: the file name, the name of the table (sheet), then the first rows of the table, one per line, written as \"row number: cell | cell | cell\". Rows and columns are counted from 0: the first cell of a line is column 0. An empty cell is empty between the bars.\n\nThe club may write in Czech, English or any other European language. Headers may be shortened, misspelt, vague or missing. There may be no header row, one, or several on top of each other, and title rows or notes may stand above them or between the data.\n\nAnswer with:\n- header_rows: the numbers of all rows that hold column headers, also an upper row that groups several columns. A title, a note, a sum or a row with the data of a person or a payment is not a header row. Empty if the table has no header.\n- columns: one entry for every column of the table, with its number and its field, or null.\n- team_from_name: true when the table name is the name of one team or training group and no column holds the team, so that everyone listed in the table belongs to the group the table is named after. Clubs often name a group by its age, level or section: such a name is a group name. False for a default sheet name, a year or date, or a name that says what kind of list this is.\n\nThe fields:\n- member.first_name: the given name alone\n- member.last_name: the family name alone\n- member.full_name: the whole name in one piece, given name first\n- member.full_name_reversed: the whole name in one piece, family name first (often with a comma after the family name, or with the family name in capitals)\n- member.birth_date: the date of birth\n- member.email\n- member.phone\n- member.guardian_name: the name of a parent or legal guardian\n- member.guardian_phone: the phone of a parent or legal guardian\n- enrolment.team: the team, squad, section or training group\n- payment.paid_on: the day a payment was made\n- payment.amount: a sum of money paid or to be paid\n\nHow to choose:\n- Choose by what the cells hold, not only by the header. A header can be wrong, vague or cut short.\n- The person a row is about is the member, also in a list of payments: the name of a payer goes into a member name field.\n- A name or phone that belongs to a parent or legal guardian is always a guardian field, never a member field.\n- An e-mail column is member.email. When a table has both the member's own e-mail and a parent's, only the member's own one is.\n- null for every other column: running numbers, member numbers, payment symbols, addresses, notes, remarks, consents and anything else.",
+  "text": "File: Evidence členů.xlsx\nTable: List1\n0: Badmintonový klub Modrá pírka |  |  |  |  |  |  |  | \n1: Evidence členů |  |  |  |  |  |  |  | \n2: Pořadové číslo | Příjmení | Jméno | Datum narození | E-mail | Telefon | Jméno a příjmení zákonného zástupce | Telefon zákonného zástupce | Tréninková skupina\n3: 1 | Čermáková | Julie | 1991-12-26 | julie.cermakova2@posta.example | 644 162 664 |  |  | Mladší žactvo\n4: 2 | Marek | Roman | 1976-01-08 | roman.marek35@posta.example | 729 095 292 |  |  | Mladší žactvo\n5: 3 | Matoušek | Martin | 2000-02-23 | martin.matousek33@posta.example | 683 842 816 |  |  | Starší žactvo\n6: 4 | Blažková | Renata | 1993-12-03 | renata.blazkova34@posta.example | 663 023 172 |  |  | Přípravka\n7: 5 | Sýkora | Jiří | 1982-08-02 | jiri.sykora1@posta.example | 680 804 821 |  |  | Přípravka\n8: 6 | Hrušková | Ivana | 2002-11-27 | ivana.hruskova26@posta.example | 768 875 076 |  |  | Mladší žactvo\n9: 7 | Jandová | Lenka | 1976-04-14 | lenka.jandova28@posta.example | 661 055 866 |  |  | Přípravka\n10: 8 | Hájek | Kamil | 1989-09-18 | kamil.hajek27@posta.example | 740 293 088 |  |  | Starší žactvo\n11: 9 | Zemanová | Daniela | 2006-04-21 | daniela.zemanova36@posta.example | 623 087 396 |  |  | Starší žactvo\n12: 10 | Jandová | Barbora | 1974-09-03 | barbora.jandova24@posta.example | 619 881 154 |  |  | Starší žactvo\n13: 11 | Horáková | Blanka | 1995-09-23 | blanka.horakova16@posta.example | 762 144 827 |  |  | Přípravka\n14: 12 | Šindelář | Zdeněk | 2017-06-08 | zdenek.sindelar19@posta.example | 637 660 830 | Anežka Šindelářová | 669 330 847 | Přípravka",
+  "answer": {
+    "header_rows": [
+      2
+    ],
+    "columns": [
+      {
+        "column": 0,
+        "field": null
+      },
+      {
+        "column": 1,
+        "field": "member.last_name"
+      },
+      {
+        "column": 2,
+        "field": "member.first_name"
+      },
+      {
+        "column": 3,
+        "field": "member.birth_date"
+      },
+      {
+        "column": 4,
+        "field": "member.email"
+      },
+      {
+        "column": 5,
+        "field": "member.phone"
+      },
+      {
+        "column": 6,
+        "field": "member.guardian_name"
+      },
+      {
+        "column": 7,
+        "field": "member.guardian_phone"
+      },
+      {
+        "column": 8,
+        "field": "enrolment.team"
+      }
+    ],
+    "team_from_name": false
+  }
+}

@@ -1,0 +1,831 @@
+{
+  "model": "claude-sonnet-5-6",
+  "task": "These are all rows of a sports club's files, one per line as \"file|table|row: cell | cell\".\nReturn the final tables.\nmembers: every person once. id: any unique text. fields, only those you know: first_name, last_name,\nbirth_date (2014-04-03), email (lower case), phone (+420777123456), guardian_name, guardian_phone.\nteams: the person's teams. rows: the \"file|table|row\" of every line about this person.\npayments: one per payment line. member: the id of the member it is for, not the payer. paid_on (2014-04-03).\namount: whole haléře. row: the line's \"file|table|row\".",
+  "text": "Atletika - docházka září.xlsx|Přípravka|1: Středeční tréninky     /     září 2026 |  |  |  |  |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|2: Křestní | Příjmení | Datum nar. | Mobil závodníka | Mobil rodiče | 2. 9. | 9. 9. | 16. 9. | 23. 9.\nAtletika - docházka září.xlsx|Přípravka|3: Tea | Slunická | 07.11.2015 |  | 000 309 815 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|4: Vít | Hruškolán | 11.09.2017 |  | 000 127 403 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|5: Tobiáš | Křivoháj | 19.01.2016 |  | 000 590 442 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|6: Řehoř | Mědil | 30.03.2018 |  | 000 731 942 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|7: Mikuláš | Orlovřes | 17.06.2018 |  | 000 228 539 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|8: Jonáš | Ryboklas | 06.12.2017 |  | 000 628 115 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|9: Kamila | Šerokvětová | 21.05.2016 |  | 000 384 617 |  |  |  | \nAtletika - docházka září.xlsx|Přípravka|10: Olga | Větrošilová | 25.08.2019 |  | 000 635 418 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|1: Středeční tréninky     /     září 2026 |  |  |  |  |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|2: Křestní | Příjmení | Datum nar. | Mobil závodníka | Mobil rodiče | 2. 9. | 9. 9. | 16. 9. | 23. 9.\nAtletika - docházka září.xlsx|Žactvo|3: Sára | Lískobrodská | 03.04.2014 |  | 000 843 259 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|4: Oskar | Březomil | 05.06.2011 | 000 713 683 | 000 481 257 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|5: Matěj | Kamenorád | 18.05.2014 |  | 000 921 784 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|6: Natan | Stříbroň | 29.02.2012 |  | 000 186 202 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|7: Eliška | Prutíková | 23.01.2013 | 000 385 627 | 000 278 346 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|8: Prokop | Šerokvět | 28.10.2013 |  | 000 384 617 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|9: Lada | Soumrková | 14.07.2012 | 000 209 746 | 000 487 931 |  |  |  | \nAtletika - docházka září.xlsx|Žactvo|10: Marika | Bělolipská | 18.09.2012 | 000 649 208 | 000 438 704 |  |  |  | \nAtletika - docházka září.xlsx|Dorost|1: Středeční tréninky     /     září 2026 |  |  |  |  |  |  |  | \nAtletika - docházka září.xlsx|Dorost|2: Křestní | Příjmení | Datum nar. | Mobil závodníka | Mobil rodiče | 2. 9. | 9. 9. | 16. 9. | 23. 9.\nAtletika - docházka září.xlsx|Dorost|3: Vilém | Chladobřeh | 04.02.2008 | 000 286 930 |  |  |  |  | \nAtletika - docházka září.xlsx|Dorost|4: Bohdan | Jasnobuk | 26.11.2008 | 000 608 924 |  |  |  |  | \nAtletika - docházka září.xlsx|Dorost|5: Rozálie | Hájopískov | 15.03.2010 | 000 521 804 | 000 415 640 |  |  |  | \nAtletika - docházka září.xlsx|Dorost|6: Ivona | Krůpějová | 13.11.2009 | 000 301 474 | 000 307 618 |  |  |  | \nAtletika - docházka září.xlsx|Dorost|7: Robin | Zelenopruh | 09.10.2009 | 000 358 119 | 000 584 817 |  |  |  | \nEvidence členů 2026.xlsx|Členové|1: TJ Větroluhy nad Rosnicí   /   Kniha členů |  |  |  |  |  |  | \nEvidence členů 2026.xlsx|Členové|2: Stav k 31. 8. 2026     •     interní výtisk pro výbor |  |  |  |  |  |  | \nEvidence členů 2026.xlsx|Členové|4: Příjmení | Jméno | Narozen/a | Hlavní skupina | E-mail | Mobil | Zákonný zástupce | Tel. zástupce\nEvidence členů 2026.xlsx|Členové|5: Šerokvětová | Kamila | 2016-05-21 | Přípravka |  |  | Jitka Šerokvětová | +420 000 384 617\nEvidence členů 2026.xlsx|Členové|6: Ryboklas | Jonáš | 2017-12-06 | Přípravka |  |  | Viola Ryboklasová | +420 000 628 115\nEvidence členů 2026.xlsx|Členové|7: Mědil | Řehoř | 2018-03-30 | Přípravka |  |  | Miloš Mědil | +420 000 731 942\nEvidence členů 2026.xlsx|Členové|8: Slunická | Tea | 2015-11-07 | Přípravka |  |  | Dita Slunická | +420 000 309 815\nEvidence členů 2026.xlsx|Členové|9: Křivoháj | Tobiáš | 2016-01-19 | Přípravka |  |  | Pavel Křivoháj | +420 000 590 442\nEvidence členů 2026.xlsx|Členové|10: Větrošilová | Olga | 2019-08-25 | Přípravka |  |  | Martin Větrošil | +420 000 635 418\nEvidence členů 2026.xlsx|Členové|11: Hruškolán | Vít | 2017-09-11 | Přípravka |  |  | Zita Hruškolánová | +420 000 127 403\nEvidence členů 2026.xlsx|Členové|12: Lískobrodská | Sára | 2014-04-03 | Žactvo |  |  | Igor Lískobrodský | +420 000 843 259\nEvidence členů 2026.xlsx|Členové|13: Šerokvět | Prokop | 2013-10-28 | Žactvo |  |  | Jitka Šerokvětová | +420 000 384 617\nEvidence členů 2026.xlsx|Členové|14: Soumrková | Lada | 2012-07-14 | Žactvo |  | +420 000 209 746 | Eva Soumrková | +420 000 487 931\nEvidence členů 2026.xlsx|Členové|15: Březomil | Oskar | 2011-06-05 | Žactvo |  | +420 000 713 683 | Adam Březomil | +420 000 481 257\nEvidence členů 2026.xlsx|Členové|16: Kamenorád | Matěj | 2014-05-08 | Žactvo |  |  | Hana Kamenorádová | +420 000 921 784\nEvidence členů 2026.xlsx|Členové|17: Prutíková | Eliška | 2013-01-23 | Žactvo |  | +420 000 385 627 | Dan Prutík | +420 000 278 346\nEvidence členů 2026.xlsx|Členové|18: Stříbroň | Natan | 2012-02-29 | Žactvo |  |  | Ema Stříbroňová | +420 000 186 202\nEvidence členů 2026.xlsx|Členové|19: Krůpějová | Ivona | 2009-11-13 | Dorost | IV.KR@PISMENKA.EXAMPLE | +420 000 301 474 | Jan Krůpěj | +420 000 307 618\nEvidence členů 2026.xlsx|Členové|20: Příjmení | Jméno | Narozen/a | Hlavní skupina | E-mail | Mobil | Zákonný zástupce | Tel. zástupce\nEvidence členů 2026.xlsx|Členové|21: Zelenopruh | Robin | 2009-10-09 | Dorost | robin.z@dopis.example | +420 000 358 119 | Ota Zelenopruh | +420 000 584 817\nEvidence členů 2026.xlsx|Členové|22: Hájopísková | Rozálie | 2010-03-15 | Dorost | ROZALIE.H@POSTAK.EXAMPLE | +420 000 521 804 | Ada Hájopísková | +420 000 415 640\nEvidence členů 2026.xlsx|Členové|23: Chladobřeh | Vilém | 2008-02-04 | Dorost | v.chladobreh@dopis.example | +420 000 286 930 |  | \nEvidence členů 2026.xlsx|Členové|24: Vrboklasová | Vanda | 1983-05-17 | Orientační běh | VRBA.V@SCHRANKA.EXAMPLE | +420 000 478 317 |  | \nEvidence členů 2026.xlsx|Členové|25: Modřínský | Radek | 1976-06-16 | Orientační běh | radek.m@pismenka.example | +420 000 381 264 |  | \nEvidence členů 2026.xlsx|Členové|26: Šípkohorská | Alžběta | 1998-12-24 | Orientační běh | BETKA.S@SCHRANKA.EXAMPLE | +420 000 192 543 |  | \nEvidence členů 2026.xlsx|Členové|27: Stráňovec | Čeněk | 2001-08-14 | Orientační běh | cenek.s@dopis.example | +420 000 736 920 |  | \nEvidence členů 2026.xlsx|Členové|28: Smoloborská | Květa | 1991-04-22 | Orientační běh | kvtea.s@postak.example | +420 000 325 781 |  | \nEvidence členů 2026.xlsx|Členové|29: Mlýnopád | Oldřich | 1930-01-12 | Kondiční cvičení |  | +420 000 460 193 |  | \nEvidence členů 2026.xlsx|Členové|30: Trnobílá | Zora | 1944-10-17 | Kondiční cvičení |  | +420 000 529 706 |  | \nEvidence členů 2026.xlsx|Členové|31: Větrošilová | Olga | 1952-03-04 | Kondiční cvičení | olga.v@dopis.example | +420 000 254 893 |  | \nEvidence členů 2026.xlsx|Členové|32: Duboluh | Drahomír | 1982-09-27 | Kondiční cvičení | DRAHA.D@SCHRANKA.EXAMPLE | +420 000 394 172 |  | \nEvidence členů 2026.xlsx|Členové|33: Křídobílá | Soňa | 1973-02-11 | Kondiční cvičení | sona.k@dopis.example | +420 000 394 062 |  | \nEvidence členů 2026.xlsx|Členové|34: Potočánek | Jáchym | 2022-05-09 | Rodiče a děti |  |  | Anna Potočánková | +420 000 465 012\nEvidence členů 2026.xlsx|Členové|35: Ticholánová | Magdaléna | 2021-08-20 | Rodiče a děti |  |  | Radim Ticholán | +420 000 889 041\norientak_kontakty.csv|csv|1: Jméno (příjmení první) | Nar. | E-mail | Oddíl\norientak_kontakty.csv|csv|2: Bělolipská, Marika | 18.9.2012 | +420 000 649 208 | Orientační běh\norientak_kontakty.csv|csv|3: Chladobřeh, Vilém | 4.2.2008 | 000 286 930 | Orientační běh\norientak_kontakty.csv|csv|4: Duboluh, Drahomír | 27.9.1982 | +420 000 394 172 | Orientační běh\norientak_kontakty.csv|csv|5: Ostrolístek, Štěpán | 15.1.2004 | +420 000 874 311 | Orientační běh\norientak_kontakty.csv|csv|6: Křemelík, Ivo | 2.11.1969 | 000 157 392 | Orientační běh\norientak_kontakty.csv|csv|7: Modřínský, Radek | 16.6.1976 | +420 000 381 264 | Orientační běh\norientak_kontakty.csv|csv|8: Prutíková, Eliška | 23.1.2013 | +420 000 385 627 | Orientační běh\norientak_kontakty.csv|csv|9: Soumrková, Lada | 14.7.2012 | 000 209 764 | Orientační běh\norientak_kontakty.csv|csv|10: Stráňovec, Čeněk | 14.8.2001 | +420 000 736 920 | Orientační běh\norientak_kontakty.csv|csv|11: Smoloborská, Květa | 22.4.1991 | +420 000 325 781 | Orientační běh\norientak_kontakty.csv|csv|12: Šípkohorská, Alžběta | 24.12.1998 | 000 192 543 | Orientační běh\norientak_kontakty.csv|csv|13: Vrboklasová, Vanda | 17.5.1983 | +420 000 478 317 | Orientační běh\norientak_kontakty.csv|csv|14: Jeřabinková, Janína | 20.7.1993 | +420 000 603 972 | Orientační běh\norientak_kontakty.csv|csv|15: Zelenopruh, Robin | 9.10.2009 | 000 358 119 | Orientační běh\nPřihlášky do oddílů.pdf|page 1|p1: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 1|p1: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 1|p1: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 1|p1: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 1|p1: Jméno a příjmení Jonáš Ryboklas\nPřihlášky do oddílů.pdf|page 1|p1: Datum narození 06. 12. 2017\nPřihlášky do oddílů.pdf|page 1|p1: Oddíl nebo skupina Přípravka\nPřihlášky do oddílů.pdf|page 1|p1: E-mail člena\nPřihlášky do oddílů.pdf|page 1|p1: Telefon člena\nPřihlášky do oddílů.pdf|page 1|p1: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 1|p1: Jméno zástupce Viola Ryboklasová\nPřihlášky do oddílů.pdf|page 1|p1: Telefon zástupce +420 000 628 115\nPřihlášky do oddílů.pdf|page 1|p1: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 1|p1: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 1|p1: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 1|p1: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 1|p1: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 2|p2: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 2|p2: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 2|p2: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 2|p2: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 2|p2: Jméno a příjmení Matěj Kamenorád\nPřihlášky do oddílů.pdf|page 2|p2: Datum narození 18. 05. 2014\nPřihlášky do oddílů.pdf|page 2|p2: Oddíl nebo skupina Žactvo\nPřihlášky do oddílů.pdf|page 2|p2: E-mail člena\nPřihlášky do oddílů.pdf|page 2|p2: Telefon člena\nPřihlášky do oddílů.pdf|page 2|p2: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 2|p2: Jméno zástupce Hana Kamenorádová\nPřihlášky do oddílů.pdf|page 2|p2: Telefon zástupce +420 000 921 784\nPřihlášky do oddílů.pdf|page 2|p2: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 2|p2: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 2|p2: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 2|p2: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 2|p2: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 3|p3: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 3|p3: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 3|p3: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 3|p3: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 3|p3: Jméno a příjmení Květa Smoloborská\nPřihlášky do oddílů.pdf|page 3|p3: Datum narození 22. 04. 1991\nPřihlášky do oddílů.pdf|page 3|p3: Oddíl nebo skupina Orientační běh\nPřihlášky do oddílů.pdf|page 3|p3: E-mail člena kveta.s@postak.example\nPřihlášky do oddílů.pdf|page 3|p3: Telefon člena +420 000 325 781\nPřihlášky do oddílů.pdf|page 3|p3: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 3|p3: Jméno zástupce\nPřihlášky do oddílů.pdf|page 3|p3: Telefon zástupce\nPřihlášky do oddílů.pdf|page 3|p3: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 3|p3: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 3|p3: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 3|p3: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 3|p3: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 4|p4: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 4|p4: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 4|p4: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 4|p4: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 4|p4: Jméno a příjmení Mikuláš Orlovřes\nPřihlášky do oddílů.pdf|page 4|p4: Datum narození 17. 06. 2018\nPřihlášky do oddílů.pdf|page 4|p4: Oddíl nebo skupina Přípravka\nPřihlášky do oddílů.pdf|page 4|p4: E-mail člena\nPřihlášky do oddílů.pdf|page 4|p4: Telefon člena\nPřihlášky do oddílů.pdf|page 4|p4: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 4|p4: Jméno zástupce Leona Orlovřesová\nPřihlášky do oddílů.pdf|page 4|p4: Telefon zástupce +420 000 228 539\nPřihlášky do oddílů.pdf|page 4|p4: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 4|p4: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 4|p4: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 4|p4: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 4|p4: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 5|p5: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 5|p5: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 5|p5: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 5|p5: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 5|p5: Jméno a příjmení Marika Bělolipská\nPřihlášky do oddílů.pdf|page 5|p5: Datum narození 18. 09. 2012\nPřihlášky do oddílů.pdf|page 5|p5: Oddíl nebo skupina Žactvo\nPřihlášky do oddílů.pdf|page 5|p5: E-mail člena\nPřihlášky do oddílů.pdf|page 5|p5: Telefon člena +420 000 649 208\nPřihlášky do oddílů.pdf|page 5|p5: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 5|p5: Jméno zástupce Jan Bělolipský\nPřihlášky do oddílů.pdf|page 5|p5: Telefon zástupce +420 000 438 704\nPřihlášky do oddílů.pdf|page 5|p5: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 5|p5: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 5|p5: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 5|p5: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 5|p5: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 6|p6: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 6|p6: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 6|p6: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 6|p6: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 6|p6: Jméno a příjmení Amálie Rokytoluská\nPřihlášky do oddílů.pdf|page 6|p6: Datum narození 01. 02. 2022\nPřihlášky do oddílů.pdf|page 6|p6: Oddíl nebo skupina Rodiče a děti\nPřihlášky do oddílů.pdf|page 6|p6: E-mail člena\nPřihlášky do oddílů.pdf|page 6|p6: Telefon člena\nPřihlášky do oddílů.pdf|page 6|p6: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 6|p6: Jméno zástupce Fany Rokytoluská\nPřihlášky do oddílů.pdf|page 6|p6: Telefon zástupce +420 000 925 174\nPřihlášky do oddílů.pdf|page 6|p6: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 6|p6: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 6|p6: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 6|p6: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 6|p6: Podpis se doplňuje na výtisku při první návštěvě.\nPřihlášky do oddílů.pdf|page 7|p7: TJ Větroluhy nad Rosnicí\nPřihlášky do oddílů.pdf|page 7|p7: Přihláška do oddílu\nPřihlášky do oddílů.pdf|page 7|p7: Sportovní rok 2026 / stejnopis pro evidenci\nPřihlášky do oddílů.pdf|page 7|p7: 01 ÚDAJE ČLENA\nPřihlášky do oddílů.pdf|page 7|p7: Jméno a příjmení Luděk Hvozdopal\nPřihlášky do oddílů.pdf|page 7|p7: Datum narození 23. 06. 1960\nPřihlášky do oddílů.pdf|page 7|p7: Oddíl nebo skupina Kondiční cvičení\nPřihlášky do oddílů.pdf|page 7|p7: E-mail člena l.hvozdopal@postak.example\nPřihlášky do oddílů.pdf|page 7|p7: Telefon člena +420 000 682 497\nPřihlášky do oddílů.pdf|page 7|p7: 02 ZÁKONNÝ ZÁSTUPCE\nPřihlášky do oddílů.pdf|page 7|p7: Jméno zástupce\nPřihlášky do oddílů.pdf|page 7|p7: Telefon zástupce\nPřihlášky do oddílů.pdf|page 7|p7: 03 PROHLÁŠENÍ\nPřihlášky do oddílů.pdf|page 7|p7: Žádám o přijetí do uvedeného oddílu. Potvrzuji správnost údajů\nPřihlášky do oddílů.pdf|page 7|p7: a zavazuji se oznámit výboru případné změny.\nPřihlášky do oddílů.pdf|page 7|p7: Podpis člena nebo zákonného zástupce\nPřihlášky do oddílů.pdf|page 7|p7: Podpis se doplňuje na výtisku při první návštěvě.\nUhrazené příspěvky.xlsx|Příjmy|1: Členské příspěvky  /  2026 |  |  | \nUhrazené příspěvky.xlsx|Příjmy|2: Banka a pokladna   •   jen uhrazené položky |  |  | \nUhrazené příspěvky.xlsx|Příjmy|3: Plátce | Přijato dne | Částka v Kč | Pozn.\nUhrazené příspěvky.xlsx|Příjmy|4: Kamila Šerokvětová | 15/01/2026 | 1200 | \nUhrazené příspěvky.xlsx|Příjmy|5: Viola Ryboklasová | 19/01/2026 | 1200 | za syna\nUhrazené příspěvky.xlsx|Příjmy|6: Sára Lískobrodská | 04/02/2026 | 1450 | \nUhrazené příspěvky.xlsx|Příjmy|7: Prokop Šerokvět | 16/02/2026 | 1150 | sourozenecká sleva\nUhrazené příspěvky.xlsx|Příjmy|8: Lada Soumrková | 21/02/2026 | 1750 | \nUhrazené příspěvky.xlsx|Příjmy|9: Matěj Kamenorád | 05/03/2026 | 1450 | \nUhrazené příspěvky.xlsx|Příjmy|10: Ivona Krůpějová | 18/03/2026 | 1600 | \nUhrazené příspěvky.xlsx|Příjmy|11: Vilém Chladobřeh | 23/03/2026 | 1900 | \nUhrazené příspěvky.xlsx|Příjmy|12: Vanda Vrboklasová | 03/04/2026 | 600 | první splátka\nUhrazené příspěvky.xlsx|Příjmy|13: Radek Modřínský | 14/04/2026 | 1200 | \nUhrazené příspěvky.xlsx|Příjmy|14: Alžběta Šípkohorská | 28/04/2026 | 1200 | \nUhrazené příspěvky.xlsx|Příjmy|15: Květa Smoloborská | 06/05/2026 | 1200 | \nUhrazené příspěvky.xlsx|Příjmy|16: Oldřich Mlýnopád | 05/19/2026 | 450 | \nUhrazené příspěvky.xlsx|Příjmy|17: Zora Trnobílá | 05/26/2026 | 450 | \nUhrazené příspěvky.xlsx|Příjmy|18: Drahomír Duboluh | 06/02/2026 | 1050 | \nUhrazené příspěvky.xlsx|Příjmy|19: Soňa Křídobílá | 06/17/2026 | 750 | \nUhrazené příspěvky.xlsx|Příjmy|20: Jáchym Potočánek | 07/21/2026 | 850 | \nUhrazené příspěvky.xlsx|Příjmy|21: Magdaléna Ticholánová | 08/03/2026 | 850 | \nUhrazené příspěvky.xlsx|Příjmy|22: Vanda Vrboklasová | 08/26/2026 | 600 | doplatek\nUhrazené příspěvky.xlsx|Příjmy|23: Mikuláš Orlovřes | 09/02/2026 | 600 | půl roku\nUhrazené příspěvky.xlsx|Příjmy|24: Marika Bělolipská | 09/16/2026 | 875 | \nUhrazené příspěvky.xlsx|Příjmy|25: Janína Jeřabinková | 09/23/2026 | 600 | \nUhrazené příspěvky.xlsx|Příjmy|26: Amálie Rokytoluská | 10/07/2026 | 425 | \nUhrazené příspěvky.xlsx|Příjmy|27: Luděk Hvozdopal | 10/20/2026 | 375 | ",
+  "answer": {
+    "members": [
+      {
+        "id": "m1",
+        "fields": {
+          "first_name": "Tea",
+          "last_name": "Slunická",
+          "birth_date": "2015-11-07",
+          "guardian_name": "Dita Slunická",
+          "guardian_phone": "+420000309815"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|3",
+          "Evidence členů 2026.xlsx|Členové|8"
+        ]
+      },
+      {
+        "id": "m2",
+        "fields": {
+          "first_name": "Vít",
+          "last_name": "Hruškolán",
+          "birth_date": "2017-09-11",
+          "guardian_name": "Zita Hruškolánová",
+          "guardian_phone": "+420000127403"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|4",
+          "Evidence členů 2026.xlsx|Členové|11"
+        ]
+      },
+      {
+        "id": "m3",
+        "fields": {
+          "first_name": "Tobiáš",
+          "last_name": "Křivoháj",
+          "birth_date": "2016-01-19",
+          "guardian_name": "Pavel Křivoháj",
+          "guardian_phone": "+420000590442"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|5",
+          "Evidence členů 2026.xlsx|Členové|9"
+        ]
+      },
+      {
+        "id": "m4",
+        "fields": {
+          "first_name": "Řehoř",
+          "last_name": "Mědil",
+          "birth_date": "2018-03-30",
+          "guardian_name": "Miloš Mědil",
+          "guardian_phone": "+420000731942"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|6",
+          "Evidence členů 2026.xlsx|Členové|7"
+        ]
+      },
+      {
+        "id": "m5",
+        "fields": {
+          "first_name": "Mikuláš",
+          "last_name": "Orlovřes",
+          "birth_date": "2018-06-17",
+          "guardian_name": "Leona Orlovřesová",
+          "guardian_phone": "+420000228539"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|7",
+          "Přihlášky do oddílů.pdf|page 4|p4",
+          "Uhrazené příspěvky.xlsx|Příjmy|23"
+        ]
+      },
+      {
+        "id": "m6",
+        "fields": {
+          "first_name": "Jonáš",
+          "last_name": "Ryboklas",
+          "birth_date": "2017-12-06",
+          "guardian_name": "Viola Ryboklasová",
+          "guardian_phone": "+420000628115"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|8",
+          "Evidence členů 2026.xlsx|Členové|6",
+          "Přihlášky do oddílů.pdf|page 1|p1",
+          "Uhrazené příspěvky.xlsx|Příjmy|5"
+        ]
+      },
+      {
+        "id": "m7",
+        "fields": {
+          "first_name": "Kamila",
+          "last_name": "Šerokvětová",
+          "birth_date": "2016-05-21",
+          "guardian_name": "Jitka Šerokvětová",
+          "guardian_phone": "+420000384617"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|9",
+          "Evidence členů 2026.xlsx|Členové|5",
+          "Uhrazené příspěvky.xlsx|Příjmy|4"
+        ]
+      },
+      {
+        "id": "m8",
+        "fields": {
+          "first_name": "Olga",
+          "last_name": "Větrošilová",
+          "birth_date": "2019-08-25",
+          "guardian_name": "Martin Větrošil",
+          "guardian_phone": "+420000635418"
+        },
+        "teams": [
+          "Přípravka"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Přípravka|10",
+          "Evidence členů 2026.xlsx|Členové|10"
+        ]
+      },
+      {
+        "id": "m9",
+        "fields": {
+          "first_name": "Sára",
+          "last_name": "Lískobrodská",
+          "birth_date": "2014-04-03",
+          "guardian_name": "Igor Lískobrodský",
+          "guardian_phone": "+420000843259"
+        },
+        "teams": [
+          "Žactvo"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|3",
+          "Evidence členů 2026.xlsx|Členové|12",
+          "Uhrazené příspěvky.xlsx|Příjmy|6"
+        ]
+      },
+      {
+        "id": "m10",
+        "fields": {
+          "first_name": "Oskar",
+          "last_name": "Březomil",
+          "birth_date": "2011-06-05",
+          "phone": "+420000713683",
+          "guardian_name": "Adam Březomil",
+          "guardian_phone": "+420000481257"
+        },
+        "teams": [
+          "Žactvo"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|4",
+          "Evidence členů 2026.xlsx|Členové|15"
+        ]
+      },
+      {
+        "id": "m11",
+        "fields": {
+          "first_name": "Matěj",
+          "last_name": "Kamenorád",
+          "birth_date": "2014-05-18",
+          "guardian_name": "Hana Kamenorádová",
+          "guardian_phone": "+420000921784"
+        },
+        "teams": [
+          "Žactvo"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|5",
+          "Evidence členů 2026.xlsx|Členové|16",
+          "Přihlášky do oddílů.pdf|page 2|p2",
+          "Uhrazené příspěvky.xlsx|Příjmy|9"
+        ]
+      },
+      {
+        "id": "m12",
+        "fields": {
+          "first_name": "Natan",
+          "last_name": "Stříbroň",
+          "birth_date": "2012-02-29",
+          "guardian_name": "Ema Stříbroňová",
+          "guardian_phone": "+420000186202"
+        },
+        "teams": [
+          "Žactvo"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|6",
+          "Evidence členů 2026.xlsx|Členové|18"
+        ]
+      },
+      {
+        "id": "m13",
+        "fields": {
+          "first_name": "Eliška",
+          "last_name": "Prutíková",
+          "birth_date": "2013-01-23",
+          "phone": "+420000385627",
+          "guardian_name": "Dan Prutík",
+          "guardian_phone": "+420000278346"
+        },
+        "teams": [
+          "Žactvo",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|7",
+          "Evidence členů 2026.xlsx|Členové|17",
+          "orientak_kontakty.csv|csv|8"
+        ]
+      },
+      {
+        "id": "m14",
+        "fields": {
+          "first_name": "Prokop",
+          "last_name": "Šerokvět",
+          "birth_date": "2013-10-28",
+          "guardian_name": "Jitka Šerokvětová",
+          "guardian_phone": "+420000384617"
+        },
+        "teams": [
+          "Žactvo"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|8",
+          "Evidence členů 2026.xlsx|Členové|13",
+          "Uhrazené příspěvky.xlsx|Příjmy|7"
+        ]
+      },
+      {
+        "id": "m15",
+        "fields": {
+          "first_name": "Lada",
+          "last_name": "Soumrková",
+          "birth_date": "2012-07-14",
+          "phone": "+420000209746",
+          "guardian_name": "Eva Soumrková",
+          "guardian_phone": "+420000487931"
+        },
+        "teams": [
+          "Žactvo",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|9",
+          "Evidence členů 2026.xlsx|Členové|14",
+          "orientak_kontakty.csv|csv|9",
+          "Uhrazené příspěvky.xlsx|Příjmy|8"
+        ]
+      },
+      {
+        "id": "m16",
+        "fields": {
+          "first_name": "Marika",
+          "last_name": "Bělolipská",
+          "birth_date": "2012-09-18",
+          "phone": "+420000649208",
+          "guardian_name": "Jan Bělolipský",
+          "guardian_phone": "+420000438704"
+        },
+        "teams": [
+          "Žactvo",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Žactvo|10",
+          "orientak_kontakty.csv|csv|2",
+          "Přihlášky do oddílů.pdf|page 5|p5",
+          "Uhrazené příspěvky.xlsx|Příjmy|24"
+        ]
+      },
+      {
+        "id": "m17",
+        "fields": {
+          "first_name": "Vilém",
+          "last_name": "Chladobřeh",
+          "birth_date": "2008-02-04",
+          "email": "v.chladobreh@dopis.example",
+          "phone": "+420000286930"
+        },
+        "teams": [
+          "Dorost",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Dorost|3",
+          "Evidence členů 2026.xlsx|Členové|23",
+          "orientak_kontakty.csv|csv|3",
+          "Uhrazené příspěvky.xlsx|Příjmy|11"
+        ]
+      },
+      {
+        "id": "m18",
+        "fields": {
+          "first_name": "Bohdan",
+          "last_name": "Jasnobuk",
+          "birth_date": "2008-11-26",
+          "phone": "+420000608924"
+        },
+        "teams": [
+          "Dorost"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Dorost|4"
+        ]
+      },
+      {
+        "id": "m19",
+        "fields": {
+          "first_name": "Rozálie",
+          "last_name": "Hájopísková",
+          "birth_date": "2010-03-15",
+          "email": "rozalie.h@postak.example",
+          "phone": "+420000521804",
+          "guardian_name": "Ada Hájopísková",
+          "guardian_phone": "+420000415640"
+        },
+        "teams": [
+          "Dorost"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Dorost|5",
+          "Evidence členů 2026.xlsx|Členové|22"
+        ]
+      },
+      {
+        "id": "m20",
+        "fields": {
+          "first_name": "Ivona",
+          "last_name": "Krůpějová",
+          "birth_date": "2009-11-13",
+          "email": "iv.kr@pismenka.example",
+          "phone": "+420000301474",
+          "guardian_name": "Jan Krůpěj",
+          "guardian_phone": "+420000307618"
+        },
+        "teams": [
+          "Dorost"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Dorost|6",
+          "Evidence členů 2026.xlsx|Členové|19",
+          "Uhrazené příspěvky.xlsx|Příjmy|10"
+        ]
+      },
+      {
+        "id": "m21",
+        "fields": {
+          "first_name": "Robin",
+          "last_name": "Zelenopruh",
+          "birth_date": "2009-10-09",
+          "email": "robin.z@dopis.example",
+          "phone": "+420000358119",
+          "guardian_name": "Ota Zelenopruh",
+          "guardian_phone": "+420000584817"
+        },
+        "teams": [
+          "Dorost",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Atletika - docházka září.xlsx|Dorost|7",
+          "Evidence členů 2026.xlsx|Členové|21",
+          "orientak_kontakty.csv|csv|15"
+        ]
+      },
+      {
+        "id": "m22",
+        "fields": {
+          "first_name": "Vanda",
+          "last_name": "Vrboklasová",
+          "birth_date": "1983-05-17",
+          "email": "vrba.v@schranka.example",
+          "phone": "+420000478317"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|24",
+          "orientak_kontakty.csv|csv|13",
+          "Uhrazené příspěvky.xlsx|Příjmy|12",
+          "Uhrazené příspěvky.xlsx|Příjmy|22"
+        ]
+      },
+      {
+        "id": "m23",
+        "fields": {
+          "first_name": "Radek",
+          "last_name": "Modřínský",
+          "birth_date": "1976-06-16",
+          "email": "radek.m@pismenka.example",
+          "phone": "+420000381264"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|25",
+          "orientak_kontakty.csv|csv|7",
+          "Uhrazené příspěvky.xlsx|Příjmy|13"
+        ]
+      },
+      {
+        "id": "m24",
+        "fields": {
+          "first_name": "Alžběta",
+          "last_name": "Šípkohorská",
+          "birth_date": "1998-12-24",
+          "email": "betka.s@schranka.example",
+          "phone": "+420000192543"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|26",
+          "orientak_kontakty.csv|csv|12",
+          "Uhrazené příspěvky.xlsx|Příjmy|14"
+        ]
+      },
+      {
+        "id": "m25",
+        "fields": {
+          "first_name": "Čeněk",
+          "last_name": "Stráňovec",
+          "birth_date": "2001-08-14",
+          "email": "cenek.s@dopis.example",
+          "phone": "+420000736920"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|27",
+          "orientak_kontakty.csv|csv|10"
+        ]
+      },
+      {
+        "id": "m26",
+        "fields": {
+          "first_name": "Květa",
+          "last_name": "Smoloborská",
+          "birth_date": "1991-04-22",
+          "email": "kveta.s@postak.example",
+          "phone": "+420000325781"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|28",
+          "orientak_kontakty.csv|csv|11",
+          "Přihlášky do oddílů.pdf|page 3|p3",
+          "Uhrazené příspěvky.xlsx|Příjmy|15"
+        ]
+      },
+      {
+        "id": "m27",
+        "fields": {
+          "first_name": "Oldřich",
+          "last_name": "Mlýnopád",
+          "birth_date": "1930-01-12",
+          "phone": "+420000460193"
+        },
+        "teams": [
+          "Kondiční cvičení"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|29",
+          "Uhrazené příspěvky.xlsx|Příjmy|16"
+        ]
+      },
+      {
+        "id": "m28",
+        "fields": {
+          "first_name": "Zora",
+          "last_name": "Trnobílá",
+          "birth_date": "1944-10-17",
+          "phone": "+420000529706"
+        },
+        "teams": [
+          "Kondiční cvičení"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|30",
+          "Uhrazené příspěvky.xlsx|Příjmy|17"
+        ]
+      },
+      {
+        "id": "m29",
+        "fields": {
+          "first_name": "Olga",
+          "last_name": "Větrošilová",
+          "birth_date": "1952-03-04",
+          "email": "olga.v@dopis.example",
+          "phone": "+420000254893"
+        },
+        "teams": [
+          "Kondiční cvičení"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|31"
+        ]
+      },
+      {
+        "id": "m30",
+        "fields": {
+          "first_name": "Drahomír",
+          "last_name": "Duboluh",
+          "birth_date": "1982-09-27",
+          "email": "draha.d@schranka.example",
+          "phone": "+420000394172"
+        },
+        "teams": [
+          "Kondiční cvičení",
+          "Orientační běh"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|32",
+          "orientak_kontakty.csv|csv|4",
+          "Uhrazené příspěvky.xlsx|Příjmy|18"
+        ]
+      },
+      {
+        "id": "m31",
+        "fields": {
+          "first_name": "Soňa",
+          "last_name": "Křídobílá",
+          "birth_date": "1973-02-11",
+          "email": "sona.k@dopis.example",
+          "phone": "+420000394062"
+        },
+        "teams": [
+          "Kondiční cvičení"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|33",
+          "Uhrazené příspěvky.xlsx|Příjmy|19"
+        ]
+      },
+      {
+        "id": "m32",
+        "fields": {
+          "first_name": "Jáchym",
+          "last_name": "Potočánek",
+          "birth_date": "2022-05-09",
+          "guardian_name": "Anna Potočánková",
+          "guardian_phone": "+420000465012"
+        },
+        "teams": [
+          "Rodiče a děti"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|34",
+          "Uhrazené příspěvky.xlsx|Příjmy|20"
+        ]
+      },
+      {
+        "id": "m33",
+        "fields": {
+          "first_name": "Magdaléna",
+          "last_name": "Ticholánová",
+          "birth_date": "2021-08-20",
+          "guardian_name": "Radim Ticholán",
+          "guardian_phone": "+420000889041"
+        },
+        "teams": [
+          "Rodiče a děti"
+        ],
+        "rows": [
+          "Evidence členů 2026.xlsx|Členové|35",
+          "Uhrazené příspěvky.xlsx|Příjmy|21"
+        ]
+      },
+      {
+        "id": "m34",
+        "fields": {
+          "first_name": "Štěpán",
+          "last_name": "Ostrolístek",
+          "birth_date": "2004-01-15",
+          "phone": "+420000874311"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "orientak_kontakty.csv|csv|5"
+        ]
+      },
+      {
+        "id": "m35",
+        "fields": {
+          "first_name": "Ivo",
+          "last_name": "Křemelík",
+          "birth_date": "1969-11-02",
+          "phone": "+420000157392"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "orientak_kontakty.csv|csv|6"
+        ]
+      },
+      {
+        "id": "m36",
+        "fields": {
+          "first_name": "Janína",
+          "last_name": "Jeřabinková",
+          "birth_date": "1993-07-20",
+          "phone": "+420000603972"
+        },
+        "teams": [
+          "Orientační běh"
+        ],
+        "rows": [
+          "orientak_kontakty.csv|csv|14",
+          "Uhrazené příspěvky.xlsx|Příjmy|25"
+        ]
+      },
+      {
+        "id": "m37",
+        "fields": {
+          "first_name": "Amálie",
+          "last_name": "Rokytoluská",
+          "birth_date": "2022-02-01",
+          "guardian_name": "Fany Rokytoluská",
+          "guardian_phone": "+420000925174"
+        },
+        "teams": [
+          "Rodiče a děti"
+        ],
+        "rows": [
+          "Přihlášky do oddílů.pdf|page 6|p6",
+          "Uhrazené příspěvky.xlsx|Příjmy|26"
+        ]
+      },
+      {
+        "id": "m38",
+        "fields": {
+          "first_name": "Luděk",
+          "last_name": "Hvozdopal",
+          "birth_date": "1960-06-23",
+          "email": "l.hvozdopal@postak.example",
+          "phone": "+420000682497"
+        },
+        "teams": [
+          "Kondiční cvičení"
+        ],
+        "rows": [
+          "Přihlášky do oddílů.pdf|page 7|p7",
+          "Uhrazené příspěvky.xlsx|Příjmy|27"
+        ]
+      }
+    ],
+    "payments": [
+      {
+        "member": "m7",
+        "paid_on": "2026-01-15",
+        "amount": 120000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|4"
+      },
+      {
+        "member": "m6",
+        "paid_on": "2026-01-19",
+        "amount": 120000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|5"
+      },
+      {
+        "member": "m9",
+        "paid_on": "2026-02-04",
+        "amount": 145000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|6"
+      },
+      {
+        "member": "m14",
+        "paid_on": "2026-02-16",
+        "amount": 115000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|7"
+      },
+      {
+        "member": "m15",
+        "paid_on": "2026-02-21",
+        "amount": 175000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|8"
+      },
+      {
+        "member": "m11",
+        "paid_on": "2026-03-05",
+        "amount": 145000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|9"
+      },
+      {
+        "member": "m20",
+        "paid_on": "2026-03-18",
+        "amount": 160000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|10"
+      },
+      {
+        "member": "m17",
+        "paid_on": "2026-03-23",
+        "amount": 190000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|11"
+      },
+      {
+        "member": "m22",
+        "paid_on": "2026-04-03",
+        "amount": 60000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|12"
+      },
+      {
+        "member": "m23",
+        "paid_on": "2026-04-14",
+        "amount": 120000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|13"
+      },
+      {
+        "member": "m24",
+        "paid_on": "2026-04-28",
+        "amount": 120000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|14"
+      },
+      {
+        "member": "m26",
+        "paid_on": "2026-05-06",
+        "amount": 120000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|15"
+      },
+      {
+        "member": "m27",
+        "paid_on": "2026-05-19",
+        "amount": 45000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|16"
+      },
+      {
+        "member": "m28",
+        "paid_on": "2026-05-26",
+        "amount": 45000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|17"
+      },
+      {
+        "member": "m30",
+        "paid_on": "2026-06-02",
+        "amount": 105000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|18"
+      },
+      {
+        "member": "m31",
+        "paid_on": "2026-06-17",
+        "amount": 75000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|19"
+      },
+      {
+        "member": "m32",
+        "paid_on": "2026-07-21",
+        "amount": 85000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|20"
+      },
+      {
+        "member": "m33",
+        "paid_on": "2026-08-03",
+        "amount": 85000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|21"
+      },
+      {
+        "member": "m22",
+        "paid_on": "2026-08-26",
+        "amount": 60000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|22"
+      },
+      {
+        "member": "m5",
+        "paid_on": "2026-09-02",
+        "amount": 60000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|23"
+      },
+      {
+        "member": "m16",
+        "paid_on": "2026-09-16",
+        "amount": 87500,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|24"
+      },
+      {
+        "member": "m36",
+        "paid_on": "2026-09-23",
+        "amount": 60000,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|25"
+      },
+      {
+        "member": "m37",
+        "paid_on": "2026-10-07",
+        "amount": 42500,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|26"
+      },
+      {
+        "member": "m38",
+        "paid_on": "2026-10-20",
+        "amount": 37500,
+        "row": "Uhrazené příspěvky.xlsx|Příjmy|27"
+      }
+    ]
+  }
+}
