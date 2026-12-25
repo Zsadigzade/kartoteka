@@ -330,21 +330,24 @@ def _member(cards: _Cards, mine: str, pool: list[_Row], found: list[_Row]) -> _M
     variants: dict[tuple[str, str], list[_Row]] = {}
     for row in pool:
         variants.setdefault(tuple(map(fold, row.name)), []).append(row)
-    spelled = {}  # "First Last" -> (first, last, variant)
+    spelled = {}  # option id "First|Last" -> (first, last, variant); the split counts, not only the full name
     for variant, rows in variants.items():
         first, last = (_spelling([row.name[i] for row in rows]) for i in (0, 1))
-        spelled[f"{first} {last}"] = first, last, variant
-    name, name_keys = next(iter(spelled)), []
+        spelled[f"{first}|{last}"] = first, last, variant
+    split, name_keys = next(iter(spelled)), []
     if len(spelled) > 1:
-        values = {shown: (f"First name {first}, last name {last}", _proofs(variants[variant], NAMES))
-                  for shown, (first, last, variant) in spelled.items()}
-        question, name = cards.conflict(f"{mine}|name", f"Which is the first name and which the last name of {name}?",
+        name = " ".join(spelled[split][:2])
+        values = {option: (f"First name {first}, last name {last}", _proofs(variants[variant], NAMES))
+                  for option, (first, last, variant) in spelled.items()}
+        question, split = cards.conflict(f"{mine}|name", f"Which is the first name and which the last name of {name}?",
                                         f"Name of {name}", values, len(found))
-        if name is None:
+        if split is None:
             _wait(found, ANSWER)
             return None
         name_keys = [question.key]
-    member = _Member(id=mine, born=pool[0].born, variant=spelled[name][2], name=name,
+    first, last, variant = spelled[split]
+    name = f"{first} {last}"
+    member = _Member(id=mine, born=pool[0].born, variant=variant, name=name,
                      option=Option(id=mine, label=f"{name}, born {_said(pool[0].born)}",
                                    cells=_proofs(found, (*NAMES, "member.birth_date"))),
                      pool=pool, rows=list(found), names={row.key for row in found},

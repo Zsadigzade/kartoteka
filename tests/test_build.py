@@ -423,10 +423,23 @@ def test_first_and_last_name_swapped_between_sources():
     clean = assemble(clubs, {})
     [question] = clean.questions
     assert question.subject == f"{pid('Jan Novák')}|name" and clean.members == []
-    assert set(offered(question)) == {"Jan Novák", "Novák Jan"} and question.rows == 2
-    [one] = assemble(clubs, say(question, "Jan Novák")).members
+    assert set(offered(question)) == {"Jan|Novák", "Novák|Jan"} and question.rows == 2
+    [one] = assemble(clubs, say(question, "Jan|Novák")).members
     assert (one.fields["first_name"].value, one.fields["last_name"].value) == ("Jan", "Novák")
     assert len(one.fields["first_name"].proofs) == 1 and one.fields["first_name"].answers == [question.key]
+
+
+def test_two_splits_of_one_full_name_are_asked():
+    split = row(1, first="Jana", last="Nováková Svobodová", born=BORN)
+    whole = row(1, name="Jana Nováková Svobodová", born=BORN)
+    for one, other in (("a.csv", "b.csv"), ("b.csv", "a.csv")):
+        clubs = [file(one, split), file(other, whole)]
+        clean = assemble(clubs, {})
+        [question] = clean.questions
+        assert question.kind == "conflict" and clean.members == []
+        assert offered(question) == ["Jana Nováková|Svobodová", "Jana|Nováková Svobodová"]
+        [found] = assemble(clubs, say(question, "Jana|Nováková Svobodová")).members
+        assert (found.fields["first_name"].value, found.fields["last_name"].value) == ("Jana", "Nováková Svobodová")
 
 
 def test_the_date_answer_that_chose_whose_payment_it_is():
