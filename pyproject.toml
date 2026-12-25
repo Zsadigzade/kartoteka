@@ -2,6 +2,9 @@
 name = "kartoteka"
 version = "0.1.0"
 description = "Club files to three clean tables, with the source of every value"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "openpyxl==3.1.5",
@@ -13,6 +16,9 @@ dependencies = [
     "uvicorn==0.58.0",
     "python-multipart==0.0.37",
 ]
+
+[project.urls]
+Repository = "https://github.com/Zsadigzade/kartoteka"
 
 [project.scripts]
 kartoteka = "kartoteka.cli:main"
