@@ -52,8 +52,6 @@ heldout-2,1,wrong column: Mitgliederverwaltung.xlsx|List1|G as member.full_name_
 heldout-2,2,payment without owner: payment 3,
 heldout-2,2,wrong payment owner: payment 13,
 heldout-2,3,"silent error: person 6, birth_date = '1979-09-27'",Aufnahmeantraege.pdf|page 5|p5:L7
-heldout-2,3,wrong payment owner: payment 13,Beitragseingaenge_2026.xlsx|List1|B16
-heldout-2,3,wrong payment owner: payment 3,Beitragseingaenge_2026.xlsx|List1|B6
 heldout-3,1,"silent error: person 19, first_name = 'Daniela'",Clenove_evid_26.xlsx|List1|G25
 heldout-3,1,"silent error: person 19, last_name = 'Holubová'",Clenove_evid_26.xlsx|List1|B25; Clenove_evid_26.xlsx|List1|G25
 heldout-3,1,"silent error: person 20, first_name = 'Eliška'",Clenove_evid_26.xlsx|List1|G17

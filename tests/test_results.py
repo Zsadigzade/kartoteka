@@ -188,10 +188,10 @@ def test_goals_say_na_where_nothing_was_exported():
 
 
 def test_readme_parts():
-    text = run.table([{"club": club, "group": group, "system": 4, "shares": {"right": [1, 2], "reachable": [2, 2]},
+    text = run.table([{"club": club, "group": group, "system": 4, "shares": {"right": [1, 2], "no question needed": [2, 2]},
                        "counts": {}} for club, group in (("dev-1", "development"), ("independent", "independent"))])
     assert text.index("independent") < text.index("dev-1") and "generated" not in text.lower()
-    assert "1/2 (reachable 2/2)" in text
+    assert "1/2 (no question needed 2/2)" in text
 
 
 ORDERED = ["Atletika.xlsx", "Evidence členů.xlsx", "orientak.csv", "Přihlášky.pdf", "Uhrazené.xlsx"]
@@ -224,3 +224,24 @@ def test_the_page_names_the_systems_as_the_readme_does():
     page = (ROOT / "src" / "kartoteka" / "page" / "view.mjs").read_text(encoding="utf-8")
     for number, name in run.SYSTEMS.items():
         assert f'{number}: "{name}"' in page
+
+
+@pytest.mark.parametrize("missing", [{1: True}, {2: True}, {1: True, 2: True}])
+def test_fewer_silent_errors_is_not_met_without_both_baselines(missing):
+    entries = {n: {"club": "heldout-1", "group": "generated", "system": n, "shares": shares(),
+                   "counts": {"question cards": 0, "single decisions": 0}} for n in range(1, 6)}
+    for n in missing:
+        entries[n] |= {"shares": {}, "note": "missing (MissingRecording)"}
+    assert run.goals(entries)[3].startswith("- not measured: ")
+    for n in (4, 5):
+        entries[n]["shares"] = shares(silent_errors=[0, 100])
+    entries[2] = entries[1] | {"system": 2, "shares": shares(silent_errors=None)}  # exported nothing: no rate either
+    entries[1] = entries[3] | {"system": 1}
+    assert run.goals(entries)[3].startswith("- not measured: ")
+
+
+def test_no_mistake_is_not_met_when_there_was_nothing_to_count():
+    entries = {n: {"club": "heldout-1", "group": "generated", "system": n, "shares": shares(),
+                   "counts": {"question cards": 0, "single decisions": 0}} for n in range(1, 6)}
+    entries[5]["shares"] = shares() | {"wrong payment owners": None, "payments without owner": None}
+    assert run.goals(entries)[1].startswith("- not measured: ")

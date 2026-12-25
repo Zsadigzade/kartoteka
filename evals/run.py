@@ -46,8 +46,10 @@ when it is unsure.
 {START}
 {END}
 """
-REACHABLE = ("Reachable is the share that could be right before any answer, worked out from the answer key. It does "
-             "not count rows that wait because a column header is unknown, so it can be far above what is right.")
+NO_QUESTION = ('"No question needed" is counted from the answer key alone: the fields that stand undamaged and need no '
+               "answer about who somebody is. It does not check that this program can read them (it refuses a phone "
+               "with a foreign prefix, for one) and does not count rows that wait because a column header is unknown, "
+               "so it is not a share this program could reach.")
 REFUSED = "the model's answer could not be read, also on a second try"
 UNREADABLE = (ValueError, KeyError, AttributeError)  # what ClaudeCli chains to a reply it cannot read
 
@@ -120,7 +122,7 @@ def _systems(folder: Path, model) -> dict:
         clean = build(tool(), {})
         result = scored(tool(), clean, {}, clean.questions)
         if eligible := result.shares["eligible"]:
-            result.shares["reachable"] = (reachable(truth()), eligible[0])
+            result.shares["no question needed"] = (reachable(truth()), eligible[0])
         return result
 
     return {1: lambda: resolved(guessed(), first_answer), 2: one, 3: lambda: resolved(tool(), first_answer),
@@ -176,10 +178,10 @@ def goals(of: dict[int, dict]) -> list[str]:
     lines = [line(right * 100 >= 95 * all_right, "at least 95% of eligible fields right after true answers",
                   f"{right}/{all_right}", done)]
     mistakes = {name: five["shares"].get(name) for name in MISTAKES}
-    lines.append(line(not any(_rate(five, name)[0] for name in MISTAKES),
-                      "no wrong merge, split, payment owner or proof and no payment without owner after true answers",
-                      ", ".join(f"{name} {found[0] if found else 'n/a'}" for name, found in mistakes.items()),
-                      done and any(mistakes.values())))
+    clean = not any(_rate(five, name)[0] for name in MISTAKES)
+    lines.append(line(clean, "no wrong merge, split, payment owner or proof and no payment without owner after true "
+                      "answers", ", ".join(f"{name} {found[0] if found else 'n/a'}" for name, found in mistakes.items()),
+                      done and (not clean or all(mistakes.values()))))
     tool = [_rate(entry, "silent errors") for entry in (four, five)]
     exported = [entry["shares"].get("silent errors") for entry in (four, five)]
     said = ", ".join(map(_said, exported))  # n/a: nothing exported, so nothing was measured
@@ -190,8 +192,9 @@ def goals(of: dict[int, dict]) -> list[str]:
     others = {n: _rate(of[n], "silent errors") for n in (1, 2) if of[n]["shares"] and "note" not in of[n]}
     theirs = (f"system {n}: {_said(of[n]['shares'].get('silent errors') if n in others else None)}" for n in (1, 2))
     fewer = all(a * d <= c * b for a, b in tool for c, d in others.values())
+    rated = all(n in others and of[n]["shares"].get("silent errors") for n in (1, 2))  # or it cannot be met
     lines.append(line(fewer, "silent errors never more than systems 1 and 2", ", ".join([said, *theirs]),
-                      both and (all(exported) or not fewer)))
+                      both and (not fewer or all(exported) and rated)))
     cards, decisions = five["counts"].get("question cards"), five["counts"].get("single decisions")
     said = f"{cards} cards, {decisions} decisions"
     planted = five["shares"].get("planted cases asked")
@@ -219,15 +222,15 @@ def table(results: list[dict]) -> str:
                 values = entry["shares"] | entry["counts"]
                 gone = entry.get("note", "").startswith("missing")
                 cells = ["missing" if gone else _said(values.get(name)) for name in COLUMNS]
-                if reach := values.get("reachable"):
-                    cells[0] += f" (reachable {_said(reach)})"
+                if free := values.get("no question needed"):
+                    cells[0] += f" (no question needed {_said(free)})"
                 lines.append(f"| {number} {SYSTEMS[number]} | {' | '.join(cells)} |")
                 if "note" in entry:
                     notes += [f"System {number}: {entry['note']}.", ""]
             lines += ["", *notes]
             if group == "generated" and {1, 2, 4, 5} <= of.keys():
                 lines += ["Goals:", "", *goals(of), ""]
-    return "\n".join([*lines, REACHABLE, ""])
+    return "\n".join([*lines, NO_QUESTION, ""])
 
 
 def _write(path: Path, text: str) -> None:
