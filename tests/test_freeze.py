@@ -1,5 +1,6 @@
 """The held-out packs were frozen before the code they measure was written."""
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -14,6 +15,8 @@ def git(*args):
 
 
 def test_freeze():
+    if not shutil.which("git"):  # a downloaded zip on a machine without git
+        pytest.skip("git is not installed")
     tag = git("rev-parse", "-q", "--verify", f"refs/tags/{TAG}^{{commit}}")
     if tag.returncode:
         pytest.skip(f"no tag {TAG} yet")
