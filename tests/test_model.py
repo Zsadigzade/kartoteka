@@ -47,7 +47,7 @@ def test_replay(tmp_path, monkeypatch):
 
 
 def test_claude_cli_command(monkeypatch):
-    """The command the PLAN names: no tools, no settings, no memory, an empty folder, text on stdin."""
+    """The command: no tools, no settings, no memory, an empty folder, text on stdin."""
     seen = {}
 
     def run(command, **kwargs):

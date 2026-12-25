@@ -106,7 +106,7 @@ def test_check_pack_line_ends(tmp_path, end):
 
 
 def test_true_plan_form_lines_count_from_0():
-    """A plan's list positions count from 0 (PLAN), an address counts from 1."""
+    """A plan's list positions count from 0, an address counts from 1."""
     folder = Path(__file__).parent.parent / "packs" / "dev-2"
     truth = load_truth(folder)
     tables, _ = read("applications.pdf", (folder / "applications.pdf").read_bytes())

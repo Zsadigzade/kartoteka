@@ -85,7 +85,7 @@ def test_known_field(parts, field):
 
 
 def test_flags():
-    """The helpers the PLAN names no test for."""
+    """The helpers no other test names."""
     assert proves("member.email", "a@b.example") and proves("payment.paid_on", "3. 4. 2026")
     assert proves("member.full_name", "NOVÁK Jan") and proves("member.full_name_reversed", "Nováková, Jana")
     assert proves("member.full_name", "NOVÁKOVÁ SVOBODOVÁ Jana") and not proves("member.full_name", "Jan Novák ML.")

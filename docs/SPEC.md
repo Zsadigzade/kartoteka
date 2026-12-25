@@ -131,7 +131,7 @@ A pack is one made-up club with its right answers **and their cells**. Six packs
 
 - `dev-1`, `dev-2`: for tuning.
 - `heldout-1` (clean, no planted case), `heldout-2` (German headers), `heldout-3` (shortened headers). Codex writes the layouts; the generator fills them.
-- `independent`: people, relations, files and expected results written by Codex without the generator, with a misleading header, mixed dates in one column, a repeated header and a parent paying for a child. If Codex is not available, this waits; no other model writes it.
+- `independent`: people, relations, files and expected results written by Codex without the generator, with a misleading header, mixed dates in one column, a repeated header and a parent paying for a child.
 
 People and overlaps differ per club. The last four are tagged `heldout-frozen` before `plan.py`, `check.py` or `build.py` exist. Until their results are committed, only programs open them. **Planted cases** have ids in `truth.json`; each lists its rows, its question kind and its right option.
 
