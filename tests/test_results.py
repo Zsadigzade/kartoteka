@@ -171,17 +171,20 @@ def goals(five: dict, one: dict | None = None, counts=(12, 20), four: dict | Non
 def test_goals(case, missed):
     lines = goals(**case)
     assert [i for i, line in enumerate(lines) if line.startswith("- missed")] == missed
-    assert all(line.startswith(("- met: ", "- missed: ")) for line in lines)
+    assert all(line.startswith(("- met: ", "- missed: ", "- not measured: ")) for line in lines)
 
 
 def test_goals_say_na_where_nothing_was_exported():
     nothing = shares(silent_errors=None)
     lines = goals(five=shares(silent_errors=[0, 100]), one=nothing, four=nothing)
-    assert lines[2].endswith("(n/a, 0/100)") and lines[2].startswith("- met: ")
-    assert lines[3].endswith("(n/a, 0/100, system 1: n/a, system 2: 1/100)")
+    # before answers nothing was exported, so the goal "before and after" is not met: it was not measured
+    assert lines[2].endswith("(n/a, 0/100)") and lines[2].startswith("- not measured: ")
+    assert lines[3].endswith("(n/a, 0/100, system 1: n/a, system 2: 1/100)") and lines[3].startswith("- not measured: ")
+    broken = goals(five=shares(silent_errors=[2, 100]), four=nothing)  # a measured stage that fails is still missed
+    assert [line.startswith("- missed: ") for line in broken[2:4]] == [True, True]
     assert "wrong payment owners n/a" in lines[1] and "0/1," not in "".join(lines)
     none = goals(five=nothing, four=nothing)
-    assert [line.endswith("(not measured)") for line in none[2:4]] == [True, True]
+    assert [line.startswith("- not measured: ") for line in none[2:4]] == [True, True]
 
 
 def test_readme_parts():

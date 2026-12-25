@@ -168,7 +168,7 @@ def goals(of: dict[int, dict]) -> list[str]:
 
     def line(met: bool, goal: str, found: str, measured: bool = True) -> str:
         if not measured:
-            return f"- missed: {goal} (not measured)"
+            return f"- not measured: {goal}" + (f" ({found})" if both else "")
         return f"- {'met' if met else 'missed'}: {goal} ({found})"
 
     done, both = bool(five["shares"]), bool(five["shares"] and four["shares"])
@@ -183,13 +183,15 @@ def goals(of: dict[int, dict]) -> list[str]:
     tool = [_rate(entry, "silent errors") for entry in (four, five)]
     exported = [entry["shares"].get("silent errors") for entry in (four, five)]
     said = ", ".join(map(_said, exported))  # n/a: nothing exported, so nothing was measured
-    measured = both and any(exported)
-    lines.append(line(all(part * 100 <= whole for part, whole in tool),
-                      "silent errors at most 1%, before and after answers", said, measured))
+    # a stage that exported nothing has no error rate: the goal can be missed by the other stage, never met
+    low = all(part * 100 <= whole for part, whole in tool)
+    lines.append(line(low, "silent errors at most 1%, before and after answers", said,
+                      both and (all(exported) or not low)))
     others = {n: _rate(of[n], "silent errors") for n in (1, 2) if of[n]["shares"] and "note" not in of[n]}
     theirs = (f"system {n}: {_said(of[n]['shares'].get('silent errors') if n in others else None)}" for n in (1, 2))
-    lines.append(line(all(a * d <= c * b for a, b in tool for c, d in others.values()),
-                      "silent errors never more than systems 1 and 2", ", ".join([said, *theirs]), measured))
+    fewer = all(a * d <= c * b for a, b in tool for c, d in others.values())
+    lines.append(line(fewer, "silent errors never more than systems 1 and 2", ", ".join([said, *theirs]),
+                      both and (all(exported) or not fewer)))
     cards, decisions = five["counts"].get("question cards"), five["counts"].get("single decisions")
     said = f"{cards} cards, {decisions} decisions"
     planted = five["shares"].get("planted cases asked")

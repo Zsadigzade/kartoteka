@@ -157,7 +157,7 @@ Systems:
 - Before and after: silent errors at most 1%, and never more than systems 1 and 2.
 - Messy clubs: all six planted cases asked, at most 12 question cards with at most 20 single decisions over all rounds. Clean club: none.
 
-Right before answers has no goal; the README prints next to it the share the generator finds reachable in the frozen truth. The independent club has no goal and its own line. A missed goal is published.
+A goal about both stages is printed as **not measured**, never as met, when one stage exported nothing and the other did not miss it. Right before answers has no goal; the README prints next to it the share the generator finds reachable in the frozen truth. The independent club has no goal and its own line. A missed goal is published.
 
 ## 60-second demo
 
