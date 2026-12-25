@@ -135,7 +135,7 @@ A pack is one made-up club with its right answers **and their cells**. Six packs
 
 People and overlaps differ per club. The last four are tagged `heldout-frozen` before `plan.py`, `check.py` or `build.py` exist. Until their results are committed, only programs open them. **Planted cases** have ids in `truth.json`; each lists its rows, its question kind and its right option.
 
-**A field** is a member value, a team, or a payment's date or amount; it is **eligible** if its true value stands undamaged in a cell, form line or sheet name. Shares of eligible fields: **right**, **asked** (blank, and a question names its cell and offers the right answer) and **unresolved** (other blanks). **Silent errors**, wrong or invented values, are a share of exported values. Payments pair one to one by source row. A member or payment is **complete** when its required fields are present and every exported field and the owner are right; the share is of all **true** people and payments, exported or not. A **wrong column** is one whose trusted field differs from the true field of its cells. A **wrong proof** points to a cell that does not hold this field of this person. Wrong merges, splits and payment owners count apart, by the pack's own person numbers.
+**A field** is a member value, a team, or a payment's date or amount; it is **eligible** if its true value stands undamaged in a cell, form line or sheet name. Shares of eligible fields: **right**, **asked** (blank, and a question names its cell and offers the right answer) and **unresolved** (other blanks). **Silent errors**, wrong or invented values, are a share of exported values. Payments pair one to one by source row. For every system alike, who a member is comes only from the rows of their record that are not payment rows: a payment line may name a parent who pays. A member or payment is **complete** when its required fields are present and every exported field and the owner are right; the share is of all **true** people and payments, exported or not. A **wrong column** is one whose trusted field differs from the true field of its cells. A **wrong proof** points to a cell that does not hold this field of this person. Wrong merges, splits and payment owners count apart, by the pack's own person numbers. A payment with a missing or unknown member id is a **payment without owner**, not a wrong owner.
 
 Systems:
 
@@ -145,11 +145,11 @@ Systems:
 4. **This tool before answers.**
 5. **This tool after true answers** (best case). `resolve` answers until nothing new is asked, at most 10 rounds, and returns the questions still open.
 
-**Published per club and system:** eligible, right, asked, unresolved, silent errors, wrong merges, wrong splits, wrong payment owners, complete members, complete payments, missing members, missing payments, planted cases asked, wrong columns and wrong proofs as fractions; question cards, single decisions and questions still open as counts. Unsupported measures show "n/a".
+**Published per club and system:** eligible, right, asked, unresolved, silent errors, wrong merges, wrong splits, wrong payment owners, payments without owner, complete members, complete payments, missing members, missing payments, planted cases asked, wrong columns and wrong proofs as fractions; question cards, single decisions and questions still open as counts. Unsupported measures show "n/a".
 
 **Goals for each generated held-out club:**
 
-- After true answers: at least 95% of eligible fields right; no wrong merge, split, payment owner or proof.
+- After true answers: at least 95% of eligible fields right; no wrong merge, split, payment owner or proof, and no payment without owner.
 - Before and after: silent errors at most 1%, and never more than systems 1 and 2.
 - Messy clubs: all six planted cases asked, at most 12 question cards with at most 20 single decisions over all rounds. Clean club: none.
 

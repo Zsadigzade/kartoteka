@@ -287,9 +287,11 @@ def score(truth: Truth, output: Output, clean: Clean | None, checked: list[Check
         else:
             wrong.append(Problem(reason=f"silent error: {where} = {value!r}", cells=cells))
 
+    source = {f"{c.file}|{c.table}|{_row(c.at)}": c.payment for c in truth.cells if c.payment is not None}
     person_of, members_of, merges, complete = {}, {}, 0, set()
     for member in output.members:
-        rows = [_translate(row, names) for row in member.rows]
+        # a payment row may name a payer, a parent: it says nothing about who the member is
+        rows = [row for row in (_translate(r, names) for r in member.rows) if row not in source]
         found = book.persons(rows)
         person = person_of[member.id] = book.person(rows)
         if len(found) > 1:
@@ -312,9 +314,8 @@ def score(truth: Truth, output: Output, clean: Clean | None, checked: list[Check
         if len(ids) > 1:
             wrong.append(Problem(reason=f"wrong split: person {person}", cells=[]))
 
-    source = {f"{c.file}|{c.table}|{_row(c.at)}": c.payment for c in truth.cells if c.payment is not None}
     paid: dict[str, int] = {}  # row -> truth payment, one to one
-    owners, whole = 0, 0
+    owners, ownerless, whole = 0, 0, 0
     for payment in output.payments:
         row = _translate(payment.row, names)
         pid = None if row in paid else source.get(row)
@@ -327,7 +328,11 @@ def score(truth: Truth, output: Output, clean: Clean | None, checked: list[Check
             exported(("payment", pid, name), same, value, f"payment row {row}, {name}", proofs.get((row, name), []))
         if true:
             paid[row] = pid
-            if person_of.get(payment.member) != true.person:
+            if payment.member not in person_of:  # a missing or unknown member id
+                ownerless += 1
+                wrong.append(Problem(reason=f"payment without owner: payment {pid}",
+                                     cells=proofs.get((row, "member"), [])))
+            elif person_of[payment.member] != true.person:
                 owners += 1
                 wrong.append(Problem(reason=f"wrong payment owner: payment {pid}", cells=proofs.get((row, "member"), [])))
             elif good:
@@ -381,6 +386,7 @@ def score(truth: Truth, output: Output, clean: Clean | None, checked: list[Check
         "wrong merges": share(merges, len(output.members)),
         "wrong splits": share(sum(len(ids) > 1 for ids in members_of.values()), len(truth.people)),
         "wrong payment owners": share(owners, len(paid)),
+        "payments without owner": share(ownerless, len(paid)),
         "complete members": share(len(complete), len(truth.people)),
         "complete payments": share(whole, len(truth.payments)),
         "missing members": share(len(truth.people) - len(members_of), len(truth.people)),

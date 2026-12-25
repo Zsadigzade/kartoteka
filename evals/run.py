@@ -34,8 +34,9 @@ GROUPS = {"generated": "Generated held-out clubs", "independent": "Independent c
 SYSTEMS = {1: "header matching, first option", 2: "one prompt with all rows", 3: "this tool, first option",
            4: "this tool, before answers", 5: "this tool, after true answers"}
 COLUMNS = ["right", "asked", "unresolved", "silent errors", "wrong merges", "wrong splits", "wrong payment owners",
-           "complete members", "complete payments", "planted cases asked", "question cards", "single decisions"]
-MISTAKES = ["wrong merges", "wrong splits", "wrong payment owners", "wrong proofs"]
+           "payments without owner", "complete members", "complete payments", "planted cases asked", "question cards",
+           "single decisions"]
+MISTAKES = ["wrong merges", "wrong splits", "wrong payment owners", "payments without owner", "wrong proofs"]
 START, END = "<!-- results -->", "<!-- /results -->"
 NEW_README = f"""# kartoteka
 
@@ -177,7 +178,7 @@ def goals(of: dict[int, dict]) -> list[str]:
                   f"{right}/{all_right}", done)]
     mistakes = {name: five["shares"].get(name) for name in MISTAKES}
     lines.append(line(not any(_rate(five, name)[0] for name in MISTAKES),
-                      "no wrong merge, split, payment owner or proof after true answers",
+                      "no wrong merge, split, payment owner or proof and no payment without owner after true answers",
                       ", ".join(f"{name} {found[0] if found else 'n/a'}" for name, found in mistakes.items()),
                       done and any(mistakes.values())))
     tool = [_rate(entry, "silent errors") for entry in (four, five)]

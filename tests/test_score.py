@@ -126,6 +126,7 @@ def test_score_reports_exactly_the_planted_mistakes():
         "wrong merges": (1, 4),
         "wrong splits": (1, 4),
         "wrong payment owners": (1, 2),
+        "payments without owner": (0, 2),
         "complete members": (2, 4),  # persons 1 and 3
         "complete payments": (1, 2),
         "missing members": (1, 4),
@@ -139,6 +140,23 @@ def test_score_reports_exactly_the_planted_mistakes():
     assert sorted(p.reason.partition(":")[0] for p in result.wrong) == [
         "silent error", "wrong column", "wrong merge", "wrong payment owner", "wrong proof", "wrong proof",
         "wrong split"]
+
+
+def test_a_payment_row_says_nothing_about_who_a_member_is():
+    # the father's record names his child's payment row: still the father, and no two people in one
+    father = person_record("m1", 1, "first_name", "last_name", rows=["s1|csv|2", "s2|csv|3"])
+    result = scored(world(), clean_of([father], [payment_record(3, "m1")]))
+    assert result.shares["wrong merges"] == (0, 1)
+    assert result.shares["wrong payment owners"] == (1, 1)  # payment 2 is person 3's
+
+
+def test_a_payment_without_owner_is_not_a_wrong_owner():
+    clean = clean_of([person_record("m1", 1, "first_name")], [payment_record(2, "null"), payment_record(3, "")])
+    result = scored(world(), clean)
+    assert result.shares["payments without owner"] == (2, 2)
+    assert result.shares["wrong payment owners"] == (0, 2)
+    assert result.shares["complete payments"] == (0, 2)
+    assert [p.reason for p in result.wrong] == ["payment without owner: payment 1", "payment without owner: payment 2"]
 
 
 def test_wrong_and_invented_payment_values():
@@ -304,9 +322,10 @@ def test_sheet_name_and_form_label():
 
 
 def test_row_of_a_file_without_proofs():
-    clean = clean_of([record("m", ["s1|csv|2", "s2|csv|3"], first_name=("Jan", "L2:1"))])
-    result = scored(world(), clean, [checked_of({}, "s2")])
-    assert result.shares["wrong merges"] == (1, 1)  # s2 row 3 is person 3's payment
+    # both rows are in o.csv, and no proof names that file: only `checked` does
+    clean = clean_of([record("m", ["s1|csv|2", "s1|csv|3"], first_name=("Jan", proof("L2:1", sha="s2")))])
+    result = scored(world(), clean, [checked_of({}, "s1")])
+    assert result.shares["wrong merges"] == (1, 1)
 
 
 def test_perfect_output_of_a_development_pack():

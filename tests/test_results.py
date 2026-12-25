@@ -138,7 +138,8 @@ def test_a_model_that_did_not_run_is_missing_not_refused(tmp_path):
 
 def shares(**given) -> dict:
     found = {"right": [95, 100], "silent errors": [1, 100], "wrong merges": [0, 9], "wrong splits": [0, 9],
-             "wrong payment owners": None, "wrong proofs": [0, 9], "planted cases asked": [6, 6]}
+             "wrong payment owners": None, "payments without owner": None, "wrong proofs": [0, 9],
+             "planted cases asked": [6, 6]}
     return found | {name.replace("_", " "): value for name, value in given.items()}
 
 
@@ -154,6 +155,7 @@ def goals(five: dict, one: dict | None = None, counts=(12, 20), four: dict | Non
     (dict(five=shares()), []),
     (dict(five=shares(right=[94, 100])), [0]),
     (dict(five=shares(wrong_splits=[1, 9])), [1]),
+    (dict(five=shares(payments_without_owner=[1, 9])), [1]),
     (dict(five=shares(), four=shares(silent_errors=[2, 100])), [2, 3]),
     (dict(five=shares(), one=shares(silent_errors=None)), [3]),  # a system that exported nothing made no error
     (dict(five=shares(planted_cases_asked=[5, 6])), [4]),

@@ -11,8 +11,7 @@ dev-1,1,"silent error: person 21, birth_date = '1996-08-06'",stolni_tenis.csv|cs
 dev-1,1,"silent error: person 7, phone = '+420661440749'",prihlasky.pdf|page 1|p1:L4
 dev-1,1,"silent error: person 9, birth_date = '2003-07-04'",stolni_tenis.csv|csv|L2:3
 dev-1,1,wrong column: clenove.xlsx|List1|F as member.full_name,clenove.xlsx|List1|F7
-dev-1,2,"wrong merge: persons 3, 4",
-dev-1,2,wrong payment owner: payment 16,
+dev-1,2,payment without owner: payment 16,
 dev-1,2,wrong payment owner: payment 4,
 dev-1,3,"silent error: person 12, birth_date = '2000-05-12'",stolni_tenis.csv|csv|L10:3
 dev-1,3,"silent error: person 14, birth_date = '2016-09-08'",stolni_tenis.csv|csv|L3:3
@@ -29,6 +28,8 @@ dev-1,3,wrong payment owner: payment 4,platby.xlsx|List1|B6
 dev-2,1,"silent error: person 6, birth_date = '1981-10-20'",applications.pdf|page 2|p2:L5
 dev-2,1,"silent error: person 7, phone = '+420600715145'",applications.pdf|page 1|p1:L7
 dev-2,1,wrong payment owner: payment 8,payments.xlsx|List1|B9
+dev-2,2,payment without owner: payment 5,
+dev-2,2,payment without owner: payment 8,
 dev-2,2,"silent error: person 11, birth_date = '1983-11-09'",
 dev-2,2,"silent error: person 12, birth_date = '1993-10-06'",
 dev-2,2,"silent error: person 13, birth_date = '2008-12-07'",
@@ -38,9 +39,6 @@ dev-2,2,"silent error: person 16, birth_date = '2012-03-12'",
 dev-2,2,"silent error: person 17, birth_date = '2011-09-12'",
 dev-2,2,"silent error: person 18, birth_date = '1992-11-06'",
 dev-2,2,"silent error: person 19, birth_date = '1972-02-12'",
-dev-2,2,"wrong merge: persons 3, 4",
-dev-2,2,wrong payment owner: payment 5,
-dev-2,2,wrong payment owner: payment 8,
 dev-2,3,"silent error: person 6, birth_date = '1981-10-20'",applications.pdf|page 2|p2:L5
 dev-2,3,"silent error: person 7, phone = '+420600715145'",applications.pdf|page 1|p1:L7
 dev-2,3,wrong payment owner: payment 8,payments.xlsx|List1|B9
@@ -51,9 +49,8 @@ heldout-1,1,wrong column: Soupisky tréninkových skupin.xlsx|Starší žactvo|A
 heldout-2,1,wrong column: Aufnahmeantraege.pdf|form|Vorname as member.full_name,Aufnahmeantraege.pdf|page 1|p1:L5
 heldout-2,1,wrong column: Mitgliederverwaltung.xlsx|List1|B as member.full_name,Mitgliederverwaltung.xlsx|List1|B6
 heldout-2,1,wrong column: Mitgliederverwaltung.xlsx|List1|G as member.full_name_reversed,Mitgliederverwaltung.xlsx|List1|G9
-heldout-2,2,"wrong merge: persons 3, 4",
+heldout-2,2,payment without owner: payment 3,
 heldout-2,2,wrong payment owner: payment 13,
-heldout-2,2,wrong payment owner: payment 3,
 heldout-2,3,"silent error: person 6, birth_date = '1979-09-27'",Aufnahmeantraege.pdf|page 5|p5:L7
 heldout-2,3,wrong payment owner: payment 13,Beitragseingaenge_2026.xlsx|List1|B16
 heldout-2,3,wrong payment owner: payment 3,Beitragseingaenge_2026.xlsx|List1|B6
@@ -84,8 +81,7 @@ heldout-3,1,"wrong proof: c33984d5d66a, member",Clenove_evid_26.xlsx|List1|G25
 heldout-3,1,"wrong proof: f0095ac8f4f9, member",Clenove_evid_26.xlsx|List1|G17
 heldout-3,1,"wrong proof: f5da409ebc8a, first_name",Clenove_evid_26.xlsx|List1|G17
 heldout-3,1,"wrong proof: f5da409ebc8a, last_name",Clenove_evid_26.xlsx|List1|G17
-heldout-3,2,"wrong merge: persons 3, 4",
-heldout-3,2,wrong payment owner: payment 11,
+heldout-3,2,payment without owner: payment 11,
 heldout-3,2,wrong payment owner: payment 5,
 heldout-3,3,"silent error: person 6, birth_date = '2002-03-15'",Prihl_ml_26.pdf|page 1|p1:L4
 heldout-3,3,"silent error: person 7, phone = '+420748791650'",Prihl_ml_26.pdf|page 2|p2:L5
