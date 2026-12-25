@@ -4,10 +4,12 @@ A rate is (part, whole), or None when it does not apply. Problem reasons hold va
 """
 
 from collections import Counter
+from collections.abc import Callable
 
 from evals.truth import Truth, TruthCell
+from kartoteka.build import build
 from kartoteka.fields import read_date
-from kartoteka.models import Checked, Choice, Clean, Problem, Proof, Question, Strict, row_of
+from kartoteka.models import Answer, Checked, Choice, Clean, Import, Problem, Proof, Question, Strict, row_of
 
 REQUIRED = {"first_name", "last_name", "birth_date"}
 
@@ -174,6 +176,30 @@ def true_answer(truth: Truth, question: Question) -> dict[str, str] | None:
     book = _Book(truth)
     answer = {c.id: best for c in question.choices if (best := book.right(question, c)) is not None}
     return answer or None
+
+
+class Resolved(Strict):
+    clean: Clean
+    answers: dict[str, Answer]
+    seen: list[Question]  # every question once, as first asked
+    left: list[Question]
+
+
+def resolve(imports: list[Import], answerer: Callable[[Question], dict[str, str] | None], rounds: int = 10) -> Resolved:
+    """Answers every new question and builds again, until nothing new is asked."""
+    answers: dict[str, Answer] = {}
+    seen: dict[str, Question] = {}
+    while True:
+        clean = build(imports, answers)
+        for question in clean.questions:
+            seen.setdefault(question.key, question)
+        new = {q.key: Answer(key=q.key, kind=q.kind, subject=q.subject, value=value)
+               for q in clean.questions if q.key not in answers and (value := answerer(q))}
+        if not new or rounds == 0:
+            return Resolved(clean=clean, answers=answers, seen=list(seen.values()),
+                            left=[q for q in clean.questions if q.answer is None])
+        answers |= new
+        rounds -= 1
 
 
 def _named(book: _Book, seen: list[Question]) -> set[tuple]:
