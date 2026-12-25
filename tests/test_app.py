@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from kartoteka.app import create_app
+from kartoteka.app import _cell, create_app
 from kartoteka.model import ModelError, Recorded
 from kartoteka.models import ColumnPlan, TablePlan
 from kartoteka.plan import RECORDINGS
@@ -140,6 +140,8 @@ def test_two_columns_one_field(tmp_path):
     reply = answer(web, question, {c["id"]: "member.first_name" for c in question["choices"]})
     assert reply.status_code == 422 and isinstance(reply.json()["detail"], str)
     assert answer(web, question, {"nothing": "here"}).status_code == 422
+    # a card is one answer: a choice left out would count as decided
+    assert answer(web, question, {question["choices"][0]["id"]: "nothing"}).status_code == 422
     assert kinds(store) == ["import"]
 
 
@@ -165,12 +167,23 @@ def test_csv(tmp_path):
         ["first_name", "last_name", "birth_date", "email", "phone", "guardian_name", "guardian_phone"],
         ["Eva", "Malá", "2015-06-05", "", "", "", ""],
         ["Jan", "Novák", "2014-04-03", "", "+420777123456", "", ""]]
-    assert sorted(export("enrolments")[1:]) == [["Eva Malá", "2015-06-05", "'@A;=2"],
+    assert sorted(export("enrolments")[1:]) == [["Eva Malá", "2015-06-05", "'@A;'=2"],
                                                  ["Jan Novák", "2014-04-03", "'=1+1"]]
     assert export("payments") == [["member", "member_birth_date", "paid_on", "amount_czk"]]
     # quoted, so that a spreadsheet that splits at semicolons finds no formula inside a cell
-    assert b'"\'@A;=2"' in web.get("/api/export/enrolments.csv").content
+    assert b'"\'@A;\'=2"' in web.get("/api/export/enrolments.csv").content
     assert web.get("/api/export/events.csv").status_code == 404
+
+
+def test_no_formula_where_a_spreadsheet_splits_inside_a_cell():
+    # Excel with ";" as its list separator ignores our quotes, so no piece of a cell may start a formula
+    assert _cell("U11;=1+1;x") == "U11;'=1+1;x"
+    assert _cell('x; "=1+1') == "x;' \"=1+1"
+    assert _cell("Žáci\n=2+3") == "Žáci\n'=2+3"
+    assert _cell("a\t-b\r\n@c;+420777123456") == "a\t'-b\r\n'@c;'+420777123456"
+    assert _cell("=1;=2") == "'=1;'=2"
+    assert _cell("U11; Praha - A") == "U11; Praha - A"
+    assert _cell("+420777123456") == "+420777123456"
 
 
 def test_csv_payments(tmp_path):
@@ -256,6 +269,8 @@ def test_page_files_and_accuracy(tmp_path):
                        ("/style.css", "text/css")):
         reply = web.get(path)
         assert reply.status_code == 200 and reply.headers["content-type"].startswith(kind), path
+    # another page must not show this one in a frame, where a click would undo a file
+    assert web.get("/").headers["content-security-policy"] == "frame-ancestors 'none'"
     assert web.get("/api/accuracy").json() == []
     shown = [{"club": "dev-1", "group": "development", "system": 1, "shares": {}, "counts": {}}]
     (tmp_path / "results.json").write_text(json.dumps(shown), encoding="utf-8", newline="\n")

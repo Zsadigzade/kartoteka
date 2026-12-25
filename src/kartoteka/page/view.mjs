@@ -38,6 +38,10 @@ const money = (hellers) => {
   return `${whole},${String(hellers % 100).padStart(2, "0")}\u00a0Kč`;
 };
 
+// a CSV address is L12:3, and the reader calls its one table "csv": neither means anything to a person
+const place = (at) => at.replace(/^L(\d+):(\d+)$/, "line $1, column $2");
+const isCsv = (fileName) => /\.csv$/i.test(fileName);
+
 function nameOf(state, id) {
   const fields = state.clean.members.find((m) => m.id === id)?.fields;
   return fields ? `${fields.first_name?.value ?? ""} ${fields.last_name?.value ?? ""}`.trim() : id;
@@ -103,7 +107,7 @@ function files(ui) {
     state.history.length > 0 && h("details", { id: "history", "data-keep": "history" },
       h("summary", {}, "History"),
       h("ol", { class: "history" }, state.history.map((e) =>
-        h("li", {}, e.text, h("span", { class: "quiet" }, ` ${e.at.slice(0, 16).replace("T", " ")} by ${e.actor}`))))));
+        h("li", {}, e.text, h("span", { class: "quiet" }, ` ${e.at.slice(0, 16).replace("T", " ")} UTC by ${e.actor}`))))));
 }
 
 function table(state, name) {
@@ -131,7 +135,7 @@ function notImported(state) {
     h("h3", { id: "not-title" }, "Not imported"),
     state.clean.problems.length > 0 && h("ul", { class: "problems" }, state.clean.problems.map((problem, i) =>
       h("li", {}, problem.reason, " ", problem.cells.length > 0 &&
-        proofButton(`problem|${i}`, `Show ${problem.cells[0].file_name} ${problem.cells[0].at}`, `problem-${i}`, { class: "link" })))),
+        proofButton(`problem|${i}`, `Show ${problem.cells[0].file_name} ${place(problem.cells[0].at)}`, `problem-${i}`, { class: "link" })))),
     active.map((file) => {
       const rows = (state.clean.rows[file.sha] ?? []).filter((r) => r.kind !== "used")
         .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
@@ -141,8 +145,11 @@ function notImported(state) {
         h("summary", {}, `${file.name}: ${count(rows.length, "row")} not used, ${waiting} of them waiting`,
           file.not_read.length > 0 && `, ${count(file.not_read.length, "part")} not read`),
         h("ul", {},
-          file.not_read.map((n) => h("li", {}, `Not read: ${[n.table, n.at].filter(Boolean).join(", ")}: ${n.reason}`)),
-          rows.map((r) => h("li", {}, `${r.table}, ${r.row.startsWith("p") ? "line" : "row"} ${r.row}: ${KINDS[r.kind]}`, r.reason && `, ${r.reason}`))));
+          file.not_read.map((n) => h("li", {}, ["Not read", [!isCsv(file.name) && n.table, place(n.at)].filter(Boolean).join(", "), n.reason].filter(Boolean).join(": "))),
+          rows.map((r) => {
+            const where = isCsv(file.name) ? `Line ${r.row}` : `${r.table}, ${r.row.startsWith("p") ? "line" : "row"} ${r.row}`;
+            return h("li", {}, `${where}: ${KINDS[r.kind]}`, r.reason && `, ${r.reason}`);
+          })));
     }),
     !state.clean.problems.length && !active.some((f) => f.not_read.length || (state.clean.rows[f.sha] ?? []).some((r) => r.kind !== "used"))
       && h("p", { class: "quiet" }, "Every row was used."));
@@ -151,7 +158,7 @@ function notImported(state) {
 function evidence(ref, cells, id) {
   if (!cells.length) return null;
   const first = cells[0];
-  const words = cells.length === 1 ? `${first.raw} (${first.file_name} ${first.at})` : `Show ${cells.length} source cells`;
+  const words = cells.length === 1 ? `${first.raw} (${first.file_name} ${place(first.at)})` : `Show ${cells.length} source cells`;
   return proofButton(ref, words, id, { class: "link" });
 }
 
@@ -160,7 +167,8 @@ function card(ui, question) {
   const picked = { ...question.answer, ...ui.drafts[key] };
   return h("form", { class: "card", "data-key": key, id: `q-${key}`, "aria-labelledby": `qt-${key}` },
     h("h3", { id: `qt-${key}` }, question.text),
-    h("p", { class: "quiet" }, question.rows === 1 ? "1 row depends on this." : `${question.rows} rows depend on this.`),
+    h("p", { class: "quiet" }, question.rows === 0 ? "No row is waiting for this."
+      : question.rows === 1 ? "1 row depends on this." : `${question.rows} rows depend on this.`),
     question.choices.map((choice) => h("fieldset", {},
       h("legend", {}, choice.label),
       evidence(`choice|${key}|${choice.id}`, choice.cells, `c-${key}-${choice.id}`),
@@ -215,7 +223,7 @@ function excerpt(proof, table) {
   const column = (at) => (at.includes(":") ? `column ${at.split(":")[1]}` : at.replace(/\d+$/, ""));
   const number = (at) => (at.includes(":") ? at.split(":")[0].slice(1) : at.replace(/^[A-Z]+/, ""));
   const rows = table.rows.slice(Math.max(0, found - 3), found + 3);
-  return h("div", { class: "scroll sheet", tabindex: "0", role: "region", "aria-label": `Part of ${proof.table}` },
+  return h("div", { class: "scroll sheet", tabindex: "0", role: "region", "aria-label": `Part of ${isCsv(proof.file_name) ? proof.file_name : proof.table}` },
     h("table", {},
       h("thead", {}, h("tr", {}, h("th", {}, h("span", { class: "hidden" }, "Row")), rows[0].map((c) => h("th", { scope: "col" }, column(c.at))))),
       h("tbody", {}, rows.map((row) => h("tr", {}, h("th", { scope: "row" }, number(row[0].at)),
@@ -229,7 +237,8 @@ function source(ui, proof) {
   const [left, top, right, bottom] = proof.box ?? [];
   return h("li", {},
     h("p", { class: "where" }, h("strong", {}, proof.file_name), " ",
-      proof.at === "sheet name" ? "name of the sheet" : `${proof.table}, ${pdf ? "line" : "cell"} ${proof.at}`),
+      proof.at === "sheet name" ? "name of the sheet"
+        : isCsv(proof.file_name) ? place(proof.at) : `${proof.table}, ${pdf ? "line" : "cell"} ${proof.at}`),
     h("p", { class: "raw" }, "In the file: ", h("strong", {}, proof.raw)),
     pdf ? h("div", { class: "page" },
       h("img", { src: `/api/files/${proof.sha}/pages/${proof.page}.png`, alt: `Page ${proof.page} of ${proof.file_name} with the line marked` }),

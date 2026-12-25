@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import logging
+import re
 import threading
 from pathlib import Path
 
@@ -46,7 +47,8 @@ def _applied(clean: Clean) -> set[str]:
 
 def _cell(value) -> str:
     """No text may start a formula in a spreadsheet; a phone is only + and digits."""
-    text = str(value)
+    # Excel with ";" as its list separator ignores our quotes, so what follows a split inside a cell is guarded too
+    text = re.sub(r"""([;\t\r\n])(?=[ "]*[=+\-@])""", r"\1'", str(value))
     if text.startswith(("=", "+", "-", "@", "\t", "\r", "\n")) and not (text[0] == "+" and text[1:].isdigit()):
         return "'" + text
     return text
@@ -55,7 +57,6 @@ def _cell(value) -> str:
 def _csv(clean: Clean, table: str) -> bytes:
     members = {record.id: {name: value.value for name, value in record.fields.items()} for record in clean.members}
     out = io.StringIO()
-    # everything quoted: a spreadsheet that splits at semicolons must not cut a cell into two
     writer = csv.writer(out, quoting=csv.QUOTE_ALL, lineterminator="\n")
     writer.writerow(CSV_COLUMNS[table])
     for record in getattr(clean, table):
@@ -84,7 +85,10 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
         if (host.partition(":")[0] not in ("127.0.0.1", "localhost")
                 or request.headers.get("origin") not in (None, f"http://{host}")):
             return JSONResponse({"detail": "This address is not allowed."}, status_code=403)
-        return await call_next(request)
+        response = await call_next(request)
+        # no other page may frame this one: a click there would undo a file
+        response.headers["content-security-policy"] = "frame-ancestors 'none'"
+        return response
 
     def current() -> Clean:
         return build(*store.active())
@@ -155,6 +159,8 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
                 raise HTTPException(409, "That question is no longer open.")
             if message := check_answer(question, given.value):
                 raise HTTPException(422, message)
+            if len(given.value) < len(question.choices):  # a choice left out would count as decided
+                raise HTTPException(422, "Pick an option for every line, then save.")
             if given.value != question.answer:  # a second click must not add a second event
                 store.add_answer(Answer(key=question.key, kind=question.kind, subject=question.subject,
                                         value=given.value), actor)

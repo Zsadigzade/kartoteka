@@ -30,7 +30,8 @@ export function makeApp({ fetch, draw }) {
   const say = (error) => errorText(error.status, error.detail);
 
   // one change at a time: the state that comes back replaces the old one
-  async function change(work, failed = (error) => { ui.message = say(error); }) {
+  // a failed request keeps the note about files dropped while it ran
+  async function change(work, failed = (error) => { ui.message = `${say(error)} ${ui.message}`.trim(); }) {
     if (ui.busy) return;
     Object.assign(ui, { busy: true, message: "", refused: [], cardErrors: {} });
     draw();
@@ -59,6 +60,10 @@ export function makeApp({ fetch, draw }) {
     load: () => { ui.message = ""; return reload(); },
     upload(list) {
       if (!list.length) return;
+      if (ui.busy) {
+        ui.message = `The program was still busy. Not added: ${list.map((f) => f.name).join(", ")}. Please add again.`;
+        return draw();
+      }
       const form = new FormData();
       for (const file of list) form.append("files", file);
       return change(async () => added(await call("/api/files", { method: "POST", body: form })));

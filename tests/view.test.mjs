@@ -233,3 +233,52 @@ test("40 questions and none", () => {
   state.clean.questions = [];
   assert.match(text(view(ui({ state, tab: "questions" }))), /No questions/);
 });
+
+test("a second drop while the first is read is not ignored in silence", async () => {
+  let finish;
+  let posts = 0;
+  const app = makeApp({ fetch: () => { posts++; return new Promise((done) => { finish = done; }); }, draw() {} });
+  const first = app.upload([new File(["a"], "a.csv")]);
+  await app.upload([new File(["b"], "b.csv"), new File(["c"], "c.csv")]);
+  assert.equal(posts, 1);
+  assert.match(app.ui.message, /Not added: b\.csv, c\.csv\./);
+  finish(reply(200, { state: load(), refused: [] }));
+  await first;
+  assert.match(text(view(app.ui)), /Not added: b\.csv, c\.csv\./);
+});
+
+test("the note about a second drop stays when the first upload fails", async () => {
+  let fail;
+  const app = makeApp({ fetch: () => new Promise((_, no) => { fail = no; }), draw() {} });
+  const first = app.upload([new File(["a"], "a.csv")]);
+  await app.upload([new File(["b"], "b.csv")]);
+  fail(new TypeError("fetch failed"));
+  await first;
+  assert.match(app.ui.message, /is not answering.*Not added: b\.csv\./);
+});
+
+test("history says that its times are UTC", () => {
+  assert.match(text(view(ui())), /2026-12-24 10:01 UTC by/);
+});
+
+test("a card nobody waits for does not count zero rows", () => {
+  const state = load();
+  state.clean.questions.forEach((q) => { q.rows = 0; });
+  const words = text(view(ui({ state, tab: "questions" })));
+  assert.doesNotMatch(words, /\b0 rows/);
+  assert.match(words, /No row is waiting for this\./);
+});
+
+test("a CSV place is a line and a column, without the table name csv", () => {
+  const state = load();
+  const file = state.files.find((f) => f.active);
+  file.name = "oddil.csv";
+  state.clean.rows[file.sha] = [{ table: "csv", row: "4", kind: "waiting", reason: "" }];
+  file.not_read = [];
+  const value = state.clean.payments[0].fields.amount;
+  Object.assign(value.proofs[0], { file_name: "oddil.csv", table: "csv", at: "L10:3", page: null, box: null });
+  const words = text(view(ui({ state, selected: `payments|${state.clean.payments[0].id}|amount` })));
+  assert.match(words, /oddil\.csv\s+line 10, column 3/);
+  assert.match(words, /Line 4: Waiting/);
+  assert.doesNotMatch(words, /\bcsv,|L10:3\b(?!\))/);
+});
