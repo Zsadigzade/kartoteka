@@ -22,6 +22,7 @@ class Strict(BaseModel):
 class Cell(Strict):
     at: str
     text: str  # "" = blank
+    formula: bool = False  # the text is a value the file stored for a formula
     page: int | None = None
     box: Box | None = None
 

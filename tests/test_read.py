@@ -3,10 +3,13 @@ import zipfile
 from datetime import date, datetime
 
 import openpyxl
+from openpyxl.worksheet.formula import ArrayFormula
 import pytest
 from fpdf import FPDF
 
 from evals.truth import _open
+from kartoteka.build import build
+from kartoteka.models import ColumnPlan, Import, TablePlan
 from kartoteka.read import Refused, page_png, read
 
 
@@ -163,3 +166,54 @@ def test_commas_in_titles_and_every_row(tmp_path, sign, titles):
 def test_comma_file_with_semicolons_in_cells():
     data = "SK Vrba\nJméno,Tým,Pozn.\nJan,A;B;C,x\nEva,A;B;C,y\nOta,A;B;C,z\n".encode()
     assert [c.text for c in read("a.csv", data)[0][0].rows[-1]] == ["Ota", "A;B;C", "z"]
+
+
+def stored_formula(rows, stored: dict[str, str]) -> bytes:
+    """A workbook whose formula cells hold a stored value, as Excel saves them; openpyxl writes none."""
+    book = openpyxl.Workbook()
+    for row in rows:
+        book.active.append(row)
+    saved, out = io.BytesIO(), io.BytesIO()
+    book.save(saved)
+    with zipfile.ZipFile(saved) as source, zipfile.ZipFile(out, "w") as target:
+        for name in source.namelist():
+            data = source.read(name)
+            for formula, value in stored.items():
+                data = data.replace(f"<f>{formula}</f><v />".encode(), f"<f>{formula}</f><v>{value}</v>".encode())
+            target.writestr(name, data)
+    return out.getvalue()
+
+
+def test_a_stored_formula_value_that_is_used_is_listed():
+    data = stored_formula([["Jméno a příjmení", "Datum platby", "Částka"], ["Jan Novák", "1.2.2026", "=400*2"],
+                           ["Jan Novák", "1.3.2026", 800], ["Celkem", None, "=C2+C3"]],
+                          {"400*2": "800", "C2+C3": "1600"})
+    tables, not_read = read("p.xlsx", data)
+    assert [c.text for c in tables[0].rows[1]][2] == "800" and not_read == []
+    plan = TablePlan(header_rows=[0], team_from_name=False, columns=[
+        ColumnPlan(column=i, field=f)
+        for i, f in enumerate(["member.full_name", "payment.paid_on", "payment.amount"])])
+    club = TablePlan(header_rows=[0], team_from_name=False, columns=[
+        ColumnPlan(column=0, field="member.full_name"), ColumnPlan(column=1, field="member.birth_date")])
+    members = read("a.csv", "Jméno a příjmení;Datum narození\nJan Novák;3.4.2014\n".encode())[0]
+    imports = [Import(sha=sha, file_name=name, tables=found, plans=[p], not_read=[], replayed=True)
+               for sha, name, found, p in (("a", "a.csv", members, club), ("p", "p.xlsx", tables, plan))]
+    clean = build(imports, {})
+    assert [p.fields["amount"].value for p in clean.payments] == [80000, 80000]
+    [problem] = clean.problems  # the total is not exported, so it is not listed
+    assert "formula" in problem.reason and [(c.at, c.raw) for c in problem.cells] == [("C2", "800")]
+
+
+def test_every_cell_of_an_array_formula_is_marked():
+    book = openpyxl.Workbook()
+    book.active.append(["Částka"])
+    book.active["A2"] = ArrayFormula("A2:A3", "=C1:C2")
+    book.active["A3"] = 800
+    out = io.BytesIO()
+    book.save(out)
+    saved, again = io.BytesIO(out.getvalue()), io.BytesIO()
+    with zipfile.ZipFile(saved) as source, zipfile.ZipFile(again, "w") as target:
+        for name in source.namelist():
+            target.writestr(name, source.read(name).replace(b"C1:C2</f><v />", b"C1:C2</f><v>800</v>"))
+    [table] = read("p.xlsx", again.getvalue())[0]
+    assert [row[0].formula for row in table.rows] == [False, True, True]

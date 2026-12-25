@@ -624,7 +624,19 @@ def assemble(checked: list[Checked], answers: dict[str, Answer]) -> Clean:
 
 
 def build(imports: list[Import], answers: dict[str, Answer]) -> Clean:
-    return assemble([check(imp, answers) for imp in imports], answers)
+    clean = assemble([check(imp, answers) for imp in imports], answers)
+    clean.problems += _computed(imports, clean)
+    return clean
+
+
+def _computed(imports: list[Import], clean: Clean) -> list[Problem]:
+    """Formula cells whose stored value is in a table: the value may be old, so a person sees each one."""
+    formulas = {(imp.sha, table.name, cell.at) for imp in imports for table in imp.tables
+                for row in table.rows for cell in row if cell.formula}
+    used = {(p.sha, p.table, p.at): p for record in (*clean.members, *clean.enrolments, *clean.payments)
+            for value in record.fields.values() for p in value.proofs}
+    return [Problem(reason=f"A formula in sheet {table}: the value the file stored for it was used, and it may be old.",
+                    cells=[used[sha, table, at]]) for sha, table, at in sorted(formulas & used.keys())]
 
 
 def check_answer(question: Question, value: dict[str, str]) -> str | None:

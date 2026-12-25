@@ -40,6 +40,7 @@ A record missing a required field is not exported; its row waits.
 - Addresses: `C7` in a sheet, `L12:3` in a CSV (line, column), `p3:L7` in a PDF (page, line).
 - `Proof.raw` is the stored value as text: a real Excel date gives `2014-04-03`, whatever Excel displays. `Value.value` is normalized.
 - Listed as not read: hidden or empty sheets, pages without text, formulas without a stored value.
+- A formula with a stored value is read as that value, which may be old: every such cell whose value is in a table is listed under the problems.
 - Refused, nothing saved: other file types, broken files, over 10 MB, over 5,000 rows (all sheets together), a file that is already active.
 - A form value must stand on its line as whole words, with its label on that line or the one above, a phone number must be the whole number of the line, and an amount the whole amount, with its sign and currency. A line with two values of one kind (two phones, dates or e-mails) is not read but listed with its address.
 

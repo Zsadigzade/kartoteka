@@ -9,7 +9,7 @@ from pathlib import Path
 
 import openpyxl
 import pdfplumber
-from openpyxl.utils import get_column_letter
+from openpyxl.utils import get_column_letter, range_boundaries
 
 from kartoteka.models import Cell, NotRead, Table
 
@@ -48,7 +48,7 @@ def page_png(data: bytes, page: int) -> bytes:
         return out.getvalue()
 
 
-def _grid(name: str, found: dict[tuple[int, int], str], address) -> Table:
+def _grid(name: str, found: dict[tuple[int, int], str], address, computed=frozenset()) -> Table:
     """found: (row, column) -> non-blank text. Keeps the filled rows and pads them to one width."""
     rows = sorted({row for row, _ in found})
     width = max(column for _, column in found)
@@ -57,7 +57,8 @@ def _grid(name: str, found: dict[tuple[int, int], str], address) -> Table:
     if len(rows) * width > MAX_CELLS:
         raise Refused("too many columns")
     return Table(name=name, kind="grid", rows=[
-        [Cell(at=address(row, column), text=found.get((row, column), "")) for column in range(1, width + 1)]
+        [Cell(at=address(row, column), text=found.get((row, column), ""), formula=(row, column) in computed)
+         for column in range(1, width + 1)]
         for row in rows])
 
 
@@ -81,7 +82,7 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
             not_read.append(NotRead(table=name, at="", reason="hidden sheet"))
             continue
         stored = values[name]
-        found, unstored = {}, []
+        found, unstored, computed, arrays = {}, [], set(), []
         # _cells: only the cells the file holds; iter_rows would create every cell up to the far corner
         for (row, column), cell in sorted(sheet._cells.items()):
             value = cell.value
@@ -90,10 +91,16 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
                 if value is None:
                     value = getattr(cell.value, "text", cell.value)  # an array formula is an object
                     unstored.append(NotRead(table=name, at=cell.coordinate, reason="formula without a stored value"))
+                else:
+                    computed.add((row, column))
+                    if ref := getattr(cell.value, "ref", None):  # an array formula fills a range from its first cell
+                        arrays.append(range_boundaries(ref))
             if (text := _stored(value)).strip():
                 found[row, column] = text
         if found:
-            tables.append(_grid(name, found, lambda row, column: f"{get_column_letter(column)}{row}"))
+            computed |= {(row, column) for row, column in found for left, top, right, bottom in arrays
+                         if top <= row <= bottom and left <= column <= right}
+            tables.append(_grid(name, found, lambda row, column: f"{get_column_letter(column)}{row}", computed))
             not_read += unstored
         else:
             not_read.append(NotRead(table=name, at="", reason="empty sheet"))
