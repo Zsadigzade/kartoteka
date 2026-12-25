@@ -186,9 +186,11 @@ def test_not_applicable():
 
 def test_counts_cards_once_and_open_questions():
     one, two = phone_question(), question("rows", "s|t", choice("2", ["data"]), choice("3", ["data"]), key="j")
-    answered = two.model_copy(update={"answer": {"2": "data"}})
+    answered = two.model_copy(update={"answer": {"2": "data", "3": "data"}})
     result = scored(world(), clean_of([], questions=[one, answered]), seen=[one, two, one])
     assert result.counts == {"question cards": 2, "single decisions": 3, "questions still open": 1}
+    half = two.model_copy(update={"answer": {"2": "data"}})  # a choice without a right option stays open
+    assert scored(world(), clean_of([], questions=[one, half]), seen=[]).counts["questions still open"] == 2
 
 
 @pytest.mark.parametrize("kind,right,offered,at,asked", [
@@ -236,6 +238,18 @@ def test_true_answer_rows_and_columns():
     assert true_answer(truth, q) == {"4": "member.phone", "9": "nothing"}
     q = question("columns", "s", choice("0", ["member.email"], [proof("L2:1")]))
     assert true_answer(truth, q) is None
+
+
+def test_true_answer_gives_a_field_to_one_column_only():
+    """The tool refuses the other answer, so the scorer must not use it."""
+    q = question("columns", "s", *(choice(c, ["member.phone", "nothing"], [proof(at)])
+                                   for c, at in (("4", "L2:5"), ("5", "L5:5"))))
+    assert true_answer(world(), q) == {"4": "member.phone", "5": "nothing"}
+
+
+def test_true_answer_first_and_last_name():
+    q = question("conflict", "m1|name", choice("value", ["Novák|Jan", "Jan|Novák"], [proof("L2:1"), proof("L2:2")]))
+    assert true_answer(world(), q) == {"value": "Jan|Novák"}
 
 
 def test_true_answer_date_order_and_conflict():

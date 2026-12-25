@@ -141,7 +141,8 @@ class _Book:
             case "conflict":
                 person = self.person(map(_proof_row, choice.cells))
                 field = question.subject.rpartition("|")[2]
-                best = self.people[person].fields.get(field) if person else None
+                true = self.people[person].fields if person else {}
+                best = f"{true.get('first_name')}|{true.get('last_name')}" if field == "name" else true.get(field)
             case "person":
                 best = self._right_person(choice, ids)
         return best if best in ids else None
@@ -162,20 +163,27 @@ class _Book:
         return next((o.id for o in born + same), None)
 
 
+def _once(question: Question, answer: dict[str, str]) -> dict[str, str]:
+    """The tool refuses one field for two columns: the first column gets it, the others nothing."""
+    if question.kind != "columns":
+        return answer
+    first = {field: choice for choice, field in reversed(answer.items())}
+    return {choice: field if first[field] == choice else "nothing" for choice, field in answer.items()}
+
+
 def first_answer(question: Question) -> dict[str, str]:
-    answer, taken = {}, set()
-    for choice in question.choices:
-        best = choice.options[0].id
-        if question.kind == "columns" and best != "nothing":
-            best, _ = ("nothing" if best in taken else best), taken.add(best)
-        answer[choice.id] = best
-    return answer
+    return _once(question, {choice.id: choice.options[0].id for choice in question.choices})
 
 
 def true_answer(truth: Truth, question: Question) -> dict[str, str] | None:
     book = _Book(truth)
     answer = {c.id: best for c in question.choices if (best := book.right(question, c)) is not None}
-    return answer or None
+    return _once(question, answer) or None
+
+
+def _open(question: Question) -> bool:
+    """Also when a choice was left out because it offered no right option."""
+    return len(question.answer or {}) < len(question.choices)
 
 
 class Resolved(Strict):
@@ -197,7 +205,7 @@ def resolve(imports: list[Import], answerer: Callable[[Question], dict[str, str]
                for q in clean.questions if q.key not in answers and (value := answerer(q))}
         if not new or rounds == 0:
             return Resolved(clean=clean, answers=answers, seen=list(seen.values()),
-                            left=[q for q in clean.questions if q.answer is None])
+                            left=[q for q in clean.questions if _open(q)])
         answers |= new
         rounds -= 1
 
@@ -385,6 +393,6 @@ def score(truth: Truth, output: Output, clean: Clean | None, checked: list[Check
     counts = {
         "question cards": len(cards) if clean else None,
         "single decisions": sum(len(q.choices) for q in cards.values()) if clean else None,
-        "questions still open": sum(q.answer is None for q in clean.questions) if clean else None,
+        "questions still open": sum(map(_open, clean.questions)) if clean else None,
     }
     return Score(shares=shares, counts=counts, wrong=wrong)
