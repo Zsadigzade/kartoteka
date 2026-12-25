@@ -158,7 +158,7 @@ Right before answers has no goal; the README prints next to it the share the gen
 ## 60-second demo
 
 - **0–8 s:** five ugly files drop in, labelled "replay"; clean tables appear.
-- **8–18 s:** click a birth date: its cell lights up. Click a guardian's phone: a box marks the form line.
+- **8–18 s:** click a birth date: its cell lights up. Click a phone that came from a form: a box marks the form line.
 - **18–26 s:** answer the date question; the table tennis section appears.
 - **26–48 s:** a payment from Petr Dvořák waits; he is a member and Ema's guardian. The tool says why it did not guess. Choose Ema: the payment appears, with this answer in its proof. Undo the office list: it waits again.
 - **48–60 s:** the accuracy table, with mistakes and unresolved fields.
