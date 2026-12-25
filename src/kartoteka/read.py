@@ -2,10 +2,12 @@
 
 import csv
 import io
+import zipfile
 from collections import Counter
 from datetime import date, datetime, time
 from math import prod
 from pathlib import Path
+from xml.etree import ElementTree
 
 import openpyxl
 import pdfplumber
@@ -16,6 +18,12 @@ from kartoteka.models import Cell, NotRead, Table
 MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
 MAX_CELLS = 1_000_000  # rows x width of a sheet: one value far to the right must not fill the memory
+# checked before the work, because a small file can grow into gigabytes (there is no process limit behind them)
+MAX_UNPACKED = 50 * 1024 * 1024  # all parts of a workbook
+MAX_BOOK_CELLS = 500_000  # cells openpyxl would make, in all sheets
+MAX_PAGES = 300
+MAX_SIDE = 1700  # points, a little over A2: a page is drawn at 150 dots per inch
+MAX_PIXELS = 40_000_000  # one picture on a page: A4 scanned at 600 dots per inch
 
 
 class Refused(Exception):
@@ -72,7 +80,30 @@ def _stored(value) -> str:
     return value.isoformat() if type(value) is date else str(value)
 
 
+def _check_book(data: bytes) -> None:
+    with zipfile.ZipFile(io.BytesIO(data)) as book:
+        if sum(part.file_size for part in book.infolist()) > MAX_UNPACKED:  # zipfile never reads past file_size
+            raise Refused("too large when unpacked")
+        cells = 0
+        for part in book.infolist():
+            try:
+                with book.open(part) as stream:
+                    for _, element in ElementTree.iterparse(stream):
+                        tag = element.tag.rpartition("}")[2]
+                        if tag == "c":
+                            cells += 1
+                        elif tag in ("mergeCell", "hyperlink") and element.get("ref"):  # openpyxl fills the range
+                            left, top, right, bottom = range_boundaries(element.get("ref"))
+                            cells += (right - left + 1) * (bottom - top + 1)
+                        element.clear()
+                        if cells > MAX_BOOK_CELLS:
+                            raise Refused("too many cells")
+            except ElementTree.ParseError:
+                continue  # a picture or another part that is not XML
+
+
 def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
+    _check_book(data)
     values = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
     formulas = openpyxl.load_workbook(io.BytesIO(data))
     tables, not_read = [], []
@@ -155,7 +186,13 @@ def _csv(data: bytes) -> tuple[list[Table], list[NotRead]]:
 def _pdf(data: bytes) -> tuple[list[Table], list[NotRead]]:
     tables, not_read = [], []
     with pdfplumber.open(io.BytesIO(data)) as pdf:
+        if len(pdf.pages) > MAX_PAGES:
+            raise Refused(f"over {MAX_PAGES} pages")
         for number, page in enumerate(pdf.pages, start=1):
+            if max(page.width, page.height) > MAX_SIDE:
+                raise Refused(f"page {number} is too large")
+            if any(width * height > MAX_PIXELS for width, height in (image["srcsize"] for image in page.images)):
+                raise Refused(f"page {number} holds a picture that is too large")
             left, top = page.bbox[0], page.bbox[1]
             rows = []
             for i, line in enumerate(page.extract_text_lines(return_chars=False), start=1):

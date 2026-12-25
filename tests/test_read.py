@@ -3,11 +3,14 @@ import zipfile
 from datetime import date, datetime
 
 import openpyxl
+import pdfplumber
 from openpyxl.worksheet.formula import ArrayFormula
 import pytest
 from fpdf import FPDF
+from PIL import Image
 
 from evals.truth import _open
+from kartoteka import read as reader
 from kartoteka.build import build
 from kartoteka.models import ColumnPlan, Import, TablePlan
 from kartoteka.read import Refused, page_png, read
@@ -217,3 +220,50 @@ def test_every_cell_of_an_array_formula_is_marked():
             target.writestr(name, source.read(name).replace(b"C1:C2</f><v />", b"C1:C2</f><v>800</v>"))
     [table] = read("p.xlsx", again.getvalue())[0]
     assert [row[0].formula for row in table.rows] == [False, True, True]
+
+
+def xlsx_of(change) -> bytes:
+    book = openpyxl.Workbook()
+    book.active.append(["Jan"])
+    change(book.active)
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+def refused_before_the_work(monkeypatch, name, data, reason):
+    def worked(*args, **kwargs):
+        raise AssertionError("the work had started")
+
+    monkeypatch.setattr(openpyxl, "load_workbook", worked)
+    monkeypatch.setattr(pdfplumber.page.Page, "extract_text_lines", worked)
+    with pytest.raises(Refused, match=reason):
+        read(name, data)
+
+
+def test_a_small_workbook_that_unpacks_into_millions_of_cells(monkeypatch):
+    # openpyxl makes a cell for every place of a merged range while it loads
+    data = xlsx_of(lambda sheet: sheet.merged_cells.add("A2:XFD9999"))
+    assert len(data) < 20_000
+    refused_before_the_work(monkeypatch, "a.xlsx", data, "cells")
+
+
+def test_a_workbook_too_large_when_unpacked(monkeypatch):
+    monkeypatch.setattr(reader, "MAX_UNPACKED", 1000)
+    refused_before_the_work(monkeypatch, "a.xlsx", xlsx_of(lambda sheet: None), "unpacked")
+
+
+@pytest.mark.parametrize("pages, size, reason", [(301, "A4", "pages"), (1, (3000, 200), "too large")])
+def test_pdf_limits_on_pages(monkeypatch, pages, size, reason):
+    pdf = FPDF(unit="pt", format=size)
+    for _ in range(pages):
+        pdf.add_page()
+    refused_before_the_work(monkeypatch, "a.pdf", bytes(pdf.output()), reason)
+
+
+def test_pdf_limit_on_a_picture(monkeypatch):
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.image(Image.new("1", (400, 300)), x=10, y=10, w=20)
+    monkeypatch.setattr(reader, "MAX_PIXELS", 100_000)
+    refused_before_the_work(monkeypatch, "a.pdf", bytes(pdf.output()), "picture")
