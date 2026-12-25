@@ -72,7 +72,9 @@ def _csv(clean: Clean, table: str) -> bytes:
 
 def create_app(store: Store, model: Model, actor: str, sample: Path, results: Path) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    lock = threading.Lock()  # one request at a time reads or changes the history; pdfium is not thread safe either
+    # one request at a time reads or changes the history; pdfium is not thread safe either
+    # shortcut: in live mode the page waits while the model reads an upload; lock only the saving if that hurts
+    lock = threading.Lock()
 
     app.add_middleware(RequestBodyLimitMiddleware, max_body_size=MAX_BODY)
 
