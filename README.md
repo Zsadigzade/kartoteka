@@ -19,22 +19,23 @@ name. Somebody has to decide what belongs together. kartoteka does the sure part
 
 ## How often it is wrong
 
-Four made-up clubs were kept hidden while the rules were written, and measured once, on 25 December 2026. "Right" counts
-fields: a name, a date, a contact, a team, an amount.
+Four made-up clubs were kept hidden while the rules were written. Their answers from the model were recorded once, on
+25 December 2026. "Right" counts fields: a name, a date, a contact, a team, an amount.
 
 | Hidden club | One prompt with all rows: right | its payments with the wrong person | kartoteka before any answer: right | kartoteka after correct answers: right | its payments with the wrong person | Decisions a person makes |
 |---|---|---|---|---|---|---|
 | 1, clean files | 240 of 240 | 0 of 14 | 240 of 240 | 240 of 240 | 0 of 14 | 0 |
-| 2, German headers | 311 of 313 | 2 of 18 | 0 of 313 | 313 of 313 | 0 of 18 | 24 |
-| 3, shortened headers | 227 of 229 | 2 of 11 | 16 of 229 | 229 of 229 | 0 of 11 | 22 |
+| 2, German headers | 311 of 313 | 1 of 18, 1 with nobody | 0 of 313 | 313 of 313 | 0 of 18 | 24 |
+| 3, shortened headers | 227 of 229 | 1 of 11, 1 with nobody | 16 of 229 | 229 of 229 | 0 of 11 | 22 |
 | 4, written without the generator | 286 of 286 | 0 of 24 | 84 of 286 | 241 of 286 | 0 of 24 | 21 |
 
 **What this says:**
 
 - kartoteka exported no wrong value, merged no two people and gave no payment to the wrong person in these four clubs,
   before and after the answers.
-- **A single prompt with all rows is very good too.** It got 1,064 of 1,068 fields right and asked nothing. It also turned
-  two people into one in club 2 and in club 3, and gave 4 of 67 payments to the wrong person, and nothing in its answer says which ones.
+- **A single prompt with all rows is very good too.** It got 1,064 of 1,068 fields right, exported no wrong field and asked
+  nothing. It gave 2 of 67 payments to the wrong person and left 2 more without a person. So these numbers do not show
+  that kartoteka reads better. What it adds is a source for every value and a question where the files leave a doubt.
 - The price of being sure is work. With unknown headers, kartoteka fills almost nothing until somebody answers.
 - **Missed goal:** at most 20 decisions per club. Clubs 2 and 3 needed 24 and 22.
 - The 45 fields missing in club 4 are its phone numbers. They all start with `+420 000`, which no Czech number does, so
@@ -44,9 +45,15 @@ fields: a name, a date, a contact, a team, an amount.
 
 **All clubs are made up, so these numbers do not prove how it does on real files.**
 
-How the test was kept honest: another model (Codex) wrote the layouts of clubs 1 to 3 and all of club 4. Their files and
-right answers were committed under the tag `heldout-frozen` before the planner, the checker and the builder existed, and
-the results were committed as they came out. All numbers are [at the end](#all-numbers).
+How the test was kept honest: another model (Codex) wrote the layouts of clubs 1 to 3 and all of club 4. The history shows
+that their files and right answers were committed under the tag `heldout-frozen` before the planner, the checker and the
+builder. It cannot show that nobody looked; that nobody did is my word. The generator, the word lists and the scoring were
+there before the tag, so clubs 1 to 3 are new layouts of a known design, and club 4 is the harder test.
+
+**Changed after the measurement:** a review found that the scoring was unfair to the single prompt (it counted 2 wrong
+merges and 4 wrong payment owners) and found faults in kartoteka that these clubs do not trigger. Both were repaired and
+the same saved answers were scored again. No number of kartoteka changed. The first results are in
+[evals/results-first.json](evals/results-first.json), all numbers are [at the end](#all-numbers).
 
 ## How it works
 
@@ -82,6 +89,10 @@ own.
 Tests: `uv run pytest` and `node --test tests/view.test.mjs`. They never call a model. `uv run python -m evals.run dev`
 builds the numbers of the two development clubs again.
 
+**What stays on your computer:** every imported file, the answers and the history lie in a database in your user folder
+(`%LOCALAPPDATA%\kartoteka` on Windows), and in live mode also the text sent to the model. Undo takes a file out of the
+tables, not off the disk. Delete that folder to remove everything.
+
 ## What it does not do
 
 - Two people with the same name and the same birth date stay one person.
@@ -93,7 +104,9 @@ builds the numbers of the two development clubs again.
 - Excel shows an exported phone number like +420777123456 as a plain number and drops the plus sign.
 - There is no login. The history keeps the name the operator typed. The app's own connections refuse to change the
   history, but it is not tamper-proof.
-- No `.xls`, no formulas, no refunds, no other currencies, no member numbers. It has never run at a real club.
+- A formula is not calculated. The value that Excel stored is used and listed as a problem, because it can be old.
+- `Petr Dvořák PhD` without dots is read as the last name `PhD`.
+- No `.xls`, no refunds, no other currencies, no member numbers. It has never run at a real club.
 
 ## Others
 
