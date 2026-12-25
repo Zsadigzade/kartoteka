@@ -26,6 +26,7 @@ export function errorText(status, detail) {
   if (status === 403) return "The program refused this page. Open it again from the address the program printed.";
   if (status === 404) return "That is not there any more. Reload the page.";
   if (status === 409) return "That question is no longer open, so nothing was saved.";
+  if (status === 413) return "These files are too big to add at once, so nothing was saved. Add fewer files at a time.";
   if (status === 422) return typeof detail === "string" && detail ? `${detail.replace(/\.?$/, ".")}` : "That answer cannot be used. Change it and save again.";
   return "Something went wrong in the program. Nothing was saved. Try again.";
 }

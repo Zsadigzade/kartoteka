@@ -135,11 +135,12 @@ test("a name with <b> stays text", () => {
 });
 
 test("errors are plain sentences", () => {
-  for (const status of [0, 403, 404, 409, 422, 500]) {
+  for (const status of [0, 403, 404, 409, 413, 422, 500]) {
     const sentence = errorText(status);
     assert.match(sentence, /^[A-Z].*\.$/);
     assert.doesNotMatch(sentence, /\d{3}/);
   }
+  assert.match(errorText(413), /too big.*Add fewer files/);
   assert.match(errorText(422, "Two columns cannot both be the phone."), /Two columns cannot both be the phone\./);
   assert.doesNotMatch(errorText(422, [{ loc: ["body"] }]), /object|loc/);
 });
