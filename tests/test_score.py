@@ -351,9 +351,9 @@ def test_guess_form():
     lines = ["Přihláška", "Jméno a příjmení: Jan Novák", "Telefon", "700 000 001"]
     table = Table(name="page 1", kind="form",
                   rows=[[Cell(at=f"p1:L{i}", text=text)] for i, text in enumerate(lines, start=1)])
-    assert guess("f.pdf", [table]) == [FormAnswer(items=[
-        FormItem(field="member.full_name", label="Jméno a příjmení", value="Jan Novák", line=2),
-        FormItem(field="member.phone", label="Telefon", value="700 000 001", line=4)])]
+    assert guess("f.pdf", [table]) == [FormAnswer(items=[  # plans count list positions from 0
+        FormItem(field="member.full_name", label="Jméno a příjmení", value="Jan Novák", line=1),
+        FormItem(field="member.phone", label="Telefon", value="700 000 001", line=3)])]
 
 
 def test_one_prompt():

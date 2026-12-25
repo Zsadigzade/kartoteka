@@ -22,7 +22,7 @@ def _field(label: str):
 
 
 def _form(table: Table) -> FormAnswer:
-    lines = iter((row[0].text, int(row[0].at.partition(":L")[2])) for row in table.rows)
+    lines = iter((row[0].text, i) for i, row in enumerate(table.rows))  # a plan counts lines from 0
     items = []
     for text, line in lines:
         label, colon, value = text.partition(":")
