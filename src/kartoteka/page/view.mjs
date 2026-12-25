@@ -56,9 +56,12 @@ function show(state, field, value) {
 export const which = (state) => (state?.sample ? "?sample=1" : "");
 
 // ref: "members|id|field", "choice|key|choiceId", "option|key|choiceId|optionId" or "problem|index"
+// each part is encoded: a disputed name's option id is "First|Last"
+const toRef = (...parts) => parts.map(encodeURIComponent).join("|");
+
 export function lookup(state, ref) {
   if (!ref) return null;
-  const [kind, a, b, c] = ref.split("|");
+  const [kind, a, b, c] = ref.split("|").map(decodeURIComponent);
   if (kind === "problem") {
     const problem = state.clean.problems[Number(a)];
     return problem ? { title: problem.reason, proofs: problem.cells, answers: [] } : null;
@@ -125,7 +128,7 @@ function table(state, name) {
           h("thead", {}, h("tr", {}, COLUMNS[name].map(([, label]) => h("th", { scope: "col" }, label)))),
           h("tbody", {}, records.map((record) => h("tr", {}, COLUMNS[name].map(([field]) => {
             const value = record.fields[field];
-            const ref = `${name}|${record.id}|${field}`;
+            const ref = toRef(name, record.id, field);
             return h("td", { class: field === "amount" ? "number" : /date|phone|paid_on/.test(field) ? "fixed" : undefined },
               value && proofButton(ref, show(state, field, value.value), `v-${ref}`, { class: "value" }));
           })))))));
@@ -174,14 +177,14 @@ function card(ui, question) {
       : question.rows === 1 ? "1 row depends on this." : `${question.rows} rows depend on this.`),
     question.choices.map((choice) => h("fieldset", {},
       h("legend", {}, choice.label),
-      evidence(`choice|${key}|${choice.id}`, choice.cells, `c-${key}-${choice.id}`),
+      evidence(toRef("choice", key, choice.id), choice.cells, `c-${key}-${choice.id}`),
       choice.options.map((option, i) => h("div", { class: "option" },
         h("label", {},
           h("input", { type: "radio", id: `r-${key}-${choice.id}-${option.id}`, name: `${key}:${choice.id}`, value: option.id,
             "data-change": "pick", "data-key": key, "data-choice": choice.id, checked: picked[choice.id] === option.id }),
           h("span", {}, option.label),
           i === 0 && question.suggest !== false && h("span", { class: "tag" }, "suggested")),
-        option.cells.length > 0 && proofButton(`option|${key}|${choice.id}|${option.id}`, "see source",
+        option.cells.length > 0 && proofButton(toRef("option", key, choice.id, option.id), "see source",
           `o-${key}-${choice.id}-${option.id}`, { class: "link", "aria-label": `See source for ${option.label}` }))))),
     ui.cardErrors[key] && h("p", { class: "error" }, ui.cardErrors[key]),
     h("button", { type: "submit", class: "primary", id: `save-${key}`, disabled: ui.busy },

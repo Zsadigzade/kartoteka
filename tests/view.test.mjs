@@ -312,3 +312,14 @@ test("accuracy: systems by their short names, hidden clubs first", () => {
   assert.match(words, /2 one prompt with all rows/);
   assert.ok(words.indexOf("heldout-1") < words.indexOf("dev-1"));
 });
+
+test("the source of an option whose id holds the separator", () => {
+  const state = load();
+  const question = state.clean.questions.find((q) => q.choices[0].options.some((o) => o.cells.length));
+  const [choice] = question.choices;
+  const option = choice.options.find((o) => o.cells.length);
+  option.id = "Jan|Novák 100%"; // a disputed name's option is "First|Last"
+  const button = all(view(ui({ state, tab: "questions" })), ([, a]) => a["data-do"] === "proof")
+    .find(([, a]) => a.id === `o-${question.key}-${choice.id}-${option.id}`);
+  assert.equal(lookup(state, button[1]["data-arg"])?.proofs, option.cells);
+});
