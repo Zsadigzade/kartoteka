@@ -52,6 +52,9 @@ function show(state, field, value) {
   return field === "amount" ? money(value) : String(value);
 }
 
+// which history a request means: the sample club has its own
+export const which = (state) => (state?.sample ? "?sample=1" : "");
+
 // ref: "members|id|field", "choice|key|choiceId", "option|key|choiceId|optionId" or "problem|index"
 export function lookup(state, ref) {
   if (!ref) return null;
@@ -115,7 +118,7 @@ function table(state, name) {
   return h("section", { "aria-labelledby": `${name}-title` },
     h("div", { class: "bar" },
       h("h3", { id: `${name}-title` }, `${TITLES[name]} (${records.length})`),
-      h("a", { class: "button", href: `/api/export/${name}.csv`, download: "" }, "Download CSV")),
+      h("a", { class: "button", href: `/api/export/${name}.csv${which(state)}`, download: "" }, "Download CSV")),
     records.length === 0 ? h("p", { class: "quiet" }, "Nothing here yet.") :
       h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": `${TITLES[name]} table` },
         h("table", {},
@@ -248,7 +251,7 @@ function source(ui, proof) {
         : isCsv(proof.file_name) ? place(proof.at) : `${proof.table}, ${pdf ? "line" : "cell"} ${proof.at}`),
     h("p", { class: "raw" }, "In the file: ", h("strong", {}, proof.raw)),
     pdf ? h("div", { class: "page" },
-      h("img", { src: `/api/files/${proof.sha}/pages/${proof.page}.png`, alt: `Page ${proof.page} of ${proof.file_name} with the line marked` }),
+      h("img", { src: `/api/files/${proof.sha}/pages/${proof.page}.png${which(ui.state)}`, alt: `Page ${proof.page} of ${proof.file_name} with the line marked` }),
       h("span", { class: "box", style: `left:${percent(left)};top:${percent(top)};width:${percent(right - left)};height:${percent(bottom - top)}` }))
       : loaded?.error ? h("p", { class: "error" }, loaded.error)
         : loaded ? excerpt(proof, loaded) : null);
@@ -277,7 +280,13 @@ export function view(ui) {
       h("p", {}, "Not added:"),
       h("ul", {}, ui.refused.map((r) => h("li", {}, r.reason)))),
     ui.busy && h("p", { class: "busy" }, "Working."));
-  const head = h("header", {}, h("h1", {}, "Kartoteka"), h("p", { class: "quiet" }, "The club's card index"));
+  const head = h("header", {}, h("h1", {}, "Kartoteka"),
+    h("p", { class: "quiet" }, ui.state?.sample ? "The made-up sample club" : "Your club's card index"),
+    ui.state?.sample && [
+      h("p", { class: "error" }, "You are looking at the sample: every name here is made up. Files you add go into your own card index, not into this one."),
+      h("button", { type: "button", "data-do": "own", id: "own", disabled: ui.busy }, "Close the sample")],
+    ui.state?.holds_sample && h("p", { class: "error" },
+      "Your card index holds files of the made-up sample club. Its names are mixed into your tables. Press Undo on those files before you add your own."));
   if (!ui.state) return h("div", { class: "app" }, head, h("main", {}, messages));
 
   const empty = ui.state.files.length === 0;

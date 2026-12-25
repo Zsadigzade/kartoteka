@@ -34,6 +34,16 @@ test("first sight: drop zone, sample button and the live-mode sentence", () => {
   assert.equal(did(tree, "sample").length, 1);
 });
 
+test("the page says which card index is open, and every link of the sample asks for the sample", () => {
+  assert.match(text(view(ui())), /Your club's card index/);
+  assert.equal(did(view(ui()), "own").length, 0);
+  const sample = view(ui({ state: { ...load(), sample: true } }));
+  assert.match(text(sample), /every name here is made up/);
+  assert.equal(did(sample, "own").length, 1);
+  for (const [, a] of tags(sample, "a")) assert.match(a.href, /\.csv\?sample=1$/);
+  assert.match(text(view(ui({ state: { ...load(), holds_sample: true } }))), /holds files of the made-up sample club/);
+});
+
 test("files show replay and undo; an undone file cannot be undone", () => {
   const tree = view(ui());
   assert.match(text(tree), /The demo replays saved answers\. New files need live mode\./);

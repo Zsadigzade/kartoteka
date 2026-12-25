@@ -23,7 +23,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     model = Recorded(RECORDINGS, ClaudeCli() if args.live else None, data / "recordings")
     args.db.parent.mkdir(parents=True, exist_ok=True)
-    print(f"history and imported files: {args.db.resolve()}\nanswers of live mode: {model.save}", flush=True)
+    print(f"history and imported files: {args.db.resolve()}\nthe sample club has its own history, "
+          f"{args.db.stem}-sample.db beside it\nanswers of live mode: {model.save}", flush=True)
     app = create_app(Store(args.db), model, args.actor, ROOT / "packs" / "dev-1", ROOT / "evals" / "results.json")
     uvicorn.run(app, host="127.0.0.1", port=args.port)
 

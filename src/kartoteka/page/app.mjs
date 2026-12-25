@@ -1,5 +1,5 @@
 // Calls the API and turns view()'s arrays into elements. File text only ever becomes text nodes.
-import { emptyUi, errorText, lookup, picks, view } from "./view.mjs";
+import { emptyUi, errorText, lookup, picks, view, which } from "./view.mjs";
 
 export function toElement(node, doc) {
   if (!Array.isArray(node)) return doc.createTextNode(String(node));
@@ -44,16 +44,22 @@ export function makeApp({ fetch, draw }) {
     draw();
   }
 
+  // the other history: nothing picked, drafted or loaded in this one carries over
+  function show(state) {
+    if (ui.state && ui.state.sample !== state.sample) Object.assign(ui, { selected: null, drafts: {}, tables: {} });
+    ui.state = state;
+  }
+
   async function reload() {
     try {
-      ui.state = await call("/api/state");
+      show(await call(`/api/state${which(ui.state)}`));
     } catch (error) {
       ui.message ||= say(error);
     }
     draw();
   }
 
-  const added = (result) => Object.assign(ui, { state: result.state, refused: result.refused });
+  const added = (result) => { show(result.state); ui.refused = result.refused; };
 
   return {
     ui,
@@ -69,7 +75,8 @@ export function makeApp({ fetch, draw }) {
       return change(async () => added(await call("/api/files", { method: "POST", body: form })));
     },
     sample: () => change(async () => added(await call("/api/sample", { method: "POST" }))),
-    undo: (sha) => change(async () => { ui.state = await call(`/api/files/${sha}/undo`, { method: "POST" }); },
+    own: () => change(async () => show(await call("/api/state"))),
+    undo: (sha) => change(async () => { ui.state = await call(`/api/files/${sha}/undo${which(ui.state)}`, { method: "POST" }); },
       async (error) => { ui.message = say(error); if (error.status === 404) await reload(); }),
     pick(key, choice, option) {
       (ui.drafts[key] ??= {})[choice] = option;
@@ -83,7 +90,7 @@ export function makeApp({ fetch, draw }) {
         return draw();
       }
       return change(async () => {
-        ui.state = await call("/api/answers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, value }) });
+        ui.state = await call(`/api/answers${which(ui.state)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, value }) });
         delete ui.drafts[key];
       }, async (error) => {
         if (error.status !== 409 && error.status !== 404) {
@@ -117,7 +124,7 @@ export function makeApp({ fetch, draw }) {
         const name = `${proof.sha}/${proof.table}`;
         if (proof.box || proof.at === "sheet name" || (ui.tables[name] && !ui.tables[name].error)) continue;
         try {
-          ui.tables[name] = await call(`/api/files/${proof.sha}/tables/${encodeURIComponent(proof.table)}`);
+          ui.tables[name] = await call(`/api/files/${proof.sha}/tables/${encodeURIComponent(proof.table)}${which(ui.state)}`);
         } catch (error) {
           ui.tables[name] = { error: say(error) };
         }
@@ -168,6 +175,7 @@ function start() {
     else if (action === "tab") app.tab(arg);
     else if (action === "undo") app.undo(arg);
     else if (action === "sample") app.sample();
+    else if (action === "own") app.own();
     else if (action === "reload") app.load();
   });
   root.addEventListener("change", (event) => {

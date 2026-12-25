@@ -188,6 +188,8 @@ class State(Strict):
     files: list[FileSummary]
     clean: Clean
     history: list[Event]
+    sample: bool = False  # this is the made-up sample club, which has a history of its own
+    holds_sample: bool = False  # the own history holds files of the sample, from an earlier version
 
 
 def row_of(at: str) -> str:

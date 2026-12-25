@@ -55,9 +55,13 @@ def state(web):
     return web.get("/api/state").json()
 
 
-def answer(web, question, value=None):
+def answer(web, question, value=None, sample=False):
     value = value or {choice["id"]: choice["options"][0]["id"] for choice in question["choices"]}
-    return web.post("/api/answers", json={"key": question["key"], "value": value})
+    return web.post("/api/answers?sample=1" if sample else "/api/answers", json={"key": question["key"], "value": value})
+
+
+def sample_store(folder):
+    return Store(folder / "k-sample.db")
 
 
 def kinds(store):
@@ -80,13 +84,12 @@ def test_drop_five_files(tmp_path):
 
 
 def test_sample_twice(tmp_path):
-    web, store = client(tmp_path)
+    web, _ = client(tmp_path)
     first = web.post("/api/sample").json()
     assert first["refused"] == [] and [f["name"] for f in first["state"]["files"]] == FIVE
+    # pressed again (after a reload of the page, say), the button only opens the sample
     again = web.post("/api/sample").json()
-    assert [r["name"] for r in again["refused"]] == FIVE
-    assert all(r["reason"] == f"{r['name']}: this file is already imported" for r in again["refused"])
-    assert again["state"] == first["state"] and kinds(store) == ["import"] * 5
+    assert again == first and kinds(sample_store(tmp_path)) == ["import"] * 5
 
 
 def test_broken_file_beside_good_ones(tmp_path):
@@ -108,16 +111,17 @@ def test_too_much_at_once(tmp_path):
 
 
 def test_old_tab(tmp_path):
-    web, store = client(tmp_path)
+    web, _ = client(tmp_path)
     found = web.post("/api/sample").json()["state"]
+    store = sample_store(tmp_path)
     question = next(q for q in found["clean"]["questions"] if q["kind"] == "date_order")
     sha = next(f["sha"] for f in found["files"] if f["name"] == "stolni_tenis.csv")
-    assert web.post(f"/api/files/{sha}/undo").status_code == 200
+    assert web.post(f"/api/files/{sha}/undo?sample=1").status_code == 200
     before = kinds(store)
-    reply = answer(web, question)
+    reply = answer(web, question, sample=True)
     assert reply.status_code == 409 and kinds(store) == before
-    assert web.post(f"/api/files/{sha}/undo").status_code == 404
-    assert web.post("/api/files/nothing/undo").status_code == 404
+    assert web.post(f"/api/files/{sha}/undo?sample=1").status_code == 404
+    assert web.post("/api/files/nothing/undo?sample=1").status_code == 404
     assert kinds(store) == before
 
 
@@ -189,7 +193,7 @@ def test_no_formula_where_a_spreadsheet_splits_inside_a_cell():
 def test_csv_payments(tmp_path):
     web, _ = client(tmp_path)
     web.post("/api/sample")
-    reply = web.get("/api/export/payments.csv").content.decode("utf-8-sig")
+    reply = web.get("/api/export/payments.csv?sample=1").content.decode("utf-8-sig")
     header, first, *_ = list(csv.reader(io.StringIO(reply, newline="")))
     assert header == ["member", "member_birth_date", "paid_on", "amount_czk"]
     assert " " in first[0] and first[3].endswith(".00") and float(first[3]) > 0
@@ -253,14 +257,14 @@ def test_at_once(tmp_path):
 def test_source_of_a_value(tmp_path):
     web, _ = client(tmp_path)
     files = {f["name"]: f["sha"] for f in web.post("/api/sample").json()["state"]["files"]}
-    grid = web.get(f"/api/files/{files['clenove.xlsx']}/tables/List1").json()
+    grid = web.get(f"/api/files/{files['clenove.xlsx']}/tables/List1?sample=1").json()
     assert grid["kind"] == "grid" and grid["rows"][0][0]["at"].startswith("A")
-    page = web.get(f"/api/files/{files['prihlasky.pdf']}/pages/1.png")
+    page = web.get(f"/api/files/{files['prihlasky.pdf']}/pages/1.png?sample=1")
     assert page.headers["content-type"] == "image/png" and page.content.startswith(b"\x89PNG")
     for path in (f"/api/files/{files['clenove.xlsx']}/tables/no", "/api/files/no/tables/List1",
                  f"/api/files/{files['prihlasky.pdf']}/pages/99.png", f"/api/files/{files['clenove.xlsx']}/pages/1.png",
                  "/api/files/no/pages/1.png"):
-        assert web.get(path).status_code == 404, path
+        assert web.get(path + "?sample=1").status_code == 404, path
 
 
 def test_page_files_and_accuracy(tmp_path):
@@ -275,3 +279,52 @@ def test_page_files_and_accuracy(tmp_path):
     shown = [{"club": "dev-1", "group": "development", "system": 1, "shares": {}, "counts": {}}]
     (tmp_path / "results.json").write_text(json.dumps(shown), encoding="utf-8", newline="\n")
     assert web.get("/api/accuracy").json() == shown
+
+
+def own_csv(name="Zora"):
+    rows = [["Jméno", "Příjmení", "Datum narození"], [name, "Vlastní", "3. 4. 2014"]]
+    return ("own.csv", table(rows))
+
+
+OWN = dict(own=["member.first_name", "member.last_name", "member.birth_date"])
+
+
+def members(found):
+    return sorted(m["fields"]["last_name"]["value"] for m in found["clean"]["members"])
+
+
+def test_sample_and_own_files_never_share_tables(tmp_path):
+    web, store = client(tmp_path, Hand(**OWN))
+    sample = web.post("/api/sample").json()["state"]
+    assert sample["sample"] is True
+    found = upload(web, own_csv())["state"]  # with the sample open, an upload goes into the own history
+    assert found["sample"] is False and [f["name"] for f in found["files"]] == ["own.csv"]
+    assert members(found) == ["Vlastní"] and kinds(store) == ["import"]
+    assert "Vlastní" not in web.get("/api/export/members.csv?sample=1").content.decode("utf-8-sig")
+    assert "Vlastní" not in members(web.get("/api/state?sample=1").json())
+    # own files first, then the sample button
+    again = web.post("/api/sample").json()["state"]
+    assert again["sample"] is True and [f["name"] for f in again["files"]] == FIVE
+    assert state(web) == found
+
+
+def test_a_sample_file_does_not_join_a_real_club(tmp_path):
+    web, store = client(tmp_path, Hand(**OWN))
+    upload(web, own_csv())
+    reply = upload(web, "platby.xlsx")
+    assert [r["name"] for r in reply["refused"]] == ["platby.xlsx"] and kinds(store) == ["import"]
+
+
+def test_history_that_already_holds_the_sample(tmp_path):
+    web, store = client(tmp_path, Hand(**OWN))
+    upload(web, *FIVE)  # as an earlier version's sample button left it
+    found = state(web)
+    assert found["holds_sample"] is True and found["sample"] is False
+    reply = upload(web, own_csv())
+    assert "sample" in reply["refused"][0]["reason"] and "Undo" in reply["refused"][0]["reason"]
+    assert kinds(store) == ["import"] * 5  # nothing is removed without being asked
+    for file in found["files"]:
+        web.post(f"/api/files/{file['sha']}/undo")
+    after = upload(web, own_csv())
+    assert after["refused"] == [] and members(after["state"]) == ["Vlastní"]
+    assert after["state"]["holds_sample"] is False
