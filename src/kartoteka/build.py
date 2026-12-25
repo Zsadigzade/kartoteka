@@ -8,8 +8,8 @@ from itertools import combinations, permutations
 from typing import get_args
 
 from kartoteka.check import WORDS, check
-from kartoteka.fields import (NAME_LIMIT, WHOLE_NAMES, YOUNGER_OLDER, fitting, fold, name_score, parse, read_date,
-                              split_name)
+from kartoteka.fields import (NAME_LIMIT, WHOLE_NAMES, YOUNGER_OLDER, fitting, fold, name_score, parse, proves,
+                              read_date, split_name)
 from kartoteka.models import (Answer, Checked, Choice, Clean, DataRow, Import, Kind, Option, Problem, Proof, Question,
                               Record, Value, make_question)
 
@@ -29,6 +29,7 @@ class _Row:
     data: DataRow
     name: tuple[str, str] | None  # (first, last)
     key: str  # the name as _same writes it
+    ordered: bool = False  # the file shows which word is the first name: two columns, a comma or capitals
     born: str | None = None
     paid: str | None = None
     wait: str | None = None  # why the whole row waits
@@ -49,6 +50,7 @@ class _Member:
     rows: list[_Row]  # every row of this person
     names: set[str]  # every way a member row writes the name
     guardians: list[set[str]]  # the words of each guardian cell
+    orders: set[tuple[str, str]]  # (first, last) as _order writes them
     keys: list[str]  # person and name answers that decided who this is
     name_keys: list[str]
 
@@ -65,6 +67,11 @@ def _same(name: str) -> str:
 def _plain(key: str) -> str:
     """Without "ml.", "st." and degrees: other files often leave them out, so they never decide alone who is meant."""
     return " ".join(word for word in key.split() if word not in SUFFIXES)
+
+
+def _order(name: tuple[str, str]) -> tuple[str, str]:
+    """(first, last) for comparing: which words are which, without "ml.", "st." and degrees."""
+    return _plain(_same(name[0])), _plain(_same(name[1]))
 
 
 def _similar(a: str, b: str) -> bool:
@@ -202,7 +209,9 @@ def _read(data: DataRow) -> _Row:
         found.append(parts if all(parts) else None)
     if not found or None in found or len({_same(" ".join(name)) for name in found}) > 1:
         return _Row(data, None, "")
-    return _Row(data, found[0], _same(" ".join(found[0])))
+    ordered = "member.first_name" in data.cells and "member.last_name" in data.cells or any(
+        proves(name, data.cells[name].raw) for name in WHOLE_NAMES if name in data.cells)
+    return _Row(data, found[0], _same(" ".join(found[0])), ordered)
 
 
 def _list(row: _Row) -> tuple[str, str]:
@@ -378,12 +387,13 @@ def _member(cards: _Cards, mine: str, pool: list[_Row], found: list[_Row]) -> _M
         name_keys = [question.key]
     first, last, variant = spelled[split]
     name = f"{first} {last}"
+    orders = {_order(row.name) for row in found} - {_order((last, first))} | {_order((first, last))}
     member = _Member(id=mine, born=pool[0].born, variant=variant, name=name,
                      option=Option(id=mine, label=f"{name}, born {_said(pool[0].born)}",
                                    cells=_proofs(found, (*NAMES, "member.birth_date"))),
                      pool=pool, rows=list(found), names={row.key for row in found},
                      guardians=[words for row in found for words in _guardians(row.data)],
-                     keys=[key for row in found for key in row.keys] + name_keys, name_keys=name_keys)
+                     orders=orders, keys=[key for row in found for key in row.keys] + name_keys, name_keys=name_keys)
     for row in found:
         row.member = member
     return member
@@ -424,6 +434,8 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
             return found, "The date of birth does not match.", False
         if _same(found[0].name) != row.key:
             return found, "No member is written exactly like this.", False
+        if row.ordered and _order(row.name) not in found[0].orders:
+            return found, "The first and last name are the other way round in the member's record.", False
         if not row.data.payment and any(_list(other) == _list(row) for other in found[0].rows):
             return found, "Another row of this list has the same name.", False
         return found, "Something has changed since your answer.", True

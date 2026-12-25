@@ -886,3 +886,26 @@ def test_a_parent_on_the_payment_row_of_a_child_who_still_waits():
     paid = file("platby.xlsx", pay(1, "Jana Nováček", guardian="Eva Malá a Jana Svobodová"),
                 pay(2, "Jana Svobodová", guardian="J. Nováček"))
     assert paid_for(assemble([office, coach, paid], {})) == []
+
+
+def test_given_name_and_surname_the_other_way_round_are_asked():
+    office = file("office.xlsx", row(2, first="Martin", last="Jakub", born="1. 2. 1980"))
+
+    def paid(**name):
+        return assemble([office, file("platby.xlsx", row(2, payment=True, paid="2026-09-15", amount="800", **name))], {})
+
+    # the file shows which word is which, and it is not what the member list says
+    for swapped in (dict(first="Jakub", last="Martin"), dict(name="Martin, Jakub"), dict(name="MARTIN Jakub")):
+        clean = paid(**swapped)
+        assert paid_for(clean) == [] and len(asked(clean)) == 1, swapped
+        assert offered(asked(clean)[0]) == [pid("Martin Jakub", "1980-02-01"), "nobody"]
+    # the same order, or one cell that does not show its order (a name is the same in both, SPEC "Matching people")
+    for same in (dict(first="Martin", last="Jakub"), dict(name="Jakub, Martin"), dict(name="Martin Jakub"),
+                 dict(name="Jakub Martin")):
+        assert paid_for(paid(**same)) == ["Martin Jakub"], same
+
+
+def test_a_section_row_with_the_names_the_other_way_round_is_asked():
+    office = file("office.xlsx", row(2, first="Martin", last="Jakub", born="1. 2. 1980"))
+    clean = assemble([office, file("coach.xlsx", row(2, first="Jakub", last="Martin", team="A"))], {})
+    assert len(asked(clean)) == 1 and clean.enrolments == []
