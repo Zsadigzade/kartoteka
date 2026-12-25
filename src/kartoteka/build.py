@@ -4,7 +4,7 @@ import hashlib
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
-from itertools import combinations
+from itertools import combinations, permutations
 from typing import get_args
 
 from kartoteka.check import WORDS, check
@@ -65,6 +65,20 @@ def _same(name: str) -> str:
 def _plain(key: str) -> str:
     """Without "ml.", "st." and degrees: other files often leave them out, so they never decide alone who is meant."""
     return " ".join(word for word in key.split() if word not in SUFFIXES)
+
+
+def _similar(a: str, b: str) -> bool:
+    return name_score(_plain(a), _plain(b)) >= NAME_LIMIT
+
+
+def _may_be(words: set[str], held: set[str]) -> bool:
+    """A payer of these words may be who this guardian cell names: any two of the words alike (a spelling slip, two
+    parents, one of two surnames), or "P. Dvořák"."""
+    if words <= held or any(name_score(" ".join(a), " ".join(b)) >= NAME_LIMIT
+                            for a in combinations(words, 2) for b in combinations(held, 2)):
+        return True
+    return any(first[0] in held and any(name_score(last, other) >= NAME_LIMIT for other in held if len(other) > 1)
+               for first, last in permutations(words, 2))
 
 
 def person_id(name: str, birth_date: str) -> str:
@@ -381,17 +395,31 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
     exact = [m for m in members if row.key in m.names]
     if not exact or row.key == _plain(row.key):
         exact += [m for m in members if m not in exact and _plain(row.key) in map(_plain, m.names)]
-    if row.data.payment:
+    payment, parents, alike = row.data.payment, [], []
+    if payment:  # it is given alone only when no other member could be meant
         children = [m for m in members if any(words <= guardian for guardian in m.guardians)]
+        parents = [m for m in members if any(_may_be(words, guardian) for guardian in m.guardians)]
         if children:
-            return list(dict.fromkeys(exact + children)), f"{' '.join(row.name)} is named as a parent.", False
+            return list(dict.fromkeys(exact + parents)), f"{' '.join(row.name)} is named as a parent.", False
     if names.get(_plain(row.key), set()) - {row} or any(words <= held and other is not row for held, other in guards):
+        return [], HELD, False
+    if payment and exact and (
+            any(_similar(row.key, key) and held - {row} for key, held in names.items())
+            or any(_may_be(words, held) and other is not row for held, other in guards)):
         return [], HELD, False
     if exact:
         born = [m for m in exact if m.born == row.born]  # a birth date only narrows
         found = born or exact
+        if payment:  # names that differ only in "ml." or "st." are told apart above
+            alike = [m for m in members if m not in exact and (not born or m.born == row.born) and any(
+                _similar(row.key, other) and _plain(other) != _plain(row.key) for other in m.names)]
+        others = [m for m in dict.fromkeys(parents + alike) if m not in found]
         if len(found) > 1:
-            return found, "More than one member has this name.", False
+            return found + others, "More than one member has this name.", False
+        if others:
+            why = (f"{' '.join(row.name)} is like the name of a parent." if parents
+                   else "Another member has a similar name.")
+            return found + others, why, False
         if row.born and not born:
             return found, "The date of birth does not match.", False
         if _same(found[0].name) != row.key:
@@ -401,8 +429,7 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
         return found, "Something has changed since your answer.", True
     score = {m: max(name_score(row.key, other) for other in m.names) for m in members}
     close = sorted((m for m in members if score[m] >= NAME_LIMIT), key=lambda m: -score[m])
-    close += [m for m in members if any(name_score(_plain(row.key), _plain(" ".join(sorted(held)))) >= NAME_LIMIT
-                                        for held in m.guardians)]
+    close += [m for m in members if any(_may_be(words, held) for held in m.guardians)]
     if close:
         return list(dict.fromkeys(close)), "No member is written exactly like this.", False
     return [], "no member has this name", False
@@ -470,9 +497,16 @@ def _find(cards: _Cards, rows: list[_Row], members: list[_Member]) -> None:
         crowded |= twice
     for row in others:
         _take(cards, row, *found[row])
-    for row in looking:  # payments last: the guardians of the rows above count
-        if row.data.payment:
-            _take(cards, row, *_look(cards, row, members, names, guards, asking))
+    payments = [row for row in looking if row.data.payment]
+    for row in payments:  # a parent written on one payment row counts for all of them, whatever their order
+        if held := _guardians(row.data):
+            found = _who(row, members, names, guards)[0]
+            for member in found:
+                member.guardians += held
+            if not found:
+                guards += [(words, row) for words in held]
+    for row in payments:  # payments last: the guardians of the rows above count
+        _take(cards, row, *_look(cards, row, members, names, guards, asking))
 
 
 def _value(value: str | int, sources: list[tuple[_Row, str]], extra=()) -> Value:

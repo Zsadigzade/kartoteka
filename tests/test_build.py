@@ -2,7 +2,10 @@ import hashlib
 import random
 import re
 
+from rapidfuzz import fuzz
+
 from kartoteka.build import assemble, build, check_answer, person_id
+from kartoteka.fields import fold
 from kartoteka.models import Answer, Checked, Choice, DataRow, Option, Proof, RowClass, make_question
 
 FIELDS = dict(name="member.full_name", first="member.first_name", last="member.last_name",
@@ -794,3 +797,83 @@ def test_only_a_question_about_a_payment_suggests_nobody():
     for one, expected in ((coach, True), (file("p.csv", pay(1, "Jan Novák")), False)):
         asked_about = [q for q in asked(assemble([two, one], {})) if not q.subject.startswith("pair|")]
         assert [q.suggest for q in asked_about] == [expected]
+
+
+def test_a_misspelled_guardian_still_stops_the_payment():
+    clean = assemble([file("office.xlsx", row(2, name="Petr Dvořák", born="1. 5. 1985"),
+                           row(3, name="Ema Dvořáková", born="3. 4. 2014", guardian="Petr Dvořk")),
+                      file("platby.xlsx", pay(2, "Petr Dvořák"))], {})
+    [question] = asked(clean)
+    assert paid_for(clean) == [] and "parent" in question.text
+    assert offered(question) == [pid("Petr Dvořák", "1985-05-01"), pid("Ema Dvořáková", "2014-04-03"), "nobody"]
+
+
+FIRST = ["Jan", "Jana", "Petr", "Petra", "Michal", "Michaela", "Ema", "Karel"]
+LAST = ["Novák", "Nováková", "Nováček", "Dvořák", "Dvořáková", "Svoboda", "Svobodová", "Horák"]
+
+
+def guardian_cell(rng, first, last):
+    """The ways a list may write one parent."""
+    cut = rng.randrange(1, len(last) - 1)
+    return rng.choice([f"{first} {last}", f"{last} {first}", f"{first} {last[:cut]}{last[cut + 1:]}",
+                       f"{first[0]}. {last}", f"Ing. {first} {last}", f"{first} {last}, Eva Malá",
+                       f"Eva Malá a {first} {last}"])
+
+
+def test_a_parent_written_on_the_payment_list_counts_for_every_row_of_it():
+    office = file("office.xlsx", row(2, name="Petr Dvořák", born="1. 5. 1985"),
+                  row(3, name="Ema Dvořáková", born="3. 4. 2014"))
+    paid = file("platby.xlsx", pay(2, "Petr Dvořák"), pay(3, "Ema Dvořáková", guardian="Petr Dvořák"))
+    clean = assemble([office, paid], {})
+    assert paid_for(clean) == ["Ema Dvořáková"] and [q.rows for q in asked(clean)] == [1]
+
+
+def test_a_payer_with_two_surnames_may_be_the_parent_written_with_one():
+    clean = assemble([file("office.xlsx", row(2, name="Jana Nováková Svobodová", born="1. 5. 1985"),
+                           row(3, name="Ema Horáková", born="3. 4. 2014", guardian="Eva Malá a Jana Nováková")),
+                      file("platby.xlsx", pay(2, "Jana Nováková Svobodová"))], {})
+    assert paid_for(clean) == [] and len(asked(clean)) == 1
+
+
+def test_the_child_of_two_parents_is_offered_to_a_misspelled_payer():
+    clean = assemble([file("office.xlsx", row(3, name="Ema Horáková", born="3. 4. 2014",
+                                              guardian="Eva Malá a Petr Dvořk")),
+                      file("platby.xlsx", pay(2, "Petr Dvořák"))], {})
+    [question] = asked(clean)
+    assert offered(question) == [pid("Ema Horáková", "2014-04-03"), "nobody"]
+
+
+def test_a_payment_is_given_alone_only_when_no_other_member_could_be_meant():
+    def alike(a, b):
+        return fuzz.token_sort_ratio(fold(" ".join(a)), fold(" ".join(b))) >= 85
+
+    rng, alone = random.Random(1), 0
+    pool = [(first, last) for first in FIRST for last in LAST] + [("Jan Pavel", "Novák"), ("Jana", "Nováková Svobodová")] * 9
+    for club in range(1500):
+        people = list(dict.fromkeys(rng.sample(pool, rng.randint(2, 6))))
+        parents = {child: rng.choice(people + [("Olga", "Krátká")]) for child in people if rng.random() < 0.5}
+        parents = {child: parent for child, parent in parents.items() if parent != child}
+        office, coach, team, paid = [], [], [], []
+        for n, person in enumerate(people):
+            # the parent stands in the office list, in a section list without births, or on the payment list
+            here, more = rng.choice(["office", "team", "payment"]), {}
+            if person in parents:  # who has two surnames may be written with the first one alone
+                more = {"guardian": guardian_cell(rng, parents[person][0], parents[person][1].split()[0])}
+            office.append(row(n, name=" ".join(person), born=f"{n + 1}. 1. 2014", **(more if here == "office" else {})))
+            if rng.random() < 0.15:  # a second date of birth: this member waits for an answer
+                coach.append(row(n, name=" ".join(person), born=f"{n + 1}. 2. 2014"))
+            if more and here == "team":
+                team.append(row(n, name=" ".join(person), team="A", **more))
+            paid.append(pay(n, " ".join(person), **(more if here == "payment" else {})))
+        rng.shuffle(paid)
+        paid = [{**one, "n": str(k), "covers": [str(k)]} for k, one in enumerate(paid)]
+        clean = assemble([file("office.xlsx", *office), file("coach.xlsx", *coach), file("team.xlsx", *team),
+                          file("platby.xlsx", *paid)], {})
+        for payment in clean.payments:
+            payer = tuple(payment.fields["member"].proofs[0].raw.rsplit(" ", 1))
+            payer = next(person for person in people if " ".join(person) == " ".join(payer))
+            others = [person for person in people if person != payer
+                      and (alike(payer, person) or person in parents and alike(payer, parents[person]))]
+            assert not others, f"club {club}: paid {payer} alone, also possible: {others}"
+            alone += 1
+    assert alone > 200  # the rule does not simply ask about everything
