@@ -23,6 +23,7 @@ class Cell(Strict):
     at: str
     text: str  # "" = blank
     formula: bool = False  # the text is a value the file stored for a formula
+    unstored: bool = False  # the text is the formula itself, shown but never used as a value
     page: int | None = None
     box: Box | None = None
     foreign: bool = False  # the cell is formatted as another currency than crowns

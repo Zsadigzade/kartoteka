@@ -100,7 +100,8 @@ class _Sheet:
 
     def filled(self, wanted: str) -> list[tuple[str, dict[Key, Proof]]]:
         """The filled cells of every row of one kind, as data() classed them."""
-        return [(row_of(row[0].at), {i: self.proof(cell) for i, cell in enumerate(row) if cell.text})
+        return [(row_of(row[0].at), {i: self.proof(cell) for i, cell in enumerate(row)
+                                     if cell.text and not cell.unstored})
                 for row, kind in zip(self.table.rows, self.kinds) if kind == wanted]
 
 

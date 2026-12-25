@@ -81,13 +81,14 @@ def _foreign(number_format: str) -> bool:
     return bool(FOREIGN.search(re.sub(r"\[\$([^\]-]*)[^\]]*\]|\[[^\]]*\]|[_*].", r"\1", number_format)))
 
 
-def _grid(name: str, found: dict[tuple[int, int], str], address, computed=frozenset(), foreign=frozenset()) -> Table:
+def _grid(name: str, found: dict[tuple[int, int], str], address, computed=frozenset(), foreign=frozenset(),
+          unstored=frozenset()) -> Table:
     """found: (row, column) -> non-blank text. Keeps the filled rows and pads them to one width."""
     rows = sorted({row for row, _ in found})
     width = max(column for _, column in found)
     return Table(name=name, kind="grid", rows=[
         [Cell(at=address(row, column), text=found.get((row, column), ""), formula=(row, column) in computed,
-              foreign=(row, column) in foreign)
+              foreign=(row, column) in foreign, unstored=(row, column) in unstored)
          for column in range(1, width + 1)]
         for row in rows])
 
@@ -146,7 +147,7 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
             not_read.append(NotRead(table=name, at="", reason="hidden sheet"))
             continue
         stored = values[name]
-        found, unstored, computed, arrays, foreign = {}, [], set(), [], set()
+        found, listed, computed, arrays, foreign, unstored = {}, [], set(), [], set(), set()
         # _cells: only the cells the file holds; iter_rows would create every cell up to the far corner
         for (row, column), cell in sorted(sheet._cells.items()):
             value = cell.value
@@ -154,7 +155,8 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
                 value = stored.cell(row, column).value
                 if value is None:
                     value = getattr(cell.value, "text", cell.value)  # an array formula is an object
-                    unstored.append(NotRead(table=name, at=cell.coordinate, reason="formula without a stored value"))
+                    unstored.add((row, column))
+                    listed.append(NotRead(table=name, at=cell.coordinate, reason="formula without a stored value"))
                 else:
                     computed.add((row, column))
                     if ref := getattr(cell.value, "ref", None):  # an array formula fills a range from its first cell
@@ -166,8 +168,9 @@ def _xlsx(data: bytes) -> tuple[list[Table], list[NotRead]]:
         if found:
             computed |= {(row, column) for left, top, right, bottom in arrays for row in range(top, bottom + 1)
                          for column in range(left, right + 1) if (row, column) in found}
-            grids.append((name, found, lambda row, column: f"{get_column_letter(column)}{row}", computed, foreign))
-            not_read += unstored
+            grids.append((name, found, lambda row, column: f"{get_column_letter(column)}{row}", computed, foreign,
+                          unstored))
+            not_read += listed
         else:
             not_read.append(NotRead(table=name, at="", reason="empty sheet"))
     _check_size([found for _, found, *_ in grids])

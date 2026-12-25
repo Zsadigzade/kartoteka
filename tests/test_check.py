@@ -1,6 +1,8 @@
+import io
 import random
 from pathlib import Path
 
+import openpyxl
 import pytest
 
 from evals import generate
@@ -516,3 +518,15 @@ def test_the_label_above_an_amount_on_a_form_counts_too():
     assert form_amount("800 Kč", above="Vrácená částka", label="částka").rows == []
     for line in ("Částka: 800 Kč", "Částka: 800,- Kč", "Částka: 800,-", "Částka: 800 Kč - hotově", "Částka: 800 Kč (hotově)"):
         assert len(form_amount(line).rows) == 1, line
+
+
+def test_a_formula_without_a_stored_value_gives_no_value():
+    book = openpyxl.Workbook()
+    book.active.append(["Jméno a příjmení", "Datum narození", "Tým"])
+    book.active.append(["Jan Novák", "3. 4. 2014", '="Žá"&"ci"'])
+    out = io.BytesIO()
+    book.save(out)
+    [table], not_read = read("a.xlsx", out.getvalue())
+    assert table.rows[1][2].text == '="Žá"&"ci"' and [n.at for n in not_read] == ["C2"]  # kept, to look at
+    clean = assemble([check(imp([table], [table_plan([NAME, BORN, TEAM])]), {})], {})
+    assert len(clean.members) == 1 and clean.enrolments == []
