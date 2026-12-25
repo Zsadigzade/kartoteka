@@ -17,6 +17,7 @@ NAMES = (*WHOLE_NAMES, "member.first_name", "member.last_name")
 DATES = ("member.birth_date", "payment.paid_on")
 PAYMENT = ("payment.paid_on", "payment.amount")
 CONTACTS = ("member.email", "member.phone", "member.guardian_name", "member.guardian_phone")
+SUFFIXES = YOUNGER_OLDER | {"phd", "ph", "d", "mba", "csc", "drsc", "dis"}  # degrees also without their dots
 NOBODY = Option(id="nobody", label="Nobody, leave it out")
 TWO = Option(id="two", label="They are two different people")
 ANSWER = "waits for your answer"
@@ -62,8 +63,8 @@ def _same(name: str) -> str:
 
 
 def _plain(key: str) -> str:
-    """Without "ml." and "st.": other files often leave them out, so they never decide alone who is meant."""
-    return " ".join(word for word in key.split() if word not in YOUNGER_OLDER)
+    """Without "ml.", "st." and degrees: other files often leave them out, so they never decide alone who is meant."""
+    return " ".join(word for word in key.split() if word not in SUFFIXES)
 
 
 def person_id(name: str, birth_date: str) -> str:
@@ -367,7 +368,7 @@ def _member(cards: _Cards, mine: str, pool: list[_Row], found: list[_Row]) -> _M
 
 def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[list[_Member], str, bool]:
     """Whom the row may mean, why that is a question (or why it waits), and if code may take the only one."""
-    words = set(row.key.split())
+    words = set(_plain(row.key).split())  # a suffix on the payer's name must not hide a listed guardian
     exact = [m for m in members if row.key in m.names]
     if not exact or row.key == _plain(row.key):
         exact += [m for m in members if m not in exact and _plain(row.key) in map(_plain, m.names)]
@@ -392,8 +393,8 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
         return found, "Something has changed since your answer.", True
     score = {m: max(name_score(row.key, other) for other in m.names) for m in members}
     close = sorted((m for m in members if score[m] >= NAME_LIMIT), key=lambda m: -score[m])
-    close += [m for m in members
-              if any(name_score(row.key, " ".join(sorted(held))) >= NAME_LIMIT for held in m.guardians)]
+    close += [m for m in members if any(name_score(_plain(row.key), _plain(" ".join(sorted(held)))) >= NAME_LIMIT
+                                        for held in m.guardians)]
     if close:
         return list(dict.fromkeys(close)), "No member is written exactly like this.", False
     return [], "no member has this name", False

@@ -86,7 +86,7 @@ A filled column without a field is listed with row count and two examples, or as
 
 ## Matching people
 
-Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 100 is the same name, 85 to below 100 is similar. Rows that are not payments and have a readable name and birth date make **members**; such a row **still waits** while in an open `person` question, or while a row with the same or a similar name (payment lists aside) is held back by an open `rows` or `columns` question.
+Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 100 is the same name, 85 to below 100 is similar. Guardians are compared without "ml.", "st." and degrees such as "Ph.D.". Rows that are not payments and have a readable name and birth date make **members**; such a row **still waits** while in an open `person` question, or while a row with the same or a similar name (payment lists aside) is held back by an open `rows` or `columns` question.
 
 1. Same name and birth date: one person.
 2. People from different files with the same name and two birth dates, or the same birth date and similar names: ask which is right, or if they are two; both wait. In one file they are two people, and one name with two birth dates is listed as a problem. The answer keeps the chosen member's name and birth date; the other rows' spellings do not compete. Answered pairs join into groups. Unless exactly one member won all its pairs and no pair in the group was answered `two`, the answers contradict each other: the group waits and is listed as a problem.

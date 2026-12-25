@@ -695,3 +695,17 @@ def test_random_inputs():
 
         mixed = shuffled(rng, [one.model_copy(update={"rows": shuffled(rng, one.rows)}) for one in files])
         assert assemble(mixed, dict(shuffled(rng, answers.items()))) == clean
+
+
+def test_a_suffix_after_the_payers_name_never_hides_that_they_are_a_parent():
+    # random spellings of one father, in his own row, his child's guardian cell and the payment
+    pick = random.Random(4)
+    suffixes = ["", " st.", " ml.", " jr.", " sr.", ", Ph.D.", " PhD", " Ph.D", " st., Ph.D.", " starší", ", MBA", " CSc."]
+    for _ in range(60):
+        own, held, paying = (pick.choice(["", "Ing. "]) + "Petr Dvořák" + pick.choice(suffixes) for _ in range(3))
+        club = file("a.csv", row(1, name=own, born="1. 5. 1985"),
+                    row(2, name="Ema Dvořáková", born="3. 4. 2014", guardian=held))
+        clean = assemble([club, file("p.csv", pay(1, paying))], {})
+        assert clean.payments == [], (own, held, paying)
+        [question] = asked(clean)
+        assert any("Dvořáková" in option.label for option in question.choices[0].options), (own, held, paying)
