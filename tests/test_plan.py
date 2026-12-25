@@ -67,6 +67,16 @@ def test_missing_row_and_line_listed():
     assert [item.line for item in kept.items] == [0] and len(not_read) == 1
 
 
+def test_column_named_twice_with_two_fields_has_none():
+    given = TablePlan(header_rows=[0], team_from_name=False, columns=[
+        ColumnPlan(column=0, field="member.phone"), ColumnPlan(column=0, field="member.guardian_phone"),
+        ColumnPlan(column=1, field="member.email"), ColumnPlan(column=1, field="member.email")])
+    [kept], not_read = plan.plan_file("a.xlsx", [grid("S", [["a", "b"]])], Fake(given))
+    assert [c.field for c in kept.columns] == [None, "member.email"]
+    [dropped] = not_read
+    assert dropped.table == "S" and "column 1" in dropped.reason
+
+
 def workbook():
     book = openpyxl.Workbook()
     book.active.title = "Members"

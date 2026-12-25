@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from kartoteka.model import ClaudeCli, Model, Recorded
-from kartoteka.models import FormAnswer, Import, NotRead, Table, TablePlan
+from kartoteka.models import ColumnPlan, FormAnswer, Import, NotRead, Table, TablePlan
 from kartoteka.read import read
 
 FIRST_ROWS = 15
@@ -91,10 +91,15 @@ def plan_file(file_name: str, tables: list[Table], model: Model) -> tuple[list[T
         else:
             answer = model.ask(GRID_TASK, _text(file_name, table), TablePlan)
             width = max(map(len, table.rows), default=0)
-            columns = {}
+            columns, twice = {}, set()
             for column in answer.columns:
                 if there(table, "column", column.column, width):
-                    columns.setdefault(column.column, column)
+                    if columns.setdefault(column.column, column).field != column.field:
+                        twice.add(column.column)
+            for i in sorted(twice):
+                columns[i] = ColumnPlan(column=i, field=None)
+                not_read.append(NotRead(table=table.name, at="", reason=(
+                    f"The reading plan gave column {i + 1} two different fields, so it has none.")))
             plans.append(TablePlan(
                 header_rows=sorted({r for r in answer.header_rows if there(table, "row", r, len(table.rows))}),
                 columns=[columns[i] for i in sorted(columns)], team_from_name=answer.team_from_name))
