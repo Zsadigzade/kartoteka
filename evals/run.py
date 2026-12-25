@@ -25,7 +25,7 @@ from kartoteka.check import check
 from kartoteka.model import ClaudeCli, MissingRecording, ModelError, Recorded
 from kartoteka.models import Import
 from kartoteka.plan import RECORDINGS, import_file
-from kartoteka.read import read
+from kartoteka.read import club_files, read
 
 ROOT = Path(__file__).parents[1]
 CLUBS = {"dev": ["dev-1", "dev-2"], "heldout": ["heldout-1", "heldout-2", "heldout-3", "independent"]}
@@ -67,8 +67,7 @@ def _place(error: Exception) -> str:
 def _systems(folder: Path, model) -> dict:
     """One function per system, each returning its Score. Nothing is read or asked before one is called."""
     truth = cache(lambda: load_truth(folder))
-    files = cache(lambda: {path.name: path.read_bytes() for path in sorted(folder.iterdir())
-                           if path.suffix.lower() in (".xlsx", ".csv", ".pdf")})
+    files = cache(lambda: {name: path.read_bytes() for name, path in club_files(folder)})
     planned = []  # one planning run for systems 3 to 5, also when it fails
 
     def tool() -> list[Import]:

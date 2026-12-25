@@ -34,6 +34,8 @@ A record missing a required field is not exported; its row waits.
 
 **The model proposes the column plan and picks form values; code checks and moves them.**
 
+A club's files are read in one order on every system (by name, without case), and a file name is composed (Unicode NFC): both are part of what the model reads, so a replay depends on them.
+
 ## Reading
 
 - `Table.rows` holds exactly the rows with a non-blank cell; their number, fixed before any model call, is the reader's count.

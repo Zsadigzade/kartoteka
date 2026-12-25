@@ -1,17 +1,21 @@
 """The evaluation run: results.json, wrong.csv and the README table. Only development clubs or copies of one."""
 
 import json
+import random
 import shutil
+import unicodedata
 from pathlib import Path
 
 import pytest
 from test_generate import PACKS
 
 from evals import run
+from evals.baselines import TASK
 from evals.score import Output
 from evals.truth import load_truth
 from kartoteka.model import MissingRecording, ModelError, Recorded
 from kartoteka.plan import RECORDINGS
+from kartoteka.read import club_files, file_order
 
 ROOT = Path(__file__).parents[1]
 FILES = ("evals/results.json", "evals/wrong.csv", "README.md")
@@ -185,3 +189,29 @@ def test_readme_parts():
                        "counts": {}} for club, group in (("dev-1", "development"), ("independent", "independent"))])
     assert text.index("independent") < text.index("dev-1") and "generated" not in text.lower()
     assert "1/2 (reachable 2/2)" in text
+
+
+ORDERED = ["Atletika.xlsx", "Evidence členů.xlsx", "orientak.csv", "Přihlášky.pdf", "Uhrazené.xlsx"]
+
+
+def test_a_clubs_files_have_one_order_on_every_system(tmp_path, monkeypatch):
+    for name in ORDERED:  # as macOS may hand them over: a letter and its accent apart
+        (tmp_path / unicodedata.normalize("NFD", name)).write_bytes(b"x")
+    (tmp_path / "truth.json").write_bytes(b"{}")
+    listed, pick = Path.iterdir, random.Random(9)
+    monkeypatch.setattr(Path, "iterdir", lambda folder: iter(pick.sample(list(listed(folder)), 6)))
+    for _ in range(20):
+        assert [name for name, path in club_files(tmp_path) if path.read_bytes() == b"x"] == ORDERED
+
+
+def test_the_saved_one_prompt_answers_have_that_order():
+    found = 0
+    for path in RECORDINGS.glob("*.json"):
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if saved.get("task") != TASK:
+            continue
+        names = list(dict.fromkeys(line.partition("|")[0] for line in saved["text"].split("\n") if "|" in line))
+        names = [name for name in names if Path(name).suffix in (".xlsx", ".csv", ".pdf")]
+        assert names == sorted(names, key=file_order), path.name
+        found += 1
+    assert found >= 6

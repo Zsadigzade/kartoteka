@@ -2,6 +2,7 @@
 
 import csv
 import io
+import unicodedata
 import zipfile
 from collections import Counter
 from datetime import date, datetime, time
@@ -28,6 +29,18 @@ MAX_PIXELS = 40_000_000  # one picture on a page: A4 scanned at 600 dots per inc
 
 class Refused(Exception):
     pass
+
+
+def file_order(name: str) -> tuple[str, str]:
+    """One order on every system: without case, as Windows lists files and as the saved answers have them."""
+    return name.lower(), name
+
+
+def club_files(folder: Path) -> list[tuple[str, Path]]:
+    """(name, path) of a folder's files that can be read. A name is composed (NFC): macOS may give it apart."""
+    found = [(unicodedata.normalize("NFC", path.name), path) for path in folder.iterdir()
+             if path.suffix.lower() in (".xlsx", ".csv", ".pdf")]
+    return sorted(found, key=lambda one: file_order(one[0]))
 
 
 def read(file_name: str, data: bytes) -> tuple[list[Table], list[NotRead]]:

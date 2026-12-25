@@ -6,11 +6,12 @@ python -m kartoteka.plan FOLDER [--live] plans every file there; it prints addre
 import argparse
 import hashlib
 import sys
+import unicodedata
 from pathlib import Path
 
 from kartoteka.model import ClaudeCli, Model, Recorded, data_dir
 from kartoteka.models import ColumnPlan, FormAnswer, Import, NotRead, Table, TablePlan
-from kartoteka.read import read
+from kartoteka.read import club_files, read
 
 FIRST_ROWS = 15
 RECORDINGS = Path(__file__).parents[2] / "recordings"
@@ -107,6 +108,7 @@ def plan_file(file_name: str, tables: list[Table], model: Model) -> tuple[list[T
 
 
 def import_file(file_name: str, data: bytes, model: Model) -> Import:
+    file_name = unicodedata.normalize("NFC", file_name)  # the name is part of what the model reads
     tables, not_read = read(file_name, data)
     before = model.live_calls
     plans, dropped = plan_file(file_name, tables, model)
@@ -120,19 +122,17 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--live", action="store_true", help="ask the model when no answer is saved")
     args = parser.parse_args(argv)
     model = Recorded(RECORDINGS, ClaudeCli() if args.live else None, data_dir() / "recordings")
-    for path in sorted(args.folder.iterdir()):
-        if path.suffix.lower() not in (".xlsx", ".csv", ".pdf"):
-            continue
-        imp = import_file(path.name, path.read_bytes(), model)
+    for name, path in club_files(args.folder):
+        imp = import_file(name, path.read_bytes(), model)
         for table, found in zip(imp.tables, imp.plans):
             if isinstance(found, FormAnswer):
                 summary = f"{len(found.items)} values on {len(table.rows)} lines"
             else:
                 mapped = sum(column.field is not None for column in found.columns)
                 summary = f"{len(found.header_rows)} header rows, {mapped} of {len(table.rows[0])} columns with a field"
-            print(f"{path.name} {table.name}: {summary}", flush=True)
+            print(f"{name} {table.name}: {summary}", flush=True)
         for skipped in imp.not_read:
-            print(f"{path.name} {skipped.table} {skipped.at}: {skipped.reason}")
+            print(f"{name} {skipped.table} {skipped.at}: {skipped.reason}")
     print(f"live calls: {model.live_calls}")
 
 

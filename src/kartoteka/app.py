@@ -18,7 +18,7 @@ from kartoteka.build import build, check_answer
 from kartoteka.model import MissingRecording, Model, ModelError
 from kartoteka.models import Answer, Clean, State, Table
 from kartoteka.plan import import_file
-from kartoteka.read import MAX_BYTES, Refused, page_png
+from kartoteka.read import MAX_BYTES, Refused, club_files, page_png
 from kartoteka.store import Store
 
 PAGE = Path(__file__).parent / "page"
@@ -148,8 +148,7 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
 
     @app.post("/api/sample")
     def post_sample():
-        return add((path.name, path.read_bytes()) for path in sorted(sample.iterdir())
-                   if path.suffix.lower() in (".xlsx", ".csv", ".pdf"))
+        return add((name, path.read_bytes()) for name, path in club_files(sample))
 
     @app.post("/api/answers")
     def post_answer(given: Given) -> State:
