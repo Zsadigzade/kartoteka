@@ -44,7 +44,7 @@ A club's files are read in one order on every system (by name, without case), an
 - Listed as not read: hidden or empty sheets, pages without text, formulas without a stored value.
 - A formula with a stored value is read as that value, which may be old: every such cell whose value is in a table is listed under the problems.
 - Refused, nothing saved: other file types, broken files, over 10 MB, over 5,000 rows (all sheets together), a file that is already active.
-- Also refused, before the work is done: a workbook over 50 MB unpacked or with over 500,000 cells (merged and linked ranges count), a PDF over 300 pages, with a page longer than 1,700 points or with a picture over 40 million pixels. There is no process sandbox.
+- Also refused, before the work is done: a workbook over 50 MB unpacked or with over 500,000 stored cells (merged, linked and array ranges count), a table file whose grids (rows times widest row, all sheets together) hold over 200,000 cells, a PDF over 300 pages, with a page longer than 1,700 points or with a picture over 40 million pixels. There is no process sandbox.
 - A form value must stand on its line as whole words, with its label on that line or the one above, a phone number must be the whole number of the line, and an amount the whole amount, with its sign and currency. A line with two values of one kind (two phones, dates or e-mails) is not read but listed with its address.
 
 ## Every row gets one class and a reason
@@ -97,7 +97,7 @@ Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 
 3. A payment, or another row without a readable birth date, looks for its person; a payment's birth date only narrows the candidates. First match:
    - a payment whose name is a member's guardian (also from a guardian column still in question): ask, even when the row has a birth date or a member has that name. Options: members with that name and that guardian's children;
    - somebody with that name, or with a guardian of that name, still waits, also because a date, column or row question holds that row back: the row waits;
-   - exactly one member has that name: accepted; several: ask. Also ask when the same list already has a row of that member, when two rows of one list without a birth date would both be that member (a list is one sheet or CSV, or all form pages of a PDF), or when only "ml." or "st." tells the names apart;
+   - exactly one member has that name, first and last name the same way round, no other member's name is similar and no other member's guardian has a similar name: accepted; otherwise ask. Also ask when the same list already has a row of that member, when two rows of one list without a birth date would both be that member (a list is one sheet or CSV, or all form pages of a PDF), or when only "ml." or "st." tells the names apart;
    - only similar names: ask, best first, then the children of guardians with a similar name; a similar name is never accepted alone;
    - nobody: the row waits.
 
@@ -122,6 +122,8 @@ SQLite holds a growing list of events: `import`, `answer`, `undo`. `build` is a 
 **Model.** `ClaudeCli` runs `claude -p` without tools, personal settings or memory. `Recorded` replays saved answers; a missing one is a clear error, or with `--live` is asked and saved. The program never writes beside the answers that come with it: `kartoteka` keeps its history (by default) and its live answers in the user's own data folder (`%LOCALAPPDATA%\kartoteka`, `~/Library/Application Support/kartoteka` or `~/.local/share/kartoteka`), outside the repository. Only `evals.run --live` records into `recordings/`. **Undo removes nothing from disk**: the history keeps every imported file and answer, and the saved model answers keep the text that was sent.
 
 **Web API**, only on 127.0.0.1. GET: `/api/state`, `/api/files/{sha}/tables/{name}`, `/api/files/{sha}/pages/{n}.png`, `/api/accuracy`, `/api/export/{table}.csv`. POST: `/api/files`, `/api/sample`, `/api/answers`, `/api/files/{sha}/undo`.
+
+**Sample.** The sample club lives in its own database (`<name>-sample.db`), read with `?sample=1`; own files never go there. A database from an earlier version that already holds the sample takes no own file until the sample is undone.
 
 **Page.** Files left; tabs Data, Questions, Accuracy; proof right. Next to the upload button: "The demo replays saved answers. New files need live mode." Replayed imports are labelled "replay". A list "Not imported" shows unused rows, problems and everything not read.
 
@@ -157,7 +159,7 @@ Systems:
 - Before and after: silent errors at most 1%, and never more than systems 1 and 2.
 - Messy clubs: all six planted cases asked, at most 12 question cards with at most 20 single decisions over all rounds. Clean club: none.
 
-A goal about both stages is printed as **not measured**, never as met, when one stage exported nothing and the other did not miss it. Right before answers has no goal; the README prints next to it the share the generator finds reachable in the frozen truth. The independent club has no goal and its own line. A missed goal is published.
+A goal about both stages is printed as **not measured**, never as met, when one stage exported nothing and the other did not miss it. Right before answers has no goal; the README prints next to it the share that needs no question in the frozen truth. The independent club has no goal and its own line. A missed goal is published.
 
 ## 60-second demo
 

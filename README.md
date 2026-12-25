@@ -25,7 +25,7 @@ Four made-up clubs were kept hidden while the rules were written. Their answers 
 | Hidden club | One prompt with all rows: right | its payments with the wrong person | kartoteka before any answer: right | kartoteka after correct answers: right | its payments with the wrong person | Decisions a person makes |
 |---|---|---|---|---|---|---|
 | 1, clean files | 240 of 240 | 0 of 14 | 240 of 240 | 240 of 240 | 0 of 14 | 0 |
-| 2, German headers | 311 of 313 | 1 of 18, 1 with nobody | 0 of 313 | 313 of 313 | 0 of 18 | 24 |
+| 2, German headers | 311 of 313 | 1 of 18, 1 with nobody | 0 of 313 | 277 of 313 | no payment exported | 24 |
 | 3, shortened headers | 227 of 229 | 1 of 11, 1 with nobody | 16 of 229 | 229 of 229 | 0 of 11 | 22 |
 | 4, written without the generator | 286 of 286 | 0 of 24 | 84 of 286 | 241 of 286 | 0 of 24 | 21 |
 
@@ -33,15 +33,19 @@ Four made-up clubs were kept hidden while the rules were written. Their answers 
 
 - kartoteka exported no wrong value, merged no two people and gave no payment to the wrong person in these four clubs,
   before and after the answers.
+- **Club 2 gets no payments, on purpose.** Its column is headed "Betrag in EUR" and kartoteka only knows crowns, so it
+  lists the 18 payments instead of exporting them. The first version exported them as crowns, and my answer key, which
+  ignores the currency, counted that as right.
 - **A single prompt with all rows is very good too.** It got 1,064 of 1,068 fields right, exported no wrong field and asked
   nothing. It gave 2 of 67 payments to the wrong person and left 2 more without a person. So these numbers do not show
   that kartoteka reads better. What it adds is a source for every value and a question where the files leave a doubt.
 - The price of being sure is work. With unknown headers, kartoteka fills almost nothing until somebody answers.
-- **Missed goal:** at most 20 decisions per club. Clubs 2 and 3 needed 24 and 22.
-- The 45 fields missing in club 4 are its phone numbers. They all start with `+420 000`, which no Czech number does, so
+- **Missed goals:** at most 20 decisions per club (clubs 2 and 3 needed 24 and 22), and 95% of the fields right after the
+  answers (club 2, because of its payments).
+- The other missing fields are the 45 phone numbers of club 4. They all start with `+420 000`, which no Czech number does, so
   the tool lists them as unreadable.
 - "After correct answers" is the best case: a script answered from the answer key. Somebody who always takes the first
-  option ends with 7 wrong values and 3 payments with the wrong person.
+  option ends with 7 wrong values and 1 payment with the wrong person.
 
 **All clubs are made up, so these numbers do not prove how it does on real files.**
 
@@ -50,10 +54,10 @@ that their files and right answers were committed under the tag `heldout-frozen`
 builder. It cannot show that nobody looked; that nobody did is my word. The generator, the word lists and the scoring were
 there before the tag, so clubs 1 to 3 are new layouts of a known design, and club 4 is the harder test.
 
-**Changed after the measurement:** a review found that the scoring was unfair to the single prompt (it counted 2 wrong
-merges and 4 wrong payment owners) and found faults in kartoteka that these clubs do not trigger. Both were repaired and
-the same saved answers were scored again. No number of kartoteka changed. The first results are in
-[evals/results-first.json](evals/results-first.json), all numbers are [at the end](#all-numbers).
+**Changed after the measurement:** two reviews found faults, and the same saved answers were scored again with the repaired
+code. The scoring had been unfair to the single prompt (it counted 2 wrong merges and 4 wrong payment owners). kartoteka
+had taken the euros of club 2 as crowns: its first result there was 313 of 313. Its other three clubs did not change. The
+first results are in [evals/results-first.json](evals/results-first.json), all numbers are [at the end](#all-numbers).
 
 ## How it works
 
@@ -89,7 +93,7 @@ own.
 Tests: `uv run pytest` and `node --test tests/view.test.mjs`. They never call a model. `uv run python -m evals.run dev`
 builds the numbers of the two development clubs again.
 
-**What stays on your computer:** every imported file, the answers and the history lie in a database in your user folder
+**What stays on your computer:** every imported file, the answers and the history lie in a database in your user folder; the sample has its own
 (`%LOCALAPPDATA%\kartoteka` on Windows), and in live mode also the text sent to the model. Undo takes a file out of the
 tables, not off the disk. Delete that folder to remove everything.
 
