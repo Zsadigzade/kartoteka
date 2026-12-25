@@ -199,6 +199,20 @@ def test_blocked_row_holds_its_name_and_is_never_offered():
     assert clean.rows[sha("b.csv")][0].reason == "a column is not decided yet"
 
 
+def test_a_blocked_row_holds_the_members_with_its_name():
+    """The office list waits for a columns answer: what a form says alone about its people is not exported yet."""
+    form = file("form.pdf", row("p1", name="Jan Novák", born="22. 1. 1995", phone="777 000 002"),
+                row("p2", name="Eva Malá", born="3. 4. 2001"))
+    held = {"name": "Jan Novak", "phone": "777 000 001"}
+    for more in ({"doubtful": held, "born": BORN}, {**held, "born": BORN}):
+        clean = assemble([file("office.xlsx", row(2, blocked="waits", **more)), form], {})
+        assert names(clean) == ["Eva Malá"] and asked(clean) == []
+        assert [(c.row, c.kind) for c in clean.rows[sha("form.pdf")]] == [("p1", "waiting"), ("p2", "used")]
+    # a payment list says nothing about its people that could be against the form
+    waiting = file("pay.xlsx", pay(2, "Jan Novák", blocked="waits"))
+    assert names(assemble([waiting, form], {})) == ["Eva Malá", "Jan Novák"]
+
+
 def test_homonym_behind_a_date():
     father = row(1, name="Jan Novák", born="12. 5. 1985")
     son = row(2, name="Jan Novák", born="03/04/2014")
@@ -573,6 +587,7 @@ def test_check_answer():
     assert message and "phone" in message and "member." not in message
     assert check_answer(question, {"1": "nothing", "2": "nothing"}) is None
     assert check_answer(question, {"1": "member.phone", "2": "nothing"}) is None
+    assert check_answer(question, {"1": "nothing"}) == "Pick an option for every line, then save."
     for wrong in ({}, {"3": "nothing"}, {"1": "member.email"}):
         assert check_answer(question, wrong)
 

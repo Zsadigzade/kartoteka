@@ -8,18 +8,18 @@ from itertools import combinations
 from typing import get_args
 
 from kartoteka.check import WORDS, check
-from kartoteka.fields import NAME_LIMIT, fitting, fold, name_score, parse, read_date, split_name
+from kartoteka.fields import NAME_LIMIT, WHOLE_NAMES, fitting, fold, name_score, parse, read_date, split_name
 from kartoteka.models import (Answer, Checked, Choice, Clean, DataRow, Import, Kind, Option, Problem, Proof, Question,
                               Record, Value, make_question)
 
-WHOLE = ("member.full_name", "member.full_name_reversed")
-NAMES = (*WHOLE, "member.first_name", "member.last_name")
+NAMES = (*WHOLE_NAMES, "member.first_name", "member.last_name")
 DATES = ("member.birth_date", "payment.paid_on")
 PAYMENT = ("payment.paid_on", "payment.amount")
 CONTACTS = ("member.email", "member.phone", "member.guardian_name", "member.guardian_phone")
 NOBODY = Option(id="nobody", label="Nobody, leave it out")
 TWO = Option(id="two", label="They are two different people")
 ANSWER = "waits for your answer"
+HELD = "somebody with this name is not settled yet"
 
 
 @dataclass(eq=False)  # compared by identity, so rows can stand in sets
@@ -174,7 +174,7 @@ class _Cards:
 
 
 def _read(data: DataRow) -> _Row:
-    found = [split_name(data.cells[name].raw, name) for name in WHOLE if name in data.cells]
+    found = [split_name(data.cells[name].raw, name) for name in WHOLE_NAMES if name in data.cells]
     if "member.first_name" in data.cells and "member.last_name" in data.cells:
         parts = tuple(parse(name, data.cells[name].raw) for name in ("member.first_name", "member.last_name"))
         found.append(parts if all(parts) else None)
@@ -368,7 +368,7 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
         if children:
             return list(dict.fromkeys(exact + children)), f"{' '.join(row.name)} is named as a parent.", False
     if names.get(row.key, set()) - {row} or any(words <= held and other is not row for held, other in guards):
-        return [], "somebody with this name is not settled yet", False
+        return [], HELD, False
     if exact:
         born = [m for m in exact if m.born == row.born]  # a birth date only narrows
         found = born or exact
@@ -396,7 +396,7 @@ def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict, guards:
         return None, None, why
     if sure and _at(row) not in cards.decided:
         if row.key in asking:
-            return None, None, "somebody with this name is not settled yet"
+            return None, None, HELD
         return found[0], None, None
     what = "payment" if row.data.payment else "row"
     question, chosen = cards.person(_at(row), f"Whose {what} is this? {why}", " ".join(row.name),
@@ -464,8 +464,8 @@ def _record(cards: _Cards, member: _Member) -> Record:
     first, last = (_spelling([row.name[i] for row in competing]) for i in (0, 1))
     born = [row for row in own if row.born == member.born]
     fields = {
-        "first_name": _value(first, _sources(named, (*WHOLE, "member.first_name")), member.name_keys),
-        "last_name": _value(last, _sources(named, (*WHOLE, "member.last_name")), member.name_keys),
+        "first_name": _value(first, _sources(named, (*WHOLE_NAMES, "member.first_name")), member.name_keys),
+        "last_name": _value(last, _sources(named, (*WHOLE_NAMES, "member.last_name")), member.name_keys),
         "birth_date": _value(member.born, _sources(born, ["member.birth_date"])),
     }
     for name in CONTACTS:
@@ -561,6 +561,12 @@ def assemble(checked: list[Checked], answers: dict[str, Answer]) -> Clean:
     for row in rows:
         unnamed = "the name cannot be read" if _sources([row], NAMES) else "no name in this row"
         row.wait = row.data.blocked or row.wait or (None if row.name else unnamed)
+    # what one file says alone about a person is not sure while another file's row with that name is held back
+    held = {key for row in rows if row.data.blocked and not row.data.payment for key in _name_keys(row.data)}
+    for row in rows:
+        if not row.wait and row.born and not row.data.payment and any(
+                name_score(row.key, key) >= NAME_LIMIT for key in held):
+            row.wait = HELD
     members = _people(cards, rows)
     _find(cards, rows, members)
     records = [_record(cards, member) for member in members]
@@ -593,6 +599,8 @@ def check_answer(question: Question, value: dict[str, str]) -> str | None:
     offered = {choice.id: {option.id for option in choice.options} for choice in question.choices}
     if not value or any(option not in offered.get(choice, ()) for choice, option in value.items()):
         return "This answer does not fit the question. Choose from what is offered."
+    if len(value) < len(offered):  # a choice left out would count as decided
+        return "Pick an option for every line, then save."
     if question.kind == "columns":
         for name, count in Counter(value.values()).items():
             if count > 1 and name != "nothing":

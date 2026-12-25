@@ -159,8 +159,6 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
                 raise HTTPException(409, "That question is no longer open.")
             if message := check_answer(question, given.value):
                 raise HTTPException(422, message)
-            if len(given.value) < len(question.choices):  # a choice left out would count as decided
-                raise HTTPException(422, "Pick an option for every line, then save.")
             if given.value != question.answer:  # a second click must not add a second event
                 store.add_answer(Answer(key=question.key, kind=question.kind, subject=question.subject,
                                         value=given.value), actor)
