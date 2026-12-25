@@ -35,6 +35,11 @@ TWO_OF_A_KIND = {
     "e-mail addresses": re.compile(r"[^@\s,;]+@[^@\s,;]+\.\w+"),
 }
 
+# a whole amount as it stands on a line, with its minus sign and currency: a part of it is never the amount
+_CURRENCY = r"(?:K[čc]|CZK|EUR|USD|GBP|PLN|CHF|HUF|€|\$|£)"
+AMOUNT_ON_LINE = re.compile(rf"(?:[-−]|{_CURRENCY} ?)?\d+(?:[ \u00a0\u202f.,']\d+)*(?:,[-–—]{{1,2}})?(?: ?{_CURRENCY})?",
+                            re.IGNORECASE)
+
 WORD_EDGES = r"(?<!\w)", r"(?!\w)"
 # a value is not cut out of "jan.novak@x" or "Novák-Dvořák"; dot leaders and a full stop are no part of it
 VALUE_EDGES = r"(?:(?<![^\s:;,()…])|(?<=\.\.))", r"(?=$|[\s:;,()…]|\.(?![\w@-]))"
@@ -215,6 +220,11 @@ def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: l
             phone = TWO_OF_A_KIND["phone numbers"].search(cell.text) if item.field in PHONES else None
             if phone and parse(item.field, phone.group()) != parse(item.field, item.value):
                 problems.append(Problem(reason="Only a part of the phone number was found, so it is not used.",
+                                        cells=[proof(cell, cell.text)]))
+                continue
+            if item.field == "payment.amount" and parse(item.field, item.value) not in [
+                    parse(item.field, found.group()) for found in AMOUNT_ON_LINE.finditer(cell.text)]:
+                problems.append(Problem(reason="Only a part of an amount was found, so it is not used.",
                                         cells=[proof(cell, cell.text)]))
                 continue
             # "Telefon matky: ..." with the label "Telefon": the words before the value say whose it is

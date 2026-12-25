@@ -1,3 +1,4 @@
+import random
 from pathlib import Path
 
 import pytest
@@ -5,6 +6,7 @@ import pytest
 from evals import generate
 from evals.truth import load_truth, true_plan
 from kartoteka.check import check
+from kartoteka.fields import parse
 from kartoteka.model import Recorded
 from kartoteka.models import Answer, Cell, ColumnPlan, FormAnswer, FormItem, Import, Table, TablePlan, row_of
 from kartoteka.plan import import_file
@@ -425,3 +427,33 @@ def test_title_above_a_single_column():
     assert one([["Trénink 2026"], *names], [NAME], header_rows=[1]).questions == []
     [question] = one([["Petr Kos"], *names], [NAME], header_rows=[1]).questions
     assert question.kind == "rows"
+
+
+def test_part_of_an_amount_or_of_a_date_is_not_used():
+    # every piece of random lines offered as the value: what is used reads as the whole amount or date on the line
+    pick = random.Random(7)
+    amounts = ["1 200,50 Kč", "1 200 Kč", "800,- Kč", "1200.5 CZK", "800 EUR", "€ 800", "-800 Kč", "12,50"]
+    days = ["12. 3. 2026", "2. 3. 2026", "21.02.2026", "11/12/2026", "2026-11-21"]
+    used = 0
+    for _ in range(40):
+        for field, label, written in (("payment.amount", "Částka", pick.choice(amounts)),
+                                      ("payment.paid_on", "Datum", pick.choice(days))):
+            line = f"{label}: {written}{pick.choice(['', '.', ' za rok', ', hotově'])}"
+            table = Table(name="page 1", kind="form", rows=[[Cell(at="p1:L1", text=line, page=1)]])
+            for value in {line[i:j].strip() for i in range(len(label) + 1, len(line))
+                          for j in range(i + 1, len(line) + 1)}:
+                if (read := parse(field, value)) is None:
+                    continue
+                checked = check(imp([table], [FormAnswer(items=[FormItem(field=field, label=label, value=value,
+                                                                         line=0)])], "f.pdf"), {})
+                if checked.rows:
+                    used += 1
+                    assert read == parse(field, written), (line, value)
+    assert used > 20
+
+
+def test_part_of_an_amount_is_listed():
+    table = Table(name="page 1", kind="form", rows=[[Cell(at="p1:L1", text="Částka: 1 200,50 Kč", page=1)]])
+    checked = check(imp([table], [FormAnswer(items=[FormItem(field="payment.amount", label="Částka", value="200",
+                                                             line=0)])], "f.pdf"), {})
+    assert checked.rows == [] and [p.cells[0].at for p in checked.problems] == ["p1:L1"]
