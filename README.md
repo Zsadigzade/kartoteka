@@ -145,8 +145,8 @@ Goals:
 
 - met: at least 95% of eligible fields right after true answers (313/313)
 - met: no wrong merge, split, payment owner or proof and no payment without owner after true answers (wrong merges 0, wrong splits 0, wrong payment owners 0, payments without owner 0, wrong proofs 0)
-- met: silent errors at most 1%, before and after answers (n/a, 0/313)
-- met: silent errors never more than systems 1 and 2 (n/a, 0/313, system 1: n/a, system 2: 0/311)
+- not measured: silent errors at most 1%, before and after answers (n/a, 0/313)
+- not measured: silent errors never more than systems 1 and 2 (n/a, 0/313, system 1: n/a, system 2: 0/311)
 - met: all six planted cases asked (6/6)
 - missed: at most 12 question cards with at most 20 single decisions (11 cards, 24 decisions)
 
