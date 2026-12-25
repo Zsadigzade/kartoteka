@@ -36,7 +36,7 @@ The club may write in Czech, English or any other European language. Headers may
 Answer with:
 - header_rows: the numbers of all rows that hold column headers, also an upper row that groups several columns. A title, a note, a sum or a row with the data of a person or a payment is not a header row. Empty if the table has no header.
 - columns: one entry for every column of the table, with its number and its field, or null.
-- team_from_name: true only when the table name is itself the name of one team or training group, everyone listed in the table belongs to it, and no column holds the team. False for a default sheet name, a year or date, or a name that says what kind of list this is.
+- team_from_name: true when the table name is the name of one team or training group and no column holds the team, so that everyone listed in the table belongs to the group the table is named after. Clubs often name a group by its age, level or section: such a name is a group name. False for a default sheet name, a year or date, or a name that says what kind of list this is.
 
 {_FIELDS}
 
