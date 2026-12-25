@@ -4,6 +4,7 @@ import json
 import threading
 from pathlib import Path
 
+import openpyxl
 import pytest
 from fastapi.testclient import TestClient
 
@@ -328,3 +329,32 @@ def test_history_that_already_holds_the_sample(tmp_path):
     after = upload(web, own_csv())
     assert after["refused"] == [] and members(after["state"]) == ["Vlastní"]
     assert after["state"]["holds_sample"] is False
+
+
+class Live:
+    """A live model that reads `good` tables and then fails with a message that quotes the file."""
+
+    def __init__(self, good):
+        self.good, self.live_calls = good, 0
+
+    def ask(self, task, text, answer):
+        self.live_calls += 1
+        if self.live_calls > self.good:
+            raise ModelError(f"not a plan: {text}")
+        return TablePlan(header_rows=[0], columns=[], team_from_name=False)
+
+
+def test_a_failed_live_import_leaves_no_answer_and_logs_nothing_of_the_file(tmp_path, caplog):
+    book = openpyxl.Workbook()
+    book.active.append(["Jméno", "Tajný"])
+    book.create_sheet("Druhý").append(["Jméno", "Skrytá"])
+    out = io.BytesIO()
+    book.save(out)
+    for good, saved in ((1, 0), (2, 2)):
+        live = tmp_path / f"live{good}"
+        (tmp_path / str(good)).mkdir()
+        web, store = client(tmp_path / str(good), Recorded(tmp_path / "none", Live(good), live))
+        reply = upload(web, ("secret.xlsx", out.getvalue()))
+        assert len(list(live.glob("*.json"))) == saved and len(kinds(store)) == saved // 2
+        assert bool(reply["refused"]) == (saved == 0)
+    assert "ModelError at " in caplog.text and "Tajný" not in caplog.text and "Skrytá" not in caplog.text

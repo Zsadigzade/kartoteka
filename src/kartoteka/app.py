@@ -7,6 +7,8 @@ import json
 import logging
 import re
 import threading
+import traceback
+from contextlib import nullcontext
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
@@ -15,7 +17,7 @@ from pydantic import BaseModel
 from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
 from kartoteka.build import build, check_answer
-from kartoteka.model import MissingRecording, Model, ModelError
+from kartoteka.model import MissingRecording, Model, ModelError, Recorded
 from kartoteka.models import Answer, Clean, State, Table
 from kartoteka.plan import import_file
 from kartoteka.read import MAX_BYTES, Refused, club_files, page_png
@@ -43,6 +45,12 @@ class Given(BaseModel):
 
 def _applied(clean: Clean) -> set[str]:
     return {question.key for question in clean.questions if question.answer is not None}
+
+
+def _where(error: BaseException) -> str:
+    """The type and place of an error, never its message: that may quote the file or the model's answer."""
+    frame = traceback.extract_tb(error.__traceback__)[-1]
+    return f"{type(error).__name__} at {Path(frame.filename).name}:{frame.lineno}"
 
 
 def _cell(value) -> str:
@@ -122,10 +130,11 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
             raise Refused(f"{name}: " + (
                 "this is a file of the made-up sample club, so it is not added to your own files." if sha in club else
                 "your history holds files of the made-up sample club. Press Undo on each of them, then add yours."))
-        imp = import_file(name, data, model)
-        # built before it is saved: a file that cannot be built must not get into the history
-        back = _applied(build([*imports, imp], answers)) - _applied(build(imports, answers))
-        store.add_import(imp, data, actor, returned=len(back))
+        with model.staged() if isinstance(model, Recorded) else nullcontext():
+            imp = import_file(name, data, model)
+            # built before it is saved: a file that cannot be built must not get into the history
+            back = _applied(build([*imports, imp], answers)) - _applied(build(imports, answers))
+            store.add_import(imp, data, actor, returned=len(back))
 
     def add(files, sample_open: bool = False) -> dict:
         """files: (name, bytes). One file that fails never stops the others."""
@@ -143,11 +152,11 @@ def create_app(store: Store, model: Model, actor: str, sample: Path, results: Pa
                     reason = str(error)
                 except MissingRecording:
                     reason = f"{name}: there is no saved answer for this file. Start the program with --live to read it."
-                except ModelError:
-                    logging.exception("the model failed on an upload")
+                except ModelError as error:
+                    logging.error("the model failed on an upload: %s", _where(error))
                     reason = f"{name}: the model could not read this file. Try again."
-                except Exception:
-                    logging.exception("an upload failed")
+                except Exception as error:
+                    logging.error("an upload failed: %s", _where(error))
                     reason = f"{name}: the program could not work with this file."
                 refused.append({"name": name, "reason": reason})
             return {"state": state(sample_open), "refused": refused}

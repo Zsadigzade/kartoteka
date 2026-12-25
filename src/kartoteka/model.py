@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Protocol, TypeVar
 
@@ -85,6 +86,22 @@ class Recorded:
         self.folder = Path(folder)
         self.save = Path(save or folder)
         self.live = live
+        self.pending: dict[Path, str] | None = None  # answers that wait to be written
+
+    @contextmanager
+    def staged(self):
+        """Live answers of the block are written only if all of it succeeds: a refused file saves nothing."""
+        self.pending = {}
+        try:
+            yield
+            for path, saved in self.pending.items():
+                self._write(path, saved)
+        finally:
+            self.pending = None
+
+    def _write(self, path: Path, saved: str) -> None:
+        self.save.mkdir(parents=True, exist_ok=True)
+        path.write_text(saved, encoding="utf-8", newline="\n")
 
     @property
     def live_calls(self) -> int:
@@ -97,10 +114,15 @@ class Recorded:
             if path.exists():
                 return answer.model_validate(json.loads(path.read_text(encoding="utf-8"))["answer"])
         path = self.save / name
+        if self.pending and path in self.pending:  # two sheets alike
+            return answer.model_validate(json.loads(self.pending[path])["answer"])
         if self.live is None:
             raise MissingRecording(f"No saved answer {path.name}. Run with --live to ask the model and save it.")
         result = self.live.ask(task, text, answer)
         saved = {"model": MODEL, "task": task, "text": text, "answer": result.model_dump(mode="json")}
-        self.save.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        written = json.dumps(saved, ensure_ascii=False, indent=2) + "\n"
+        if self.pending is None:
+            self._write(path, written)
+        else:
+            self.pending[path] = written
         return result
