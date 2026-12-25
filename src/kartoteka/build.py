@@ -469,10 +469,17 @@ def _record(cards: _Cards, member: _Member) -> Record:
         "birth_date": _value(member.born, _sources(born, ["member.birth_date"])),
     }
     for name in CONTACTS:
+        def key(value: str) -> str:
+            return _same(value) if name == "member.guardian_name" else value
+
         said: dict[str, list[tuple[_Row, str]]] = {}
         for row, _ in _sources(own, [name]):
             if value := parse(name, row.data.cells[name].raw):
-                said.setdefault(_same(value) if name == "member.guardian_name" else value, []).append((row, value))
+                said.setdefault(key(value), []).append((row, value))
+        asked = {key(value) for row in own if name in row.data.doubtful
+                 and (value := parse(name, row.data.doubtful[name].raw))}
+        if asked - said.keys():
+            continue  # a column still in question says something else: blank until it is answered
         values = {_spelling([value for _, value in found]): [(row, name) for row, _ in found]
                   for found in said.values()}
         short, word = name.partition(".")[2], WORDS[name]

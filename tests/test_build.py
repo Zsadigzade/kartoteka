@@ -213,6 +213,18 @@ def test_a_blocked_row_holds_the_members_with_its_name():
     assert names(assemble([waiting, form], {})) == ["Eva Malá", "Jan Novák"]
 
 
+def test_a_column_in_question_that_says_something_else_keeps_the_field_blank():
+    def told(*rows):
+        clean = assemble([file("office.xlsx", row(2, name="Jan Novák", born=BORN, doubtful={"phone": "777 000 001"})),
+                          *(file(f"{i}.pdf", row("p1", name="Jan Novák", born=BORN, phone=phone))
+                            for i, phone in enumerate(rows))], {})
+        assert clean.questions == []  # the columns question comes from check; a second one now would change after it
+        return member(clean, "Jan Novák").fields.get("phone")
+
+    assert told("777 000 002") is None and told("777 000 002", "777 000 003") is None
+    assert told("+420 777 000 001").value == "+420777000001"
+
+
 def test_homonym_behind_a_date():
     father = row(1, name="Jan Novák", born="12. 5. 1985")
     son = row(2, name="Jan Novák", born="03/04/2014")
