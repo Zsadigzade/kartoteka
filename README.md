@@ -1,6 +1,114 @@
 # kartoteka
 
-A club hands over five messy files; kartoteka makes three clean tables, shows where every value came from and asks when it is unsure.
+**A sports club hands over five messy files. This tool turns them into three clean tables, shows where every value came
+from, and asks when it is not sure.**
+
+*Kartoteka* is Czech for a card index.
+
+![The page after an answer: tables on the left, the source cell of one value on the right](docs/page.png)
+
+A club that moves to a new system usually has its members in an office list, a few team sheets, a payment export and a
+pile of forms. Names are spelled three ways, dates are in two orders, and a father pays for his daughter under his own
+name. Somebody has to decide what belongs together. kartoteka does the sure part and puts the rest into short questions.
+
+- **Every value has a source.** Click a value and see the cell, or the line on the form, that it was read from, and the
+  answers that decided it.
+- **It asks instead of guessing.** A similar name is never accepted on its own. Until somebody answers, the row waits.
+- **Any file can be undone.** The clean tables are built again from the files and answers that are left.
+- **It publishes its mistakes.** The table below comes from clubs that were kept hidden while the rules were written.
+
+## How often it is wrong
+
+Four made-up clubs were kept hidden while the rules were written, and measured once, on 25 December 2026. "Right" counts
+fields: a name, a date, a contact, a team, an amount.
+
+| Hidden club | One prompt with all rows: right | its payments with the wrong person | kartoteka before any answer: right | kartoteka after correct answers: right | its payments with the wrong person | Decisions a person makes |
+|---|---|---|---|---|---|---|
+| 1, clean files | 240 of 240 | 0 of 14 | 240 of 240 | 240 of 240 | 0 of 14 | 0 |
+| 2, German headers | 311 of 313 | 2 of 18 | 0 of 313 | 313 of 313 | 0 of 18 | 24 |
+| 3, shortened headers | 227 of 229 | 2 of 11 | 16 of 229 | 229 of 229 | 0 of 11 | 22 |
+| 4, written without the generator | 286 of 286 | 0 of 24 | 84 of 286 | 241 of 286 | 0 of 24 | 21 |
+
+**What this says:**
+
+- kartoteka exported no wrong value, merged no two people and gave no payment to the wrong person in these four clubs,
+  before and after the answers.
+- **A single prompt with all rows is very good too.** It got 1,064 of 1,068 fields right and asked nothing. It also turned
+  two people into one in club 2 and in club 3, and gave 4 of 67 payments to the wrong person, and nothing in its answer says which ones.
+- The price of being sure is work. With unknown headers, kartoteka fills almost nothing until somebody answers.
+- **Missed goal:** at most 20 decisions per club. Clubs 2 and 3 needed 24 and 22.
+- The 45 fields missing in club 4 are its phone numbers. They all start with `+420 000`, which no Czech number does, so
+  the tool lists them as unreadable.
+- "After correct answers" is the best case: a script answered from the answer key. Somebody who always takes the first
+  option ends with 7 wrong values and 3 payments with the wrong person.
+
+**All clubs are made up, so these numbers do not prove how it does on real files.**
+
+How the test was kept honest: another model (Codex) wrote the layouts of clubs 1 to 3 and all of club 4. Their files and
+right answers were committed under the tag `heldout-frozen` before the planner, the checker and the builder existed, and
+the results were committed as they came out. All numbers are [at the end](#all-numbers).
+
+## How it works
+
+1. **Read** (code). Every cell gets an address: `C7` in a sheet, `L12:3` in a CSV, `p3:L7` in a PDF.
+2. **Plan** (Claude). It sees the first 15 rows of a table and says what each column is. For a form it sees all lines and
+   picks the values.
+3. **Check** (code). Fixed rules decide which parts of the plan to trust. A header it does not know, a column with
+   unreadable values or two columns for one field become a question.
+4. **Build** (code). Rows are joined into people, payments find their member, and everything unclear becomes a question.
+5. **Answer** (you). Then steps 3 and 4 run again.
+
+The model never writes a value into the tables. It names columns and picks values from a form, and code checks both
+against the file. Two files in the demo hold a note that tells an AI to approve everything: the plans with and without
+these notes are the same.
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
+
+```
+git clone https://github.com/Zsadigzade/kartoteka
+cd kartoteka
+uv run kartoteka
+```
+
+Open http://127.0.0.1:8000 and press **Try the sample club**. The sample replays saved answers of the model, so it needs
+no account and no key. In the sample, a payment from Petr Dvořák waits: he is a member, and he is also Ema's guardian.
+
+Your own files need `uv run kartoteka --live`, which calls the `claude` command on your computer. **The first 15 rows of
+each table and all text of the forms go to the model.** For a real club you need the members' consent, or a model of your
+own.
+
+Tests: `uv run pytest` and `node --test tests/view.test.mjs`. They never call a model. `uv run python -m evals.run dev`
+builds the numbers of the two development clubs again.
+
+## What it does not do
+
+- Two people with the same name and the same birth date stay one person.
+- A parent who is a member, but is not listed as a guardian, gets the child's payment.
+- A person who is only on a scanned page is unknown. Scans are listed, not read.
+- If one column mixes two date orders and one order fits by chance, nobody is asked.
+- `Jana Nováková Svobodová` in one cell becomes the first name `Jana Nováková`: without capitals or a comma, the last word
+  is taken as the last name.
+- Excel shows an exported phone number like +420777123456 as a plain number and drops the plus sign.
+- There is no login. The history keeps the name the operator typed. The app's own connections refuse to change the
+  history, but it is not tamper-proof.
+- No `.xls`, no formulas, no refunds, no other currencies, no member numbers. It has never run at a real club.
+
+## Others
+
+The parts are not new. [OpenRefine](https://openrefine.org/) cleans messy tables,
+[csv-import](https://github.com/tableflowhq/csv-import) and [YoBulk](https://github.com/yobulkdev/yobulkdev) map columns,
+[data-onboarding](https://github.com/szymonkubisa/data-onboarding) plans an import with a model, and
+[LangExtract](https://github.com/google/langextract) ties extracted text to its source. This project only puts these
+ideas together for one small case and measures the result.
+
+The answers of the model were recorded through `claude -p` on a personal subscription. The rules are in
+[docs/SPEC.md](docs/SPEC.md). MIT licence.
+
+## All numbers
+
+`uv run python -m evals.run heldout` builds this part again from the saved answers.
 
 <!-- results -->
 ### Generated held-out clubs
@@ -37,8 +145,8 @@ Goals:
 
 - met: at least 95% of eligible fields right after true answers (313/313)
 - met: no wrong merge, split, payment owner or proof after true answers (wrong merges 0, wrong splits 0, wrong payment owners 0, wrong proofs 0)
-- met: silent errors at most 1%, before and after answers (0/1, 0/313)
-- met: silent errors never more than systems 1 and 2 (0/1, 0/313, system 1: 0/1, system 2: 0/311)
+- met: silent errors at most 1%, before and after answers (n/a, 0/313)
+- met: silent errors never more than systems 1 and 2 (n/a, 0/313, system 1: n/a, system 2: 0/311)
 - met: all six planted cases asked (6/6)
 - missed: at most 12 question cards with at most 20 single decisions (11 cards, 24 decisions)
 
