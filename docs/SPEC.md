@@ -65,7 +65,7 @@ One question is one card; one choice inside it is one decision.
 
 - `rows`: per disputed table. Data or not, per row.
 - `columns`: per group with doubtful columns. A field or nothing for each.
-- `date_order`: per column with unclear dates. Day first or month first.
+- `date_order`: per sheet and column with unclear dates (all form pages of a PDF are one sheet). Day first or month first.
 - `person`: per row or pair of people. The candidates, then nobody or two people.
 - `conflict`: per member and field. The different values.
 
@@ -82,7 +82,7 @@ A filled column without a field is listed with row count and two examples, or as
 
 **Payment tables.** A table with an amount column is a payment table if it also has a payment date, or no e-mail, phone or guardian column. Only its rows are payments. In any other table (an office list with a fee column) the amount column counts as a column without a field.
 
-**Dates.** ISO dates and real Excel dates are clear, and dots mean day first. The order question is only about slash dates. A slash date is unclear when the two orders give different days. One order fits all readable slash dates of a column: it is used; both fit: one question for the column; none fits: one question per unclear date. A row with an unclear date waits; the others pass. Birth dates outside 1930–2022 and payment dates outside 2025–2027 are unreadable.
+**Dates.** ISO dates and real Excel dates are clear, and dots mean day first. The order question is only about slash dates. A slash date is unclear when the two orders give different days. One order fits all readable slash dates of a column of one sheet: it is used (another sheet never decides it, also with the same headers); both fit: one question for the column; none fits: one question per unclear date. A row with an unclear date waits; the others pass. Birth dates outside 1930–2022 and payment dates outside 2025–2027 are unreadable.
 
 ## Matching people
 

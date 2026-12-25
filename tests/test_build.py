@@ -750,3 +750,39 @@ def test_two_undated_forms_of_one_pdf_are_a_list_too():
             proof.at = f"{data.row}:L1"
     clean = assemble([club, forms], {})
     assert len(asked(clean)) == 2 and clean.enrolments == []
+
+
+def test_one_sheets_dates_never_decide_another_sheets():
+    # random sheets, each written in its own order; the rule: a sheet's own dates fit one order, or it is asked
+    pick = random.Random(5)
+    for _ in range(60):
+        rows, expected, unsure = [], {}, set()
+        for sheet, last in (("A", "Malá"), ("B", "Černá"), ("C", "Bílá")):
+            month_first = pick.random() < 0.5
+            days = [(pick.randint(1, 28), pick.randint(1, 12)) for _ in range(pick.randint(1, 3))]
+            fits = [first for first in (False, True) if all((d if first == month_first else m) <= 12 for d, m in days)]
+            unclear = any(d <= 12 and d != m for d, m in days)
+            for i, (d, m) in enumerate(days):
+                name = f"{'Eva Iva Ota'.split()[i]} {last}"
+                written = f"{m:02d}/{d:02d}/2014" if month_first else f"{d:02d}/{m:02d}/2014"
+                rows.append(row(len(rows), table=sheet, name=name, born=written))
+                if len(fits) == 1 or d > 12 or d == m:
+                    expected[name] = f"2014-{m:02d}-{d:02d}"
+            if unclear and len(fits) == 2:
+                unsure.add(sheet)
+        club = file("a.xlsx", *rows)
+        for data in club.rows:
+            data.group = "A"  # the sheets have the same headers
+        clean = assemble([club], {})
+        assert {label(m): m.fields["birth_date"].value for m in clean.members} == expected, rows
+        assert {q.subject.split("|")[1] for q in asked(clean, "date_order")} == unsure, rows
+
+
+def test_two_sheets_two_date_orders():
+    clubs = file("a.xlsx", row(1, table="Czech", name="Jan Novák", born="25/06/2013"),
+                 row(2, table="American", name="Eva Malá", born="03/04/2014"))
+    for data in clubs.rows:
+        data.group = "Czech"  # the two sheets have the same headers
+    clean = assemble([clubs], {})
+    [question] = asked(clean, "date_order")
+    assert names(clean) == ["Jan Novák"] and "American" in question.text

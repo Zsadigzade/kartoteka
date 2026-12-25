@@ -190,6 +190,12 @@ def _read(data: DataRow) -> _Row:
     return _Row(data, found[0], _same(" ".join(found[0])))
 
 
+def _list(row: _Row) -> tuple[str, str]:
+    """One sheet or CSV; all the form pages of a PDF are one list."""
+    form = any(proof.at.startswith("p") for proof in row.data.cells.values())  # "p3:L7"; a cell address is "C7"
+    return row.data.sha, row.data.group if form else row.data.table
+
+
 def _set_date(row: _Row, name: str, day: str) -> None:
     if name == "member.birth_date":
         row.born = day
@@ -198,11 +204,11 @@ def _set_date(row: _Row, name: str, day: str) -> None:
 
 
 def _dates(cards: _Cards, rows: list[_Row]) -> None:
-    """The order of day and month, per file, group and field."""
+    """The order of day and month, per file, sheet and field: one sheet's dates never decide another's."""
     columns: dict[tuple, list[tuple[_Row, str]]] = {}
     for row, name in _sources(rows, DATES):
-        columns.setdefault((row.data.sha, row.data.group, name), []).append((row, name))
-    for (sha, group, name), column in sorted(columns.items()):
+        columns.setdefault((*_list(row), name), []).append((row, name))
+    for (sha, table, name), column in sorted(columns.items()):
         unclear = []
         for row, _ in column:
             days = read_date(row.data.cells[name].raw, name)
@@ -218,12 +224,14 @@ def _dates(cards: _Cards, rows: list[_Row]) -> None:
                 _set_date(row, name, days[min(fit)])
             continue
         first = unclear[0][0].data
+        several = sum((file, field) == (sha, name) for file, _, field in columns) > 1
+        where = f"{first.file_name}, {table}" if several and table != "csv" else first.file_name
         if fit:
-            asks = [(f"{sha}|{group}|{name}",
-                     f"In {first.file_name}, is the day or the month written first? ({WORDS[name]})", unclear)]
+            asks = [(f"{sha}|{table}|{name}",
+                     f"In {where}, is the day or the month written first? ({WORDS[name]})", unclear)]
         else:
             asks = [(f"{sha}|{row.data.table}|{row.data.cells[name].at}",
-                     f"In {first.file_name}, is the day or the month written first in {row.data.cells[name].raw}?",
+                     f"In {where}, is the day or the month written first in {row.data.cells[name].raw}?",
                      [(row, days)]) for row, days in unclear]
         for subject, text, found in asks:
             options = [Option(id="DMY", label="Day first"), Option(id="MDY", label="Month first")]
@@ -397,12 +405,6 @@ def _who(row: _Row, members: list[_Member], names: dict, guards: list) -> tuple[
     if close:
         return list(dict.fromkeys(close)), "No member is written exactly like this.", False
     return [], "no member has this name", False
-
-
-def _list(row: _Row) -> tuple[str, str]:
-    """One sheet or CSV; all the form pages of a PDF are one list."""
-    form = any(proof.at.startswith("p") for proof in row.data.cells.values())  # "p3:L7"; a cell address is "C7"
-    return row.data.sha, row.data.group if form else row.data.table
 
 
 def _look(cards: _Cards, row: _Row, members: list[_Member], names: dict, guards: list,
