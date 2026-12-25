@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from evals import generate
 from evals.truth import load_truth, true_plan
 from kartoteka.check import check
@@ -283,3 +285,114 @@ def test_notes_change_nothing(tmp_path):
         noted = import_file(name, (folder / name).read_bytes(), model)
         clean = import_file(name, (tmp_path / name).read_bytes(), model)
         assert noted.plans == clean.plans, name
+
+
+def test_answer_cannot_bring_in_an_unjudged_amount():
+    head = ["Jméno a příjmení", "E-mail", "Datum platby", "Předpis", "Zaplaceno"]
+    rows = [head, [PEOPLE[0], "a@x.example", "3. 4. 2026", "1500", "700"]]
+    fields = [NAME, MAIL, None, AMOUNT, AMOUNT]
+    asking = one(rows, fields)
+    assert asked(asking) == ["2", "3", "4"]  # the date column can make it a payment table
+    assert asking.rows[0].cells[MAIL].at == "B2"
+    done = one(rows, fields, answers=answer(asking.questions[0], {"2": PAID}))
+    [row] = done.rows
+    assert row.payment and AMOUNT not in row.cells and MAIL not in row.cells
+    done = one([head[:4], rows[1][:4]], fields[:4])  # one money column, header unknown
+    assert asked(done) == ["2", "3"]
+    # a money header the plan missed is asked about too
+    assert asked(one([["Jméno a příjmení", "E-mail", "Datum platby", "Částka"], rows[1][:4]],
+                     [NAME, MAIL, None, None])) == ["2", "3"]
+
+
+def test_left_out_amount_brings_in_no_unjudged_column():
+    rows = [["Jméno a příjmení", "E-mail rodiče", "Telefon", "Mobil", "Poplatek", "Datum platby"],
+            [PEOPLE[0], "p@x.example", "777 123 456", "601 222 333", "1200", "1. 9. 2026"]]
+    fields = [NAME, MAIL, PHONE, PHONE, AMOUNT, PAID]
+    asking = one(rows, fields)
+    assert asked(asking) == ["4"]
+    done = one(rows, fields, answers=answer(asking.questions[0], {"4": "nothing"}))
+    [row] = done.rows
+    assert not row.payment and set(row.cells) == {NAME}
+    assert [p.cells[0].at for p in done.problems] == ["B2", "C2", "D2", "E2", "F2"]
+
+
+def test_left_out_contact_column_keeps_the_members():
+    rows = [["Jméno a příjmení", "Kontakt", "Částka"], [PEOPLE[0], "777 123 456", "1200"]]
+    fields = [NAME, PHONE, AMOUNT]
+    asking = one(rows, fields)
+    [row] = one(rows, fields, answers=answer(asking.questions[0], {"1": "nothing"})).rows
+    assert not row.payment and row.cells[NAME].at == "A2"
+
+
+def test_sheet_without_any_field_still_shows_its_columns():
+    rows = [["Jméno a příjmení", "Datum narození", "Xyz"], [PEOPLE[0], "3. 4. 2014", "x"], [PEOPLE[1], "5. 6. 2013", "y"]]
+    for fields in ([None, None, None], []):
+        checked = one(rows, fields)
+        assert asked(checked) == ["0", "1"]
+        [problem] = checked.problems
+        assert "Xyz" in problem.reason and [p.at for p in problem.cells] == ["C2", "C3"]
+        done = one(rows, fields, answers=answer(checked.questions[0], {"0": NAME, "1": BORN}))
+        assert [row.row for row in done.rows] == ["2", "3"] and done.rows[0].cells[BORN].at == "B2"
+
+
+def test_no_sheet_team_beside_a_team_column():
+    rows = [["Jméno a příjmení", "Tým"], [PEOPLE[0], "Dorost"], [PEOPLE[1], "Junioři"]]
+    asking = one(rows, [NAME, None], name="Žáci", team=True)
+    assert asked(asking) == ["1"] and not any(TEAM in row.cells for row in asking.rows)
+    done = one(rows, [NAME, None], name="Žáci", team=True, answers=answer(asking.questions[0], {"1": "nothing"}))
+    assert not any(TEAM in row.cells for row in done.rows)  # the header still says it is the team column
+    rows[0][1] = "Xyz"
+    asking = one(rows, [NAME, TEAM], name="Žáci", team=True)
+    done = one(rows, [NAME, TEAM], name="Žáci", team=True, answers=answer(asking.questions[0], {"1": "nothing"}))
+    assert done.rows[0].cells[TEAM].raw == "Žáci"  # only the plan took it for a team column
+
+
+@pytest.mark.parametrize("line, field, label, value", [
+    ("E-mail: jan.novak@x.example", MAIL, "E-mail", "novak@x.example"),
+    ("E-mail: jan@x.example.org", MAIL, "E-mail", "jan@x.example"),
+    ("Příjmení: Novák-Dvořák", "member.last_name", "Příjmení", "Dvořák"),
+    ("Příjmení: Novák-Dvořák", "member.last_name", "Příjmení", "Novák"),
+])
+def test_form_value_is_not_part_of_a_word(line, field, label, value):
+    checked = forms([page(1, [line])], [[item(field, label, value, 0)]])
+    assert checked.rows == [] and len(checked.problems) == 1
+
+
+@pytest.mark.parametrize("line, value", [
+    ("Telefon:777 123 456.", "777 123 456"), ("Telefon ......777 123 456......", "777 123 456"),
+    ("Telefon (777 123 456), mobil", "777 123 456"),
+])
+def test_form_value_between_separators(line, value):
+    checked = forms([page(1, [line])], [[item(PHONE, "Telefon", value, 0)]])
+    assert checked.problems == [] and checked.rows[0].cells[PHONE].raw == value
+
+
+@pytest.mark.parametrize("line", [
+    "Telefon: 603 12 34 56, 777 65 43 21", "Telefon: 603\u00a0123\u00a0456, 777\u00a0654\u00a0321",
+])
+def test_form_line_with_two_phones_in_any_grouping(line):
+    checked = forms([page(1, [line])], [[item(PHONE, "Telefon", line[-12:].strip(" ,"), 0)]])
+    assert checked.rows == [] and len(checked.problems) == 1
+
+
+@pytest.mark.parametrize("lines", [["Telefon matky: 603 123 456"], ["Telefon matky", "603 123 456"]])
+def test_form_label_cut_short_of_the_parent(lines):
+    checked = forms([page(1, lines)], [[item(PHONE, "Telefon", "603 123 456", len(lines) - 1)]])
+    [question] = checked.questions
+    assert [c.id for c in question.choices] == ["Telefon (parent)"]
+    [row] = checked.rows
+    assert PHONE not in row.cells and row.doubtful[PHONE].raw == "603 123 456"
+
+
+def test_every_asked_form_line_waits():
+    lines = ["Telefon: 777 123 456", "Mobil: 608 111 222"]
+    checked = forms([page(1, lines)], [[item(PHONE, "Telefon", "777 123 456", 0), item(PHONE, "Mobil", "608 111 222", 1)]])
+    assert kinds(checked, "page 1") == {"p1:L1": "waiting", "p1:L2": "waiting"}
+    assert checked.rows[0].covers == ["p1:L1", "p1:L2"]
+
+
+def test_sheets_without_labels_are_not_one_group():
+    tables = [grid([[PEOPLE[0], "3. 4. 2014"]], "A"), grid([["a@x.example", PEOPLE[1]]], "B")]
+    checked = check(imp(tables, [table_plan([NAME, BORN], ()), table_plan([MAIL, NAME], ())]), {})
+    assert [row.group for row in checked.rows] == ["A", "B"]
+    assert [q.subject for q in checked.questions] == ["s|A", "s|B"]

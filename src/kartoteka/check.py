@@ -28,11 +28,15 @@ DEFAULT_NAME = re.compile(r"(list|sheet|tabelle)\s?\d*|csv|page \d+", re.IGNOREC
 REASONS = {"header": "column header", "total": "a total", "title": "title above the header",
            "note": "no data in this row", "skipped": "you said this is not data", "waiting": "not matched yet"}
 TWO_OF_A_KIND = {
-    "phone numbers": re.compile(r"(?<![\d+])(?:(?:(?:\+|00)420[ -]?)?[1-9]\d\d(?:[ -]?\d{3}){2}"
-                                r"|(?:\+|00)(?!420)\d(?:[ -]?\d){7,14})(?!\d)"),
+    "phone numbers": re.compile(r"(?<![\d+])(?:(?:(?:\+|00)420[\s-]?)?[1-9](?:[\s-]?\d){8}"
+                                r"|(?:\+|00)(?!420)\d(?:[\s-]?\d){7,14})(?!\d)"),
     "dates": re.compile(r"(?<!\d)(?:\d{4}-\d\d-\d\d|\d{1,2}([./]) ?\d{1,2}\1 ?(?:\d{4}|\d\d))(?!\d)"),
     "e-mail addresses": re.compile(r"[^@\s,;]+@[^@\s,;]+\.\w+"),
 }
+
+WORD_EDGES = r"(?<!\w)", r"(?!\w)"
+# a value is not cut out of "jan.novak@x" or "Novák-Dvořák"; dot leaders and a full stop are no part of it
+VALUE_EDGES = r"(?:(?<![^\s:;,()…])|(?<=\.\.))", r"(?=$|[\s:;,()…]|\.(?![\w@-]))"
 
 Key = int | str  # a column number, or the label of a form line
 
@@ -82,8 +86,12 @@ class _Sheet:
         if self.table.kind == "form":
             return [(row_of(self.table.rows[0][0].at), self.values)] if self.values else []
         self.kinds = _classify(self, fields)
+        return self.filled("waiting")
+
+    def filled(self, wanted: str) -> list[tuple[str, dict[Key, Proof]]]:
+        """The filled cells of every row of one kind, as data() classed them."""
         return [(row_of(row[0].at), {i: self.proof(cell) for i, cell in enumerate(row) if cell.text})
-                for row, kind in zip(self.table.rows, self.kinds) if kind == "waiting"]
+                for row, kind in zip(self.table.rows, self.kinds) if kind == wanted]
 
 
 def _reads(name: Field | None, text: str) -> bool:
@@ -165,10 +173,11 @@ def _grid_sheet(imp: Import, table: Table, plan: TablePlan, where: str, answers:
     return sheet
 
 
-def _stands(needle: str, line: str, flags: int = 0) -> bool:
+def _stands(needle: str, line: str, edges: tuple[str, str] = WORD_EDGES, flags: int = 0) -> bool:
     """Whole words of the line."""
     needle = " ".join(needle.split())
-    return bool(needle) and bool(re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", " ".join(line.split()), flags))
+    before, after = edges
+    return bool(needle) and bool(re.search(before + re.escape(needle) + after, " ".join(line.split()), flags))
 
 
 def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: list[Problem]) -> list[_Sheet]:
@@ -196,11 +205,16 @@ def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: l
                 continue
             cell, above = lines[item.line], lines[item.line - 1].text if item.line else ""
             label = item.label.strip().rstrip(":").strip()
-            if not (_stands(item.value, cell.text)
-                    and any(_stands(label, text, re.IGNORECASE) for text in (cell.text, above))):
+            if not (_stands(item.value, cell.text, VALUE_EDGES)
+                    and any(_stands(label, text, flags=re.IGNORECASE) for text in (cell.text, above))):
                 problems.append(Problem(reason="A value and its label do not stand on this line, so it is not used.",
                                         cells=[proof(cell, cell.text)]))
                 continue
+            # "Telefon matky: ..." with the label "Telefon": the words before the value say whose it is
+            source = cell.text if _stands(label, cell.text, flags=re.IGNORECASE) else above
+            head = " ".join(source.split()).partition(" ".join(item.value.split()))[0] or source
+            if item.field not in GUARDIAN_FIELDS and names_parent(head) and not names_parent(label):
+                label += " (parent)"
             key = first = labels.setdefault(fold(label), label)
             number = 1
             while key in sheet.values:  # one label twice on a page: two columns
@@ -294,7 +308,9 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
         labels = [fold(" ".join(parts)) for parts in sheet.parts.values()] if sheet.table.kind == "grid" else []
         while labels and not labels[-1]:
             labels.pop()
-        groups.setdefault((sheet.table.kind, *labels), []).append(sheet)
+        # sheets without any label may hold anything, so each is its own group
+        alone = sheet.table.kind == "grid" and not labels
+        groups.setdefault(("alone", sheet.table.name) if alone else (sheet.table.kind, *labels), []).append(sheet)
     questions += [sheet.question for sheet in sheets if sheet.question]
 
     classes: dict[str, list[RowClass]] = {}
@@ -303,7 +319,8 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
         group = members[0].table.name
         where = _where(imp, members[0].table.kind, [s.table.name for s in members])
         # the question comes from the plan alone, so its own answer never changes it
-        data = [s.data(_judged(s)) for s in members]
+        # a sheet without one data row still has columns to ask about or list
+        data = [s.data(_judged(s)) or s.filled("note") for s in members]
         question, asked, names = _columns(imp, members, data, where, answers)
         chosen: dict[Key, Field | None] = {}
         if question:
@@ -328,6 +345,9 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
             reason = ("waits for your answer about some rows of this table" if open_rows else
                       "waits until you say what the name columns hold" if blocked else None)
             found = sheet.data(fields)
+            team_column = any(known_field(parts[key]) == "enrolment.team"
+                              or key in open_keys and asked[key] == "enrolment.team"
+                              for key in asked.keys() & sheet.given.keys())
             disputed = {row_of(sheet.table.rows[i][0].at): answer for i, answer in sheet.decided.items()}
             out = rows[name] = []
             for row, values in found:
@@ -344,7 +364,7 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
                             from_answers[target] = [question.key]
                     else:
                         unused.setdefault(key, []).append(proof)
-                if (sheet.team_from_name and not DEFAULT_NAME.fullmatch(name)
+                if (sheet.team_from_name and not DEFAULT_NAME.fullmatch(name) and not team_column
                         and "enrolment.team" not in [*fields.values(), *doubtful]):
                     cells["enrolment.team"] = Proof(sha=imp.sha, file_name=imp.file_name, table=name, at="sheet name",
                                                     raw=name)
@@ -353,7 +373,8 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
                         from_answers.setdefault(target, []).append(sheet.question.key)
                 covers = [row]
                 if sheet.table.kind == "form":
-                    taken = {proof.at for proof in (*cells.values(), *doubtful.values())}
+                    in_question = [values[key] for key in open_keys & values.keys()]
+                    taken = {proof.at for proof in (*cells.values(), *doubtful.values(), *in_question)}
                     covers = [line[0].at for line in sheet.table.rows if line[0].at in taken]
                 if covers:
                     out.append(DataRow(sha=imp.sha, file_name=imp.file_name, table=name, group=group, row=row,
@@ -361,6 +382,11 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
                                        doubtful=doubtful, answers=from_answers))
             if sheet.question:
                 sheet.question.rows = len(out)
+            if not found:
+                for _, values in sheet.filled("note"):
+                    for key, proof in values.items():
+                        if key not in open_keys:
+                            unused.setdefault(key, []).append(proof)
 
             if sheet.table.kind == "form":
                 taken = {at for row in out for at in row.covers}
