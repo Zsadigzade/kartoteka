@@ -218,3 +218,9 @@ def test_the_saved_one_prompt_answers_have_that_order():
         assert names == sorted(names, key=file_order), path.name
         found += 1
     assert found >= 6
+
+
+def test_the_page_names_the_systems_as_the_readme_does():
+    page = (ROOT / "src" / "kartoteka" / "page" / "view.mjs").read_text(encoding="utf-8")
+    for number, name in run.SYSTEMS.items():
+        assert f'{number}: "{name}"' in page

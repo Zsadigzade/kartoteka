@@ -282,3 +282,23 @@ test("a CSV place is a line and a column, without the table name csv", () => {
   assert.match(words, /Line 4: Waiting/);
   assert.doesNotMatch(words, /\bcsv,|L10:3\b(?!\))/);
 });
+
+test("a question about whose payment it is suggests nobody", () => {
+  const state = load();
+  const asked = state.clean.questions.find((q) => q.kind === "person");
+  state.clean.questions = [{ ...asked, answer: null }];
+  const tagged = (suggest) => {
+    state.clean.questions[0].suggest = suggest;
+    return all(view(ui({ state, tab: "questions" })), ([, a]) => a.class === "tag")
+      .filter((node) => text(node) === "suggested").length;
+  };
+  assert.equal(tagged(true), 1);
+  assert.equal(tagged(false), 0);
+});
+
+test("accuracy: systems by their short names, hidden clubs first", () => {
+  const line = (club, group) => ({ club, group, system: 2, shares: {}, counts: {} });
+  const words = text(view(ui({ tab: "accuracy", accuracy: [line("dev-1", "development"), line("heldout-1", "generated")] })));
+  assert.match(words, /2 one prompt with all rows/);
+  assert.ok(words.indexOf("heldout-1") < words.indexOf("dev-1"));
+});

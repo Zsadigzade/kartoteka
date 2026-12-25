@@ -101,6 +101,7 @@ class Question(Strict):
     choices: list[Choice]
     rows: int
     answer: dict[str, str] | None
+    suggest: bool = True  # the page tags the first option "suggested"
 
 
 class Answer(Strict):

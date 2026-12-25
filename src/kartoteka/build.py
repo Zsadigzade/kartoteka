@@ -155,6 +155,7 @@ class _Cards:
                          for proof in found.values())
         choice = Choice(id="person", label=label, options=options, cells=cells)
         question = make_question("person", subject, text, [choice], len(rows), self.answers)
+        question.suggest = not any(row.data.payment for row in rows)  # who was paid for is not known here
         chosen = (question.answer or {}).get("person")
         return question, chosen if chosen in [option.id for option in options] else None
 

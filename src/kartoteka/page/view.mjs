@@ -177,7 +177,7 @@ function card(ui, question) {
           h("input", { type: "radio", id: `r-${key}-${choice.id}-${option.id}`, name: `${key}:${choice.id}`, value: option.id,
             "data-change": "pick", "data-key": key, "data-choice": choice.id, checked: picked[choice.id] === option.id }),
           h("span", {}, option.label),
-          i === 0 && h("span", { class: "tag" }, "suggested")),
+          i === 0 && question.suggest !== false && h("span", { class: "tag" }, "suggested")),
         option.cells.length > 0 && proofButton(`option|${key}|${choice.id}|${option.id}`, "see source",
           `o-${key}-${choice.id}-${option.id}`, { class: "link", "aria-label": `See source for ${option.label}` }))))),
     ui.cardErrors[key] && h("p", { class: "error" }, ui.cardErrors[key]),
@@ -196,11 +196,18 @@ function questions(ui) {
   ];
 }
 
+// as the README's table names them (evals/run.py)
+const SYSTEMS = {
+  1: "header matching, first option", 2: "one prompt with all rows", 3: "this tool, first option",
+  4: "this tool, before answers", 5: "this tool, after true answers",
+};
+
 function accuracy(ui) {
   if (ui.accuracyError) return h("p", { class: "error" }, ui.accuracyError);
   if (ui.accuracy === null) return h("p", { class: "quiet" }, "Loading the results.");
   if (!ui.accuracy.length) return h("p", {}, "No results yet.");
-  const clubs = [...new Set(ui.accuracy.map((r) => r.club))];
+  const own = (r) => r.group === "development"; // the hidden clubs come first
+  const clubs = [...new Set([...ui.accuracy].sort((a, b) => own(a) - own(b)).map((r) => r.club))];
   return clubs.map((club) => {
     const results = ui.accuracy.filter((r) => r.club === club);
     const measures = (part) => [...new Set(results.flatMap((r) => Object.keys(r[part])))];
@@ -211,7 +218,7 @@ function accuracy(ui) {
     return h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": `Results for ${club}` },
       h("table", {},
         h("caption", {}, `${club} (${results[0].group})`),
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Measure"), results.map((r) => h("th", { scope: "col", class: "number" }, `System ${r.system}`)))),
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Measure"), results.map((r) => h("th", { scope: "col", class: "number" }, `${r.system} ${SYSTEMS[r.system]}`)))),
         h("tbody", {}, measures("shares").map((n) => line("shares", n)), measures("counts").map((n) => line("counts", n)))));
   });
 }

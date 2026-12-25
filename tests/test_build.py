@@ -786,3 +786,11 @@ def test_two_sheets_two_date_orders():
     clean = assemble([clubs], {})
     [question] = asked(clean, "date_order")
     assert names(clean) == ["Jan Novák"] and "American" in question.text
+
+
+def test_only_a_question_about_a_payment_suggests_nobody():
+    two = file("a.csv", row(1, name="Jan Novák", born=BORN), row(2, name="Jan Novák", born="3. 4. 1985"))
+    coach = file("b.csv", row(1, name="Jan Novák", team="Žáci"))
+    for one, expected in ((coach, True), (file("p.csv", pay(1, "Jan Novák")), False)):
+        asked_about = [q for q in asked(assemble([two, one], {})) if not q.subject.startswith("pair|")]
+        assert [q.suggest for q in asked_about] == [expected]
