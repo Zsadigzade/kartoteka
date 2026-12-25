@@ -5,6 +5,7 @@ import pytest
 
 from evals import generate
 from evals.truth import load_truth, true_plan
+from kartoteka.build import assemble
 from kartoteka.check import check
 from kartoteka.fields import parse
 from kartoteka.model import Recorded
@@ -457,3 +458,61 @@ def test_part_of_an_amount_is_listed():
     checked = check(imp([table], [FormAnswer(items=[FormItem(field="payment.amount", label="Částka", value="200",
                                                              line=0)])], "f.pdf"), {})
     assert checked.rows == [] and [p.cells[0].at for p in checked.problems] == ["p1:L1"]
+
+
+def payments(header="Částka", value="800", title=None, note="", foreign=False):
+    """What one payment row of a member gives, after "amount" is chosen for its column if that is asked."""
+    rows = [["Plátce", "Datum platby", header, "Poznámka"], ["Jan Novák", "1. 2. 2026", value, note]]
+    table = grid(([["", "", title]] if title else []) + rows, "Platby")
+    table.rows[-1][2].foreign = foreign
+    paid = imp([table], [table_plan([NAME, PAID, AMOUNT, None], header_rows=[1 if title else 0])])
+    checked = check(paid, {})
+    for question in checked.questions:
+        checked = check(paid, answer(question, {c.id: AMOUNT for c in question.choices}))
+    office = imp([grid([["Jméno a příjmení", "Datum narození"], ["Jan Novák", "1. 2. 2014"]])],
+                 [table_plan([NAME, BORN])]).model_copy(update={"sha": "m"})
+    clean = assemble([checked, check(office, {})], {})
+    return [p.fields["amount"].value for p in clean.payments]
+
+
+@pytest.mark.parametrize("given", [
+    *(dict(header=f"Částka ({mark})") for mark in ("€", "EUR", "$", "USD", "PLN", "zł", "£", "GBP")),
+    dict(title="Platby v EUR"), dict(foreign=True),
+    *(dict(note=note) for note in ("vráceno", "vratka", "Storno", "platba vrácena", "STORNOVÁNO")),
+    dict(header="Vratka"),
+])
+def test_an_amount_that_is_not_crowns_received_is_not_paid(given):
+    assert payments(**given) == []
+
+
+def test_an_amount_that_is_not_crowns_received_in_its_own_cell():
+    for value in ("- 800", "800-", "800 -", "(800)", "€ 800", "800 EUR", "800 Kč vráceno"):
+        assert payments(value=value) == [], value
+    for given in (dict(), dict(header="Částka (Kč)"), dict(header="Částka CZK"), dict(note="za září"),
+                  dict(title="Příspěvky 2026"), dict(value="800,- Kč")):
+        assert payments(**given) == [80000], given
+
+
+def form_amount(line, above=None, value="800", label="Částka"):
+    lines = ([above] if above else []) + [line]
+    table = Table(name="page 1", kind="form",
+                  rows=[[Cell(at=f"p1:L{n}", text=text, page=1)] for n, text in enumerate(lines, 1)])
+    item = FormItem(field=AMOUNT, label=label, value=value, line=len(lines) - 1)
+    return check(imp([table], [FormAnswer(items=[item])], "f.pdf"), {})
+
+
+@pytest.mark.parametrize("line", [
+    "Částka: - 800 Kč", "Částka: − 800 Kč", "Částka: -Kč 800", "Částka: 800 Kč -", "Částka: 800-", "Částka: (800 Kč)",
+    "Částka: ( 800 )", "Částka: 800 Kč (vráceno)", "Vratka, Částka: 800 Kč", "Částka: 800 Kč STORNO",
+    "Částka (€): 800", "Částka: 800 Kč (32 EUR)", "Částka v PLN: 800",
+])
+def test_an_amount_on_a_form_that_is_not_crowns_received_is_not_used(line):
+    checked = form_amount(line)
+    assert checked.rows == [] and [p.cells[0].raw for p in checked.problems] == [line]
+
+
+def test_the_label_above_an_amount_on_a_form_counts_too():
+    assert form_amount("800", above="Částka (EUR)").rows == []
+    assert form_amount("800 Kč", above="Vrácená částka", label="částka").rows == []
+    for line in ("Částka: 800 Kč", "Částka: 800,- Kč", "Částka: 800,-", "Částka: 800 Kč - hotově", "Částka: 800 Kč (hotově)"):
+        assert len(form_amount(line).rows) == 1, line

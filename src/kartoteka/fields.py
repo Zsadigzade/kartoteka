@@ -34,6 +34,9 @@ PARENT_WORDS: set[str] = {
     "zakonny", "zakonneho", "zakonni", "zakonnych", "zastupce", "zastupci", "zastupcu",
     "parent", "parents", "guardian", "guardians", "mother", "father", "mum", "mom", "dad",
 }
+# money that is not crowns, and money given back: neither is an amount received
+FOREIGN = re.compile(r"[€$£]|(?<![^\W\d_])(?:eur(?:o|a|u|os|ech|ům)?|usd|gbp|pln|chf|huf|zł)(?![^\W\d_])", re.IGNORECASE)
+_GIVEN_BACK = re.compile(r"\b(?:vrac|vratk|vratit|vratil|vratim|storn|refund)")  # in a folded text
 HEADER_LIMIT = 90
 NAME_LIMIT = 85
 
@@ -193,6 +196,15 @@ def proves(field: Field, text: str) -> bool:
     if field in WHOLE_NAMES and split_name(text, field):
         return "," in _bare(text) or _last_in_capitals(_without_suffix(_words(text)))
     return False
+
+
+def not_crowns(texts: list[str]) -> str | None:
+    """Why an amount with these words around it is not money received in crowns."""
+    if any(FOREIGN.search(unicodedata.normalize("NFC", text)) for text in texts):
+        return "the amount is in another currency, not in crowns"
+    if any(_GIVEN_BACK.search(fold(text)) for text in texts):
+        return "the words around the amount speak of money given back"
+    return None
 
 
 def names_parent(label: str) -> bool:

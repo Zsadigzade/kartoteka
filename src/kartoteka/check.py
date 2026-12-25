@@ -6,7 +6,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import get_args
 
-from kartoteka.fields import WHOLE_NAMES, fold, is_name, known_field, looks_like_data, names_parent, parse, proves
+from kartoteka.fields import (WHOLE_NAMES, fold, is_name, known_field, looks_like_data, names_parent, not_crowns,
+                              parse, proves)
 from kartoteka.models import (Answer, Checked, Choice, DataRow, Field, FormAnswer, Import, Option, Problem, Proof,
                               Question, RowClass, Table, TablePlan, make_question, row_of)
 
@@ -39,6 +40,9 @@ TWO_OF_A_KIND = {
 _CURRENCY = r"(?:K[čc]|CZK|EUR|USD|GBP|PLN|CHF|HUF|€|\$|£)"
 AMOUNT_ON_LINE = re.compile(rf"(?:[-−]|{_CURRENCY} ?)?\d+(?:[ \u00a0\u202f.,']\d+)*(?:,[-–—]{{1,2}})?(?: ?{_CURRENCY})?",
                             re.IGNORECASE)
+# a minus before or after it, or brackets, however far apart: "- 800 Kč", "800 Kč -", "(800)"
+_MINUS_BEFORE = re.compile(rf"[-−–—(]\s*(?:{_CURRENCY}\s*)?$", re.IGNORECASE)
+_MINUS_AFTER = re.compile(rf"\s*(?:{_CURRENCY}\s*)?(?:[-−–—](?!\s*\w)|\))", re.IGNORECASE)
 
 WORD_EDGES = r"(?<!\w)", r"(?!\w)"
 # a value is not cut out of "jan.novak@x" or "Novák-Dvořák"; dot leaders and a full stop are no part of it
@@ -222,13 +226,19 @@ def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: l
                 problems.append(Problem(reason="Only a part of the phone number was found, so it is not used.",
                                         cells=[proof(cell, cell.text)]))
                 continue
-            if item.field == "payment.amount" and parse(item.field, item.value) not in [
-                    parse(item.field, found.group()) for found in AMOUNT_ON_LINE.finditer(cell.text)]:
-                problems.append(Problem(reason="Only a part of an amount was found, so it is not used.",
-                                        cells=[proof(cell, cell.text)]))
-                continue
-            # "Telefon matky: ..." with the label "Telefon": the words before the value say whose it is
             source = cell.text if _stands(label, cell.text, flags=re.IGNORECASE) else above
+            if item.field == "payment.amount":
+                there = [found for found in AMOUNT_ON_LINE.finditer(cell.text)
+                         if parse(item.field, found.group()) == parse(item.field, item.value)]
+                why = "only a part of an amount was found" if not there else not_crowns([cell.text, source]) or (
+                    "the amount stands with a minus sign or in brackets" if any(
+                        _MINUS_BEFORE.search(cell.text[:found.start()]) or _MINUS_AFTER.match(cell.text[found.end():])
+                        for found in there) else None)
+                if why:
+                    problems.append(Problem(reason=f"{why[0].upper()}{why[1:]}, so it is not used.",
+                                            cells=[proof(cell, cell.text)]))
+                    continue
+            # "Telefon matky: ..." with the label "Telefon": the words before the value say whose it is
             head = " ".join(source.split()).partition(" ".join(item.value.split()))[0] or source
             if item.field not in GUARDIAN_FIELDS and names_parent(head) and not names_parent(label):
                 label += " (parent)"
@@ -241,6 +251,21 @@ def _form_sheets(imp: Import, pages: list[tuple[Table, FormAnswer]], problems: l
             sheet.given[key], sheet.parts[key] = item.field, [first]
         sheets.append(sheet)
     return sheets
+
+
+def _not_paid(sheet: _Sheet, values: dict[Key, Proof], fields: dict) -> str | None:
+    """Looks at the sheet's name, the header and titles above the amount, its cell and the rest of its row."""
+    foreign = {cell.at for row in sheet.table.rows for cell in row if cell.foreign}
+    for key, name in fields.items():
+        if name != "payment.amount" or key not in values:
+            continue
+        if values[key].at in foreign:
+            return "the amount is in another currency, not in crowns"
+        titles = sheet.table.rows[:sheet.headers[0] if sheet.headers else 0]  # a title runs to the right from its cell
+        above = [sheet.table.name, *sheet.parts[key],
+                 *(next((c.text for c in reversed(row[:key + 1]) if c.text), "") for row in titles)]
+        return not_crowns(above + [proof.raw for other, proof in values.items() if fields.get(other) not in NAME_FIELDS])
+    return None
 
 
 def _columns(imp: Import, sheets: list[_Sheet], data: list, where: str, answers: dict[str, Answer]):
@@ -398,7 +423,8 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
                 if covers:
                     out.append(DataRow(sha=imp.sha, file_name=imp.file_name, table=name, group=group, row=row,
                                        covers=covers, payment=payment, blocked=reason, cells=cells,
-                                       doubtful=doubtful, answers=from_answers))
+                                       doubtful=doubtful, answers=from_answers,
+                                       not_paid=_not_paid(sheet, values, fields) if payment else None))
             if sheet.question:
                 sheet.question.rows = len(out)
             if not found:

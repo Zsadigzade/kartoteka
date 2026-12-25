@@ -130,7 +130,7 @@ def _said(day: str) -> str:
 
 def _amount(row: _Row) -> int | None:
     proof = row.data.cells.get("payment.amount")
-    return None if proof is None else parse("payment.amount", proof.raw)
+    return None if proof is None or row.data.not_paid else parse("payment.amount", proof.raw)
 
 
 def _option(mine: str, rows: list[_Row]) -> Option:
@@ -596,7 +596,9 @@ def _list_problems(cards: _Cards, rows: list[_Row]) -> None:
         if row.data.blocked:
             continue
         for name, proof in row.data.cells.items():
-            if not (read_date(proof.raw, name) if name in DATES else parse(name, proof.raw) is not None):
+            if name == "payment.amount" and row.data.not_paid:
+                cards.problem(f"“{proof.raw}” is not taken: {row.data.not_paid}.", [proof])
+            elif not (read_date(proof.raw, name) if name in DATES else parse(name, proof.raw) is not None):
                 cards.problem(f"“{proof.raw}” cannot be read as: {WORDS[name].lower()}.", [proof])
         if row.data.payment and row.name and row.paid and _amount(row) is not None:
             paid.setdefault((row.key, row.paid, _amount(row)), []).append(row)
@@ -624,7 +626,7 @@ def _class(row: _Row) -> tuple[str, str]:
         if amount is None:
             return "waiting", "no amount"
         if _amount(row) is None:
-            return "waiting", f"the amount cannot be read: {amount.raw}"
+            return "waiting", row.data.not_paid or f"the amount cannot be read: {amount.raw}"
     return "used", ""
 
 

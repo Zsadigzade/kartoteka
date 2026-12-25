@@ -267,3 +267,18 @@ def test_pdf_limit_on_a_picture(monkeypatch):
     pdf.image(Image.new("1", (400, 300)), x=10, y=10, w=20)
     monkeypatch.setattr(reader, "MAX_PIXELS", 100_000)
     refused_before_the_work(monkeypatch, "a.pdf", bytes(pdf.output()), "picture")
+
+
+def test_a_cell_formatted_as_another_currency_is_marked():
+    book = openpyxl.Workbook()
+    formats = ['#,##0.00 [$€-1]', '[$EUR] #,##0', '"$"#,##0', '#,##0 "zł"', '[$£-809]#,##0.00', '#,##0 \\€',
+               '#,##0 "Kč"', '#,##0 [$Kč-405]', '[$-405]#,##0', '_-* #,##0.00\\ "Kč"_-', '#,##0 _€', 'General', '0.00',
+               '[Red]#,##0']
+    for n, number_format in enumerate(formats, 1):
+        cell = book.active.cell(n, 1, 800)
+        cell.number_format = number_format
+    out = io.BytesIO()
+    book.save(out)
+    [table], _ = read("a.xlsx", out.getvalue())
+    assert [row[0].foreign for row in table.rows] == [True] * 6 + [False] * 8
+    assert [row[0].text for row in table.rows] == ["800"] * len(formats)  # what the model reads does not change

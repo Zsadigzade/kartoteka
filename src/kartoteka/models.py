@@ -25,6 +25,7 @@ class Cell(Strict):
     formula: bool = False  # the text is a value the file stored for a formula
     page: int | None = None
     box: Box | None = None
+    foreign: bool = False  # the cell is formatted as another currency than crowns
 
 
 class Table(Strict):
@@ -135,6 +136,7 @@ class DataRow(Strict):
     cells: dict[Field, Proof]
     doubtful: dict[Field, Proof]
     answers: dict[Field, list[str]]
+    not_paid: str | None = None  # why the amount of this payment row is not money received in crowns
 
 
 class Checked(Strict):
