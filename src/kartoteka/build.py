@@ -409,6 +409,8 @@ def _take(cards: _Cards, row: _Row, member: _Member | None, question: Question |
             row.keys.append(question.key)
     row.wait, row.member, row.skipped = wait, member, not (wait or member)
     if member:
+        if row.born:  # only a payment has one here, and it chose between the members
+            row.keys += row.data.answers.get("member.birth_date", []) + row.date_keys.get("member.birth_date", [])
         member.rows.append(row)
         member.guardians += _guardians(row.data)
 

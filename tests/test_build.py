@@ -429,6 +429,18 @@ def test_first_and_last_name_swapped_between_sources():
     assert len(one.fields["first_name"].proofs) == 1 and one.fields["first_name"].answers == [question.key]
 
 
+def test_the_date_answer_that_chose_whose_payment_it_is():
+    club = file("a.csv", row(1, name="Jan Novák", born="3. 4. 2014", team="A"),
+                row(2, name="Jan Novák", born="4. 3. 2014"))
+    payments = file("p.csv", pay(1, "Jan Novák", born="03/04/2014", team="B", answers={"born": ["cols1"]}))
+    [question] = assemble([club, payments], {}).questions
+    clean = assemble([club, payments], say(question, "MDY"))
+    expected = sorted([question.key, "cols1"])
+    assert clean.payments[0].fields["member"].answers == expected
+    teams = {e.fields["team"].value: e.fields["member"].answers for e in clean.enrolments}
+    assert teams == {"A": [], "B": expected}
+
+
 def test_answers_in_values():
     marked = file("a.csv", row(1, name="Jan Novák", born=BORN, phone="777 123 456",
                                answers={"name": ["rows1"], "born": ["rows1"], "phone": ["cols1", "rows1"]}))
