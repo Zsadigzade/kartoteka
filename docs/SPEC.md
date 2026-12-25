@@ -41,7 +41,7 @@ A record missing a required field is not exported; its row waits.
 - `Proof.raw` is the stored value as text: a real Excel date gives `2014-04-03`, whatever Excel displays. `Value.value` is normalized.
 - Listed as not read: hidden or empty sheets, pages without text, formulas without a stored value.
 - Refused, nothing saved: other file types, broken files, over 10 MB, over 5,000 rows (all sheets together), a file that is already active.
-- A form value must stand on its line as whole words, with its label on that line or the one above. A line with two values of one kind (two phones, dates or e-mails) is not read but listed with its address.
+- A form value must stand on its line as whole words, with its label on that line or the one above, and a phone number must be the whole number of the line. A line with two values of one kind (two phones, dates or e-mails) is not read but listed with its address.
 
 ## Every row gets one class and a reason
 
@@ -57,7 +57,7 @@ First match wins:
 
 An open conflict or an unreadable cell does not change a row's class; it is listed by cell. On a form page, rows are lines: a line whose value was taken has its form's class; other lines are notes.
 
-A header row with a cell that reads as a date, e-mail, phone or amount disputes the plan; so does a title row with such a cell (amounts excepted: "Sezona 2026" is a title) or with as many filled cells as the header. Then the table waits for a `rows` question.
+A header row with a cell that reads as a date, e-mail, phone or amount disputes the plan; so does a title row with such a cell (amounts excepted: "Sezona 2026" is a title) or with as many filled cells as the header (in a one-column table: only if it reads as a name). Then the table waits for a `rows` question.
 
 ## When it asks
 
@@ -73,12 +73,12 @@ One question is one card; one choice inside it is one decision.
 
 1. Two columns claim one field, or the sheets' plans differ: ask.
 2. At least 10 filled values and more than 10% unreadable as that field, counted over data rows only: ask.
-3. The header names a parent (word list in `fields.py`) but the field is not a guardian field, or the header is known for another field: ask.
+3. The header names a parent (word list in `fields.py`) but the field is not a guardian field, or the header is known for another field: ask. The two orders of a whole name count as one field here when every name in the column shows its own order (`Plátce` over `Nováková, Jana`).
 4. At least 3 filled values, at least 90% of them readable only as this field: trusted. Such fields are birth date, payment date, e-mail, and whole member names written `Nováková, Jana` or `NOVÁK Jan`; never phones.
 5. The header is known for this field: trusted.
 6. Otherwise: ask.
 
-A filled column without a field is listed with row count and two examples, or asked about if its header is known for a field no column has. An asked name or birth-date column makes the group wait; any other asked column stays blank. A question never offers a field that another column of the group already holds; an answer giving one field to two columns is refused with a message.
+A filled column without a field is listed with row count and two examples, or asked about if its header is known for a field no column has. An asked name or birth-date column makes the group wait; any other asked column stays blank. While an asked contact cell says something else than the member's other rows, that contact stays blank. A question never offers a field that another column of the group already holds; an answer giving one field to two columns is refused with a message.
 
 **Payment tables.** A table with an amount column is a payment table if it also has a payment date, or no e-mail, phone or guardian column. Only its rows are payments. In any other table (an office list with a fee column) the amount column counts as a column without a field.
 
@@ -86,14 +86,14 @@ A filled column without a field is listed with row count and two examples, or as
 
 ## Matching people
 
-Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 100 is the same name, 85 to below 100 is similar. Rows that are not payments and have a readable name and birth date make **members**; such a row **still waits** while in an open `person` question.
+Names are compared with RapidFuzz `token_sort_ratio`, without accents and case: 100 is the same name, 85 to below 100 is similar. Rows that are not payments and have a readable name and birth date make **members**; such a row **still waits** while in an open `person` question, or while a row with the same or a similar name (payment lists aside) is held back by an open `rows` or `columns` question.
 
 1. Same name and birth date: one person.
 2. People from different files with the same name and two birth dates, or the same birth date and similar names: ask which is right, or if they are two; both wait. In one file they are two people, and one name with two birth dates is listed as a problem. The answer keeps the chosen member's name and birth date; the other rows' spellings do not compete. Answered pairs join into groups. Unless exactly one member won all its pairs and no pair in the group was answered `two`, the answers contradict each other: the group waits and is listed as a problem.
 3. A payment, or another row without a readable birth date, looks for its person; a payment's birth date only narrows the candidates. First match:
    - a payment whose name is a member's guardian (also from a guardian column still in question): ask, even when the row has a birth date or a member has that name. Options: members with that name and that guardian's children;
    - somebody with that name, or with a guardian of that name, still waits, also because a date, column or row question holds that row back: the row waits;
-   - exactly one member has that name: accepted; several: ask;
+   - exactly one member has that name: accepted; several: ask. Also ask when the same list already has a row of that member, or when only "ml." or "st." tells the names apart;
    - only similar names: ask, best first, then the children of guardians with a similar name; a similar name is never accepted alone;
    - nobody: the row waits.
 

@@ -8,7 +8,7 @@ import pytest
 from pydantic import BaseModel
 from test_generate import DEV, PACKS, clean_layout, layout
 
-from evals.generate import generate, reachable
+from evals.generate import Layout, generate, reachable
 from evals.score import _asked_case, _Book, output_of, resolve, score, true_answer
 from evals.truth import _open, load_truth, true_plan
 from kartoteka.build import build
@@ -101,6 +101,28 @@ def test_a_clean_club_gets_no_question(tmp_path):
     assert part(result, "right") == whole(result, "right")
     for name in ("complete members", "complete payments"):
         assert part(result, name) == whole(result, name), name
+
+
+GERMAN = {"First name": "Vorname", "Surname": "Nachname", "Date of birth": "Geburtsdatum", "Phone": "Handy",
+          "Guardian name": "Erziehungsberechtigter", "Guardian phone": "Telefon Eltern", "Born": "geb. am",
+          "Mobile": "Handy", "Team": "Mannschaft", "Paid on": "Buchungstag", "Payer": "Einzahler", "Amount": "Betrag"}
+
+
+@pytest.mark.parametrize("names", [True, False])
+def test_headers_the_word_list_does_not_know(names, tmp_path):
+    """The forms are readable before the office list is: what they say wrongly must not go out before an answer."""
+    data = layout("dev-2").model_dump()
+    for file in data["files"]:
+        for column in file["columns"]:
+            if names or "name" not in column["holds"]:
+                column["header"] = [GERMAN.get(text, text) for text in column["header"]]
+    generate(Layout.model_validate(data), tmp_path)
+    truth, imports, before, done = club(tmp_path)
+    first = scored(truth, imports, before, {}, before.questions)
+    after = scored(truth, imports, done.clean, done.answers, done.seen)
+    assert [p.reason for p in first.wrong + after.wrong] == []
+    assert part(after, "right") == whole(after, "right") and part(after, "planted cases asked") == 6
+    assert after.counts["question cards"] <= 12 and after.counts["single decisions"] <= 20 and done.left == []
 
 
 def proofs_in(thing):
