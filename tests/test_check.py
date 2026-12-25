@@ -93,7 +93,7 @@ def test_known_header_without_field():
     [question] = checked.questions
     assert asked(checked) == ["1"] and question.choices[0].options[0].id == BORN
     [row] = checked.rows
-    assert row.blocked and BORN not in row.doubtful and len(checked.problems) == 1
+    assert row.blocked and row.doubtful[BORN].at == "B2" and len(checked.problems) == 1  # its names hold rows back
 
 
 def test_asked_name_column_blocks():

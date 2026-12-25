@@ -319,8 +319,10 @@ def check(imp: Import, answers: dict[str, Answer]) -> Checked:
                 cells, doubtful, from_answers = {}, {}, {}
                 for key, proof in values.items():
                     if key in open_keys:
-                        if plan[key]:
-                            doubtful.setdefault(plan[key], proof)
+                        # a name the plan missed must still hold other rows back: take the suggested field
+                        suggested = asked[key] if asked[key] in (*NAME_FIELDS, "member.guardian_name") else None
+                        if target := plan[key] or suggested:
+                            doubtful.setdefault(target, proof)
                     elif target := fields[key]:
                         cells.setdefault(target, proof)
                         if key in chosen:
