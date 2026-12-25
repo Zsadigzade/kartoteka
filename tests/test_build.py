@@ -877,3 +877,12 @@ def test_a_payment_is_given_alone_only_when_no_other_member_could_be_meant():
             assert not others, f"club {club}: paid {payer} alone, also possible: {others}"
             alone += 1
     assert alone > 200  # the rule does not simply ask about everything
+
+
+def test_a_parent_on_the_payment_row_of_a_child_who_still_waits():
+    office = file("office.xlsx", row(1, name="Jana Svobodová", born="2. 1. 2014"),
+                  row(2, name="Jana Nováček", born="3. 1. 2014"))
+    coach = file("coach.xlsx", row(1, name="Jana Svobodová", born="2. 2. 2014"))  # two dates of birth: she waits
+    paid = file("platby.xlsx", pay(1, "Jana Nováček", guardian="Eva Malá a Jana Svobodová"),
+                pay(2, "Jana Svobodová", guardian="J. Nováček"))
+    assert paid_for(assemble([office, coach, paid], {})) == []

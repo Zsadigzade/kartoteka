@@ -500,7 +500,7 @@ def _find(cards: _Cards, rows: list[_Row], members: list[_Member]) -> None:
     payments = [row for row in looking if row.data.payment]
     for row in payments:  # a parent written on one payment row counts for all of them, whatever their order
         if held := _guardians(row.data):
-            found = _who(row, members, names, guards)[0]
+            found = [m for m in members if any(_similar(row.key, other) for other in m.names)]
             for member in found:
                 member.guardians += held
             if not found:
